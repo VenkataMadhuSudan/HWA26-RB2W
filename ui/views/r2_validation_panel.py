@@ -143,17 +143,17 @@ def render_r2_validation_panel() -> None:
     ))
     fig.add_trace(go.Scatter(
         x=dates, y=lo, mode="lines", line=dict(width=0),
-        fill="tonexty", fillcolor="rgba(37, 99, 235, 0.16)",
+        fill="tonexty", fillcolor="rgba(0, 173, 181, 0.16)",
         name=f"90% PI — {band_choice} ({iv_stats['observed_coverage_pct']:.1f}% covered)",
     ))
     fig.add_trace(go.Scatter(
         x=dates, y=actual, mode="lines",
-        line=dict(color="#0F172A", width=1.6),
+        line=dict(color="#1F2937", width=1.6),
         name=t("actual_ed_reattendances"),
     ))
     fig.add_trace(go.Scatter(
         x=dates, y=pred, mode="lines",
-        line=dict(color="#2563EB", width=2.0),
+        line=dict(color="#008B95", width=2.2),
         name=f"{t('forecasted_demand')} ({report['selected_model']})",
     ))
     if misses.any():

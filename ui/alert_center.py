@@ -40,10 +40,10 @@ SEVERITY_STYLE = {
     },
     SEVERITY_INFO: {
         "icon": "ℹ️",
-        "bg": "#EFF6FF",
-        "border": "#2563EB",
-        "badge_bg": "#DBEAFE",
-        "badge_fg": "#1E40AF",
+        "bg": "#E0F2FE",
+        "border": "#0284C7",
+        "badge_bg": "#BAE6FD",
+        "badge_fg": "#075985",
     },
     SEVERITY_SUCCESS: {
         "icon": "✅",
@@ -102,7 +102,7 @@ def show_alert_center_dialog(user_role: Optional[str] = None) -> None:
                 sty = SEVERITY_STYLE.get(sev, SEVERITY_STYLE[SEVERITY_INFO])
                 title, desc, sev_lbl, cat_lbl = localize_alert(item)
                 read_badge = t("alert_read_badge") if item.get("is_read") else t("alert_unread_badge")
-                read_bg = "#E2E8F0" if item.get("is_read") else "#1E60F2"
+                read_bg = "#DCE8EB" if item.get("is_read") else "#006B73"
                 read_fg = "#475569" if item.get("is_read") else "#FFFFFF"
 
                 st.html(f"""

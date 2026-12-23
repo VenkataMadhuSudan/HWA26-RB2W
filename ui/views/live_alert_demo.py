@@ -134,7 +134,7 @@ def show_live_alert_demo() -> None:
         voice_bg, voice_fg = "#ECFDF5", "#065F46"
     else:
         voice_status_text = t("demo_voice_waiting")
-        voice_bg, voice_fg = "#EFF6FF", "#1E40AF"
+        voice_bg, voice_fg = "#E6F7F8", "#006B73"
 
     last_eval = st.session_state.get("_vo_demo_last_eval")
     active_preset_key = st.session_state.get("_vo_demo_active_preset", "normal")

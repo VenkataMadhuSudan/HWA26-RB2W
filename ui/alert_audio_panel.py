@@ -340,7 +340,7 @@ def render_audio_status_strip() -> None:
         pill_bg, pill_fg = "#ECFDF5", "#065F46"
     else:
         status_txt = t("audio_status_waiting")
-        pill_bg, pill_fg = "#EFF6FF", "#1E40AF"
+        pill_bg, pill_fg = "#E6F7F8", "#006B73"
 
     c_stat, c_act, c_rep, c_mute = st.columns([2.4, 1.5, 1.5, 1.0], vertical_alignment="center")
     with c_stat:

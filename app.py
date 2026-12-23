@@ -101,21 +101,21 @@ with st.sidebar:
     </div>
     """)
 
-    # User Profile & Role Card (Frosted Dark-Slate Glass)
-    role_badge_color = "#93C5FD" if current_user["role"] == "ADMIN" else "#6EE7B7"
-    role_badge_bg = "rgba(37, 99, 235, 0.24)" if current_user["role"] == "ADMIN" else "rgba(16, 185, 129, 0.20)"
-    role_badge_border = "rgba(96, 165, 250, 0.40)" if current_user["role"] == "ADMIN" else "rgba(52, 211, 153, 0.40)"
+    # User Profile & Role Card (Clean Teal Sidebar Card)
+    role_badge_color = "#FFFFFF" if current_user["role"] == "ADMIN" else "#D1FAE5"
+    role_badge_bg = "rgba(0, 173, 181, 0.34)" if current_user["role"] == "ADMIN" else "rgba(22, 163, 74, 0.28)"
+    role_badge_border = "rgba(230, 247, 248, 0.45)" if current_user["role"] == "ADMIN" else "rgba(134, 239, 172, 0.48)"
     st.html(f"""
     <div class="sidebar-user-card">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.3rem;">
-            <div style="font-size: 0.82rem; font-weight: 700; color: #F8FAFC; line-height: 1.25;">{escape_html(current_user.get('full_name'))}</div>
-            <span style="width: 7px; height: 7px; border-radius: 50%; background: #10B981; flex-shrink: 0;"></span>
+            <div style="font-size: 0.82rem; font-weight: 700; color: #FFFFFF; line-height: 1.25;">{escape_html(current_user.get('full_name'))}</div>
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; flex-shrink: 0;"></span>
         </div>
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;">
             <span style="font-size: 0.65rem; font-weight: 700; background: {role_badge_bg}; color: {role_badge_color}; padding: 0.12rem 0.5rem; border-radius: 999px; border: 1px solid {role_badge_border}; flex-shrink: 0;">
                 {escape_html(current_user.get('role'))}
             </span>
-            <span style="font-size: 0.68rem; color: #94A3B8; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{escape_html(current_user.get('department', 'Hospital'))}</span>
+            <span style="font-size: 0.68rem; color: #CDECEE; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{escape_html(current_user.get('department', 'Hospital'))}</span>
         </div>
     </div>
     """)
@@ -390,7 +390,7 @@ elif active_view == "Inventory Forecasting":
 
         st.markdown(f"""
         <div style="margin-bottom: 1.5rem;">
-            <h2 style="font-weight: 800; color: #0F172A; margin-bottom: 0.25rem;">{t("inventory_title")}</h2>
+            <h2 style="font-weight: 800; color: #1F2937; margin-bottom: 0.25rem;">{t("inventory_title")}</h2>
             <p style="color: #64748B;">{t("inventory_subtitle")}</p>
         </div>
         """, unsafe_allow_html=True)
@@ -484,10 +484,10 @@ elif active_view == "Inventory Forecasting":
                 '<div style="background: #ECFDF5; color: #047857; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 6px; border: 1px solid #A7F3D0;">✅ Blood Buffers Adequate</div>'
             )
             st.markdown(f"""
-            <div style="margin-top: 2.25rem; margin-bottom: 1.15rem; border-top: 1px solid #E2E8F0; padding-top: 1.5rem;">
+            <div style="margin-top: 2.25rem; margin-bottom: 1.15rem; border-top: 1px solid #DCE8EB; padding-top: 1.5rem;">
                 <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
                     <div>
-                        <h3 style="font-weight: 800; color: #0F172A; margin-bottom: 0.25rem; font-size: 1.35rem; display: flex; align-items: center; gap: 0.45rem;">
+                        <h3 style="font-weight: 800; color: #1F2937; margin-bottom: 0.25rem; font-size: 1.35rem; display: flex; align-items: center; gap: 0.45rem;">
                             <span>🩸</span> Hospital Blood Bank & Transfusion Backup Reserves
                         </h3>
                         <p style="color: #64748B; font-size: 0.88rem; margin: 0;">

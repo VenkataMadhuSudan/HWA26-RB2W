@@ -57,11 +57,11 @@ def _render_department_capacity_chart(depts_info: list[dict], title: str = "Depa
         return
     df = pd.DataFrame(depts_info).sort_values(by="occupied_capacity", ascending=True)
     fig = go.Figure()
-    fig.add_trace(go.Bar(y=df["department"], x=df["occupied_capacity"], name="Occupied", orientation="h", marker_color="#3B82F6"))
-    fig.add_trace(go.Bar(y=df["department"], x=df["available_capacity"], name="Available", orientation="h", marker_color="#10B981"))
-    fig.add_trace(go.Bar(y=df["department"], x=df["unavailable_capacity"], name="Offline / Maint", orientation="h", marker_color="#CBD5E1"))
+    fig.add_trace(go.Bar(y=df["department"], x=df["occupied_capacity"], name="Occupied", orientation="h", marker_color="#008B95"))
+    fig.add_trace(go.Bar(y=df["department"], x=df["available_capacity"], name="Available", orientation="h", marker_color="#16A34A"))
+    fig.add_trace(go.Bar(y=df["department"], x=df["unavailable_capacity"], name="Offline / Maint", orientation="h", marker_color="#DCE8EB"))
     fig.update_layout(
-        title=dict(text=title, font=dict(size=13, color="#0F172A")),
+        title=dict(text=title, font=dict(size=13, color="#1F2937")),
         barmode="stack",
         height=max(260, len(df) * 24 + 56),
         margin=dict(l=10, r=14, t=38, b=14),
@@ -84,8 +84,8 @@ def show_doctor_dashboard() -> None:
 
     st.markdown(
         f"""
-        <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:0.85rem 1.25rem;margin-bottom:0.75rem;">
-            <div style="color:#2563EB;font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">
+        <div style="background:#FFFFFF;border:1px solid #DCE8EB;border-left:4px solid #00ADB5;border-radius:12px;padding:0.85rem 1.25rem;margin-bottom:0.75rem;">
+            <div style="color:#006B73;font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">
                 Doctor Clinical Operations Workspace
             </div>
             <h2 style="font-weight:800;font-size:1.45rem;color:#0F172A;margin:0.15rem 0 0.2rem 0;">
@@ -108,13 +108,13 @@ def show_doctor_dashboard() -> None:
 
     k1, k2, k3, k4 = st.columns(4)
     with k1:
-        st.html(render_kpi_card_compact("🛏️", "General Beds", int(bed_metrics["general_occupied"]), int(bed_metrics["general_total"]), "Occupied", bed_metrics["general_rate"], "#3B82F6", int(bed_metrics["general_available"]), "Available", "#10B981"))
+        st.html(render_kpi_card_compact("🛏️", "General Beds", int(bed_metrics["general_occupied"]), int(bed_metrics["general_total"]), "Occupied", bed_metrics["general_rate"], "#00ADB5", int(bed_metrics["general_available"]), "Available", "#16A34A"))
     with k2:
-        st.html(render_kpi_card_compact("🫀", "ICU Beds", int(bed_metrics["icu_occupied"]), int(bed_metrics["icu_total"]), "Occupied", bed_metrics["icu_rate"], "#8B5CF6", int(bed_metrics["icu_available"]), "Available", "#10B981"))
+        st.html(render_kpi_card_compact("🫀", "ICU Beds", int(bed_metrics["icu_occupied"]), int(bed_metrics["icu_total"]), "Occupied", bed_metrics["icu_rate"], "#008B95", int(bed_metrics["icu_available"]), "Available", "#16A34A"))
     with k3:
-        st.html(render_kpi_card_compact("🩺", "Permitted Active Admissions", len(admissions), max(1, int(bed_metrics["general_occupied"]) + int(bed_metrics["icu_occupied"])), "Inpatients", round(100 * len(admissions) / max(1, int(bed_metrics["general_occupied"])), 1), "#06B6D4", int(staff_metrics["available"]), "Staff Ready", "#10B981"))
+        st.html(render_kpi_card_compact("🩺", "Permitted Active Admissions", len(admissions), max(1, int(bed_metrics["general_occupied"]) + int(bed_metrics["icu_occupied"])), "Inpatients", round(100 * len(admissions) / max(1, int(bed_metrics["general_occupied"])), 1), "#006B73", int(staff_metrics["available"]), "Staff Ready", "#16A34A"))
     with k4:
-        st.html(render_kpi_card_compact("📈", "24h Forecast ED Peak", int(fc_24["peak_value"]), 100, "Arrivals/hr", round(min(100.0, float(fc_24["peak_value"])), 1), "#F59E0B", int(horizon_df["predicted_arrivals"].iloc[0]) if not horizon_df.empty else 0, "Next Day ED", "#2563EB"))
+        st.html(render_kpi_card_compact("📈", "24h Forecast ED Peak", int(fc_24["peak_value"]), 100, "Arrivals/hr", round(min(100.0, float(fc_24["peak_value"])), 1), "#F59E0B", int(horizon_df["predicted_arrivals"].iloc[0]) if not horizon_df.empty else 0, "Next Day ED", "#0284C7"))
 
     st.markdown("<div style='height:0.5rem;'></div>", unsafe_allow_html=True)
     tab_clin, tab_fc = st.tabs([
@@ -253,8 +253,8 @@ def show_operations_manager_dashboard() -> None:
 
     st.markdown(
         f"""
-        <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:0.85rem 1.25rem;margin-bottom:0.75rem;">
-            <div style="color:#7C3AED;font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">
+        <div style="background:#FFFFFF;border:1px solid #DCE8EB;border-left:4px solid #00ADB5;border-radius:12px;padding:0.85rem 1.25rem;margin-bottom:0.75rem;">
+            <div style="color:#006B73;font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">
                 Hospital Operations Management Command
             </div>
             <h2 style="font-weight:800;font-size:1.45rem;color:#0F172A;margin:0.15rem 0 0.2rem 0;">
@@ -276,13 +276,13 @@ def show_operations_manager_dashboard() -> None:
 
     k1, k2, k3, k4 = st.columns(4)
     with k1:
-        st.html(render_kpi_card_compact("🛏️", "General Beds", int(bed_metrics["general_occupied"]), int(bed_metrics["general_total"]), "Occupied", bed_metrics["general_rate"], "#3B82F6", int(bed_metrics["general_available"]), "Available", "#10B981"))
+        st.html(render_kpi_card_compact("🛏️", "General Beds", int(bed_metrics["general_occupied"]), int(bed_metrics["general_total"]), "Occupied", bed_metrics["general_rate"], "#00ADB5", int(bed_metrics["general_available"]), "Available", "#16A34A"))
     with k2:
-        st.html(render_kpi_card_compact("🫀", "ICU Beds", int(bed_metrics["icu_occupied"]), int(bed_metrics["icu_total"]), "Occupied", bed_metrics["icu_rate"], "#8B5CF6", int(bed_metrics["icu_available"]), "Available", "#10B981"))
+        st.html(render_kpi_card_compact("🫀", "ICU Beds", int(bed_metrics["icu_occupied"]), int(bed_metrics["icu_total"]), "Occupied", bed_metrics["icu_rate"], "#008B95", int(bed_metrics["icu_available"]), "Available", "#16A34A"))
     with k3:
-        st.html(render_kpi_card_compact("👩‍⚕️", "Clinical Staffing", int(staff_metrics["available"]), int(staff_metrics["total"]), "Available", staff_metrics["rate"], "#10B981", int(staff_metrics["off_duty"]), "Shortfall Gap", "#EF4444"))
+        st.html(render_kpi_card_compact("👩‍⚕️", "Clinical Staffing", int(staff_metrics["available"]), int(staff_metrics["total"]), "Available", staff_metrics["rate"], "#16A34A", int(staff_metrics["off_duty"]), "Shortfall Gap", "#DC2626"))
     with k4:
-        st.html(render_kpi_card_compact("🏥", "Active Aggregated Census", int(adm_summary["total_active_admissions"]), max(1, int(bed_metrics["general_total"])), "Admitted", round(100 * adm_summary["total_active_admissions"] / max(1, int(bed_metrics["general_total"])), 1), "#06B6D4", int(fc_24["peak_value"]), "ED Peak / hr", "#F59E0B"))
+        st.html(render_kpi_card_compact("🏥", "Active Aggregated Census", int(adm_summary["total_active_admissions"]), max(1, int(bed_metrics["general_total"])), "Admitted", round(100 * adm_summary["total_active_admissions"] / max(1, int(bed_metrics["general_total"])), 1), "#006B73", int(fc_24["peak_value"]), "ED Peak / hr", "#F59E0B"))
 
     st.markdown("<div style='height:0.5rem;'></div>", unsafe_allow_html=True)
     c_left, c_right = st.columns([1.25, 1.0], gap="medium")
@@ -314,8 +314,8 @@ def show_ops_staffing_view() -> None:
 
     st.markdown(
         """
-        <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:0.85rem 1.25rem;margin-bottom:0.75rem;">
-            <div style="color:#7C3AED;font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">
+        <div style="background:#FFFFFF;border:1px solid #DCE8EB;border-left:4px solid #00ADB5;border-radius:12px;padding:0.85rem 1.25rem;margin-bottom:0.75rem;">
+            <div style="color:#006B73;font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">
                 OR-Tools CP-SAT Staffing &amp; What-If Simulation
             </div>
             <h2 style="font-weight:800;font-size:1.45rem;color:#0F172A;margin:0.15rem 0 0.2rem 0;">
@@ -390,8 +390,8 @@ def show_ops_staffing_view() -> None:
             policy=active_policy,
         )
         fig = go.Figure()
-        fig.add_trace(go.Scatter(x=sweep_df["Total Nurses"], y=sweep_df["Coverage (%)"], mode="lines+markers", name="Coverage (%)", line=dict(color="#2563EB", width=2.5)))
-        fig.add_trace(go.Scatter(x=sweep_df["Total Nurses"], y=sweep_df["Slot Compliance (%)"], mode="lines+markers", name="Slot Compliance (%)", line=dict(color="#10B981", width=2.2, dash="dash")))
+        fig.add_trace(go.Scatter(x=sweep_df["Total Nurses"], y=sweep_df["Coverage (%)"], mode="lines+markers", name="Coverage (%)", line=dict(color="#006B73", width=2.5)))
+        fig.add_trace(go.Scatter(x=sweep_df["Total Nurses"], y=sweep_df["Slot Compliance (%)"], mode="lines+markers", name="Slot Compliance (%)", line=dict(color="#16A34A", width=2.2, dash="dash")))
         fig.update_layout(height=280, margin=dict(l=28, r=12, t=28, b=32), paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF")
         st.plotly_chart(fig, width="stretch", config={"responsive": True, "displayModeBar": False})
         st.dataframe(sweep_df, width="stretch", hide_index=True)
@@ -415,7 +415,7 @@ def show_role_preferences_view(back_page: str) -> None:
     with h1:
         st.markdown(
             f"<h2 style='font-weight:800;color:#0F172A;margin:0;'>⚙️ {escape_html(t('adm_settings_title'))} "
-            f"<span style='font-size:0.78rem;background:#EFF6FF;color:#1D4ED8;padding:0.2rem 0.6rem;border-radius:6px;'>{escape_html(user.get('role', ''))}</span></h2>",
+            f"<span style='font-size:0.78rem;background:#E6F7F8;color:#006B73;padding:0.2rem 0.6rem;border-radius:6px;border:1px solid #B8D4D8;'>{escape_html(user.get('role', ''))}</span></h2>",
             unsafe_allow_html=True,
         )
     with h2:
