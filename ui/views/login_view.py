@@ -12,7 +12,7 @@ import streamlit as st
 from config import get_demo_credentials, is_demo_mode_enabled
 from localization import t
 from ui.components import escape_html
-from ui.navigation import get_default_page_for_role
+from ui.navigation import ADMISSION_REGISTER_PAGE
 from services.auth_service import (
     authenticate_user,
     change_user_password,
@@ -45,7 +45,10 @@ def _login_as_user(user: dict):
     st.session_state["_last_token_validation_ts"] = time.time()
     st.session_state.pop("login_revealed", None)
     st.session_state.pop("login_just_revealed", None)
-    st.session_state["current_page"] = get_default_page_for_role(user.get("role"))
+    if user.get("role") == "ADMISSION_OFFICER":
+        st.session_state["current_page"] = ADMISSION_REGISTER_PAGE
+    else:
+        st.session_state["current_page"] = "Dashboard"
     st.rerun()
 
 
@@ -440,7 +443,7 @@ def _get_login_static_css() -> str:
     }
 
     .vo-brand-accent {
-        background: linear-gradient(135deg, #1E40AF 0%, #2563EB 55%, #4F46E5 100%);
+        background: linear-gradient(135deg, #006B73 0%, #008B95 55%, #00ADB5 100%);
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -451,8 +454,8 @@ def _get_login_static_css() -> str:
         height: 3px;
         margin: 0.45rem auto 0.5rem auto;
         border-radius: 9999px;
-        background: linear-gradient(90deg, #2563EB 0%, #34D399 100%);
-        box-shadow: 0 0 10px rgba(37, 99, 235, 0.32);
+        background: linear-gradient(90deg, #006B73 0%, #00ADB5 100%);
+        box-shadow: 0 0 10px rgba(0, 173, 181, 0.30);
     }
 
     [data-testid="stAppViewContainer"]:has(.vo-login-revealed-marker) .vo-brand-underline {
@@ -512,15 +515,15 @@ def _get_login_static_css() -> str:
         margin: 0 !important;
         padding: 0 !important;
         border-radius: 9999px !important;
-        background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%) !important;
+        background: linear-gradient(135deg, #006B73 0%, #008B95 100%) !important;
         border: 1px solid rgba(255, 255, 255, 0.45) !important;
         color: #FFFFFF !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
         box-shadow:
-            0 8px 22px -4px rgba(37, 99, 235, 0.48),
-            0 2px 10px rgba(59, 130, 246, 0.3) !important;
+            0 8px 22px -4px rgba(0, 107, 115, 0.44),
+            0 2px 10px rgba(0, 173, 181, 0.28) !important;
         animation: vo-arrow-jump 1.5s ease-in-out 2.75s infinite !important;
         transition:
             transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
@@ -532,14 +535,14 @@ def _get_login_static_css() -> str:
         0%, 100% {
             transform: translateY(0);
             box-shadow:
-                0 8px 22px -4px rgba(37, 99, 235, 0.45),
-                0 0 0 0 rgba(59, 130, 246, 0.35);
+                0 8px 22px -4px rgba(0, 107, 115, 0.42),
+                0 0 0 0 rgba(0, 173, 181, 0.35);
         }
         38% {
             transform: translateY(-10px);
             box-shadow:
-                0 14px 26px -4px rgba(37, 99, 235, 0.52),
-                0 0 0 8px rgba(59, 130, 246, 0);
+                0 14px 26px -4px rgba(0, 107, 115, 0.48),
+                0 0 0 8px rgba(0, 173, 181, 0);
         }
         58% {
             transform: translateY(-2px);
@@ -564,13 +567,13 @@ def _get_login_static_css() -> str:
         animation-play-state: paused !important;
         transform: translateY(3px) scale(1.06) !important;
         box-shadow:
-            0 12px 26px -4px rgba(37, 99, 235, 0.55),
-            0 0 18px rgba(59, 130, 246, 0.42) !important;
+            0 12px 26px -4px rgba(0, 107, 115, 0.52),
+            0 0 18px rgba(0, 173, 181, 0.38) !important;
         filter: brightness(1.06) !important;
     }
 
     div[class*="st-key-btn_get_started"] button:focus-visible {
-        outline: 3px solid rgba(37, 99, 235, 0.4) !important;
+        outline: 3px solid rgba(0, 139, 149, 0.45) !important;
         outline-offset: 3px !important;
     }
 
@@ -590,11 +593,11 @@ def _get_login_static_css() -> str:
         width: 42px;
         height: 42px;
         border-radius: 9999px;
-        background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+        background: linear-gradient(135deg, #006B73 0%, #008B95 100%);
         color: #FFFFFF;
         font-size: 1.15rem;
         font-weight: 700;
-        box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.4);
+        box-shadow: 0 8px 20px -4px rgba(0, 107, 115, 0.4);
     }
 
     @keyframes vo-exit-collapse {
@@ -712,15 +715,15 @@ def _get_login_static_css() -> str:
     }
 
     div[class*="st-key-login_glass_card"] [data-baseweb="input"]:focus-within {
-        background: rgba(255, 255, 255, 0.78) !important;
-        border-color: #2563EB !important;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+        background: rgba(255, 255, 255, 0.90) !important;
+        border-color: #008B95 !important;
+        box-shadow: 0 0 0 3px rgba(0, 173, 181, 0.18) !important;
     }
 
     div[class*="st-key-login_glass_card"] [data-baseweb="input"] input {
         background: transparent !important;
-        color: #0F172A !important;
-        -webkit-text-fill-color: #0F172A !important;
+        color: #1F2937 !important;
+        -webkit-text-fill-color: #1F2937 !important;
         border: none !important;
     }
 
@@ -730,18 +733,18 @@ def _get_login_static_css() -> str:
     }
 
     div[class*="st-key-login_glass_card"] [data-baseweb="input"] button:hover {
-        color: #2563EB !important;
+        color: #006B73 !important;
     }
 
     div[class*="st-key-login_glass_card"] [data-testid="stFormSubmitButton"] button {
         border-radius: 10px !important;
-        background: linear-gradient(135deg, #2563EB 0%, #3B82F6 55%, #4F46E5 100%) !important;
+        background: linear-gradient(135deg, #006B73 0%, #008B95 100%) !important;
         border: none !important;
         color: #FFFFFF !important;
         font-weight: 600 !important;
         min-height: 38px !important;
-        box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.42) !important;
-        transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease !important;
+        box-shadow: 0 6px 16px -4px rgba(0, 107, 115, 0.38) !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
     }
 
     div[class*="st-key-login_glass_card"] [data-testid="stFormSubmitButton"] button p {
@@ -751,8 +754,8 @@ def _get_login_static_css() -> str:
 
     div[class*="st-key-login_glass_card"] [data-testid="stFormSubmitButton"] button:hover {
         transform: translateY(-1px) !important;
-        box-shadow: 0 12px 24px -4px rgba(37, 99, 235, 0.48) !important;
-        filter: brightness(1.04) !important;
+        box-shadow: 0 10px 20px -4px rgba(0, 107, 115, 0.46) !important;
+        filter: brightness(0.95) !important;
     }
 
     /* Quick Demo Access secondary glass pills */
@@ -781,9 +784,9 @@ def _get_login_static_css() -> str:
 
     div[class*="st-key-quick_admin_btn"] button:hover,
     div[class*="st-key-quick_admit_btn"] button:hover {
-        border-color: #2563EB !important;
-        background: #EFF6FF !important;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12) !important;
+        border-color: #008B95 !important;
+        background: #E6F7F8 !important;
+        box-shadow: 0 4px 12px rgba(0, 139, 149, 0.14) !important;
         transform: translateY(-1px) !important;
     }
 
@@ -901,21 +904,21 @@ def _build_hero_html() -> str:
         '<svg class="vo-ecg-svg" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">',
         '<defs>',
         '<linearGradient id="vo-ecg-green-left" x1="0%" y1="0%" x2="100%" y2="0%">',
-        '<stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.3" />',
-        '<stop offset="35%" stop-color="#6EE7B7" stop-opacity="0.95" />',
-        '<stop offset="80%" stop-color="#34D399" stop-opacity="1" />',
-        '<stop offset="100%" stop-color="#10B981" stop-opacity="1" />',
+        '<stop offset="0%" stop-color="#E6F7F8" stop-opacity="0.35" />',
+        '<stop offset="35%" stop-color="#5FD0D6" stop-opacity="0.95" />',
+        '<stop offset="80%" stop-color="#00ADB5" stop-opacity="1" />',
+        '<stop offset="100%" stop-color="#008B95" stop-opacity="1" />',
         '</linearGradient>',
         '<linearGradient id="vo-ecg-green-right" x1="0%" y1="0%" x2="100%" y2="0%">',
-        '<stop offset="0%" stop-color="#10B981" stop-opacity="1" />',
-        '<stop offset="20%" stop-color="#34D399" stop-opacity="1" />',
-        '<stop offset="65%" stop-color="#6EE7B7" stop-opacity="0.95" />',
-        '<stop offset="100%" stop-color="#A7F3D0" stop-opacity="0.3" />',
+        '<stop offset="0%" stop-color="#008B95" stop-opacity="1" />',
+        '<stop offset="20%" stop-color="#00ADB5" stop-opacity="1" />',
+        '<stop offset="65%" stop-color="#5FD0D6" stop-opacity="0.95" />',
+        '<stop offset="100%" stop-color="#E6F7F8" stop-opacity="0.35" />',
         '</linearGradient>',
         '<linearGradient id="vo-pulse-green-grad" x1="0%" y1="0%" x2="100%" y2="0%">',
-        '<stop offset="0%" stop-color="#A7F3D0" />',
-        '<stop offset="50%" stop-color="#4ADE80" />',
-        '<stop offset="100%" stop-color="#10B981" />',
+        '<stop offset="0%" stop-color="#E6F7F8" />',
+        '<stop offset="50%" stop-color="#00ADB5" />',
+        '<stop offset="100%" stop-color="#006B73" />',
         '</linearGradient>',
         '<filter id="vo-neon-glow" x="-20%" y="-100%" width="140%" height="300%">',
         '<feGaussianBlur stdDeviation="3.0" result="blur" />',
@@ -1024,9 +1027,6 @@ def _render_login_card(is_demo_mode: bool):
             demo_creds = get_demo_credentials()
             admin_user, admin_pw = demo_creds.get("admin", ("admin", ""))
             officer_user, officer_pw = demo_creds.get("admit_officer", ("admit_officer", ""))
-            doc_user, doc_pw = demo_creds.get("doctor", ("doctor", ""))
-            nurse_user, nurse_pw = demo_creds.get("nurse", ("nurse", ""))
-            ops_user, ops_pw = demo_creds.get("ops_manager", ("ops_manager", ""))
 
             demo_c1, demo_c2 = st.columns(2)
             client_ip = _get_client_ip()
@@ -1035,59 +1035,43 @@ def _render_login_card(is_demo_mode: bool):
             else:
                 throttle_locked, throttle_rem = is_global_fallback_locked()
 
-            def _try_demo_login(uname: str, pw: str, err_msg: str) -> None:
-                locked, rem_s = is_account_locked(uname)
-                if throttle_locked:
-                    st.error(f"⏱️ Too many failed login attempts ({max(1, throttle_rem // 60)} min remaining).")
-                elif locked:
-                    st.error(f"🔒 Account '{uname}' is temporarily locked ({max(1, rem_s // 60)} min remaining).")
-                else:
-                    u = authenticate_user(uname, pw, ip_address=client_ip)
-                    if u:
-                        _complete_login(u)
-                    else:
-                        st.error(err_msg)
-
             with demo_c1:
                 if st.button(t("login_admin_btn"), type="secondary", width="stretch", key="quick_admin_btn"):
-                    _try_demo_login(admin_user, admin_pw, t("login_admin_fail"))
+                    locked, rem_s = is_account_locked(admin_user)
+                    if throttle_locked:
+                        st.error(f"⏱️ Too many failed login attempts ({max(1, throttle_rem // 60)} min remaining).")
+                    elif locked:
+                        st.error(f"🔒 Account '{admin_user}' is temporarily locked ({max(1, rem_s // 60)} min remaining).")
+                    else:
+                        u = authenticate_user(admin_user, admin_pw, ip_address=client_ip)
+                        if u:
+                            _complete_login(u)
+                        else:
+                            st.error(t("login_admin_fail"))
             with demo_c2:
                 if st.button(t("login_admit_btn"), type="secondary", width="stretch", key="quick_admit_btn"):
-                    _try_demo_login(officer_user, officer_pw, t("login_admit_fail"))
-
-            demo_r2_c1, demo_r2_c2, demo_r2_c3 = st.columns(3)
-            with demo_r2_c1:
-                if st.button("🩺 Doctor", type="secondary", width="stretch", key="quick_doctor_btn"):
-                    _try_demo_login(doc_user, doc_pw, "Doctor demo authentication failed.")
-            with demo_r2_c2:
-                if st.button("👩‍⚕️ Nurse", type="secondary", width="stretch", key="quick_nurse_btn"):
-                    _try_demo_login(nurse_user, nurse_pw, "Nurse demo authentication failed.")
-            with demo_r2_c3:
-                if st.button("📊 Ops Manager", type="secondary", width="stretch", key="quick_ops_btn"):
-                    _try_demo_login(ops_user, ops_pw, "Operations Manager demo authentication failed.")
+                    locked, rem_s = is_account_locked(officer_user)
+                    if throttle_locked:
+                        st.error(f"⏱️ Too many failed login attempts ({max(1, throttle_rem // 60)} min remaining).")
+                    elif locked:
+                        st.error(f"🔒 Account '{officer_user}' is temporarily locked ({max(1, rem_s // 60)} min remaining).")
+                    else:
+                        u = authenticate_user(officer_user, officer_pw, ip_address=client_ip)
+                        if u:
+                            _complete_login(u)
+                        else:
+                            st.error(t("login_admit_fail"))
 
             st.markdown(f"""
             <div style="margin-top: 0.38rem; padding: 0.48rem 0.7rem; background: rgba(241, 245, 249, 0.44); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.85); border-radius: 10px; font-size: 0.7rem;">
                 <div style="font-weight: 700; color: #1E293B; margin-bottom: 0.25rem;">{t('login_demo_creds')}</div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 0.14rem; gap: 0.5rem; flex-wrap: wrap;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.16rem; gap: 0.5rem; flex-wrap: wrap;">
                     <span><b>Admin:</b> <code>{escape_html(admin_user)}</code></span>
                     <span><code>{escape_html(admin_pw)}</code></span>
                 </div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 0.14rem; gap: 0.5rem; flex-wrap: wrap;">
+                <div style="display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
                     <span><b>Admission Officer:</b> <code>{escape_html(officer_user)}</code></span>
                     <span><code>{escape_html(officer_pw)}</code></span>
-                </div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 0.14rem; gap: 0.5rem; flex-wrap: wrap;">
-                    <span><b>Doctor:</b> <code>{escape_html(doc_user)}</code></span>
-                    <span><code>{escape_html(doc_pw)}</code></span>
-                </div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 0.14rem; gap: 0.5rem; flex-wrap: wrap;">
-                    <span><b>Nurse:</b> <code>{escape_html(nurse_user)}</code></span>
-                    <span><code>{escape_html(nurse_pw)}</code></span>
-                </div>
-                <div style="display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
-                    <span><b>Ops Manager:</b> <code>{escape_html(ops_user)}</code></span>
-                    <span><code>{escape_html(ops_pw)}</code></span>
                 </div>
             </div>
             """, unsafe_allow_html=True)

@@ -308,7 +308,7 @@ def _render_operational_forecast():
         mode="lines",
         line=dict(width=0),
         fill="tonexty",
-        fillcolor="rgba(37, 99, 235, 0.18)",
+        fillcolor="rgba(0, 173, 181, 0.16)",
         name=t("empirical_pi_90"),
         hoverinfo="x+y"
     ))
@@ -329,7 +329,7 @@ def _render_operational_forecast():
         y=future_vals,
         mode="lines",
         name=t("forecasted_demand"),
-        line=dict(color="#1E60F2", width=2.5),
+        line=dict(color="#006B73", width=2.5),
         hoverinfo="x+y"
     ))
 
@@ -464,7 +464,7 @@ def _render_split_conformal_section(
         st.markdown(f"""
         <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; min-height: 92px; padding: 0.75rem 1rem;">
             <div style="font-size: 0.78rem; font-weight: 600; color: #64748B;">{selected_dept} — Peak 90% Interval</div>
-            <div style="font-size: 1.45rem; font-weight: 800; color: #1E60F2; margin: 0.15rem 0;">
+            <div style="font-size: 1.45rem; font-weight: 800; color: #006B73; margin: 0.15rem 0;">
                 [{peak_lo}, {peak_hi}] {capacity_unit}
             </div>
             <div style="font-size: 0.72rem; color: #64748B;">Point Forecast: {peak_pt} at {peak_ts}</div>

@@ -104,13 +104,13 @@ def _style_shift_cell(val: object) -> str:
     s = str(val)
     if "(Care)" in s:
         if s.startswith("Morning"):
-            return "background-color: #DBEAFE; color: #1E40AF; font-weight: 600;"
+            return "background-color: #E6F7F8; color: #006B73; font-weight: 600;"
         if s.startswith("Evening"):
             return "background-color: #FEF3C7; color: #92400E; font-weight: 600;"
         if s.startswith("Night"):
-            return "background-color: #EDE9FE; color: #5B21B6; font-weight: 600;"
+            return "background-color: #E0F2FE; color: #075985; font-weight: 600;"
     if "(Standby)" in s:
-        return "background-color: #CCFBF1; color: #0F766E; font-weight: 600;"
+        return "background-color: #DCFCE7; color: #15803D; font-weight: 600;"
     if s == "Emergency Reserve":
         return "background-color: #F1F5F9; color: #64748B; font-style: italic;"
     if s == "OFF":
@@ -452,7 +452,7 @@ def render_r2_rostering_panel() -> None:
                 width="stretch",
             )
         with act_app:
-            can_approve = bool(actor_user and has_permission(actor_user, "roster.approve"))
+            can_approve = bool(actor_user and has_permission(actor_user, "optimization.manage"))
             if st.button(
                 "✅ Approve & Publish 7-Day Roster",
                 key="nr_approve_roster_btn",
@@ -486,8 +486,8 @@ def render_r2_rostering_panel() -> None:
         agg = cdf.groupby("Department", as_index=False)[["Required Staff", "Assigned Staff", "Standby Staff", "Shortage"]].sum()
         fig_cov = go.Figure()
         fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Required Staff"], name=t("required_staff"), marker_color="#94A3B8"))
-        fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Assigned Staff"], name=t("duty_patient_care"), marker_color="#2563EB"))
-        fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Standby Staff"], name=t("duty_standby"), marker_color="#14B8A6"))
+        fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Assigned Staff"], name=t("duty_patient_care"), marker_color="#006B73"))
+        fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Standby Staff"], name=t("duty_standby"), marker_color="#00ADB5"))
         if (agg["Shortage"] > 0).any():
             fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Shortage"], name=t("shortage"), marker_color="#DC2626"))
         fig_cov.update_layout(
@@ -555,12 +555,12 @@ def render_r2_rostering_panel() -> None:
             fig_sw.add_trace(go.Scatter(
                 x=sweep_df["Total Nurses"], y=sweep_df["Coverage (%)"],
                 mode="lines+markers", name=t("coverage_pct"),
-                line=dict(color="#2563EB", width=2.5), marker=dict(size=8),
+                line=dict(color="#006B73", width=2.5), marker=dict(size=8, color="#00ADB5"),
             ))
             fig_sw.add_trace(go.Scatter(
                 x=sweep_df["Total Nurses"], y=sweep_df["Slot Compliance (%)"],
                 mode="lines+markers", name=t("coverage_compliance_axis"),
-                line=dict(color="#10B981", width=2.2, dash="dash"), marker=dict(size=7),
+                line=dict(color="#16A34A", width=2.2, dash="dash"), marker=dict(size=7),
             ))
             fig_sw.add_vline(
                 x=wi["adjusted"]["total_nurses"], line_dash="dot", line_color="#DC2626",

@@ -66,17 +66,14 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 class AuthenticationRequiredError(PermissionError):
     """Application-level authorization error raised when a caller is unauthenticated."""
-    status_code: int = 401
 
 
 class AccessDeniedError(PermissionError):
     """Application-level authorization error raised when an authenticated user lacks permission."""
-    status_code: int = 403
 
 
 class RateLimitExceededError(RuntimeError):
     """Application-level throttling error raised when configured operation rate limits are exceeded."""
-    status_code: int = 429
 
     def __init__(
         self,
@@ -141,24 +138,14 @@ def _dispatch_pg_sync(fn):
 # Centralized Role Definitions
 ROLE_ADMIN = "ADMIN"
 ROLE_ADMISSION_OFFICER = "ADMISSION_OFFICER"
-ROLE_NURSE = "NURSE"
-ROLE_DOCTOR = "DOCTOR"
-ROLE_OPERATIONS_MANAGER = "HOSPITAL_OPERATIONS_MANAGER"
 
-VALID_ROLES = {
-    ROLE_ADMIN,
-    ROLE_ADMISSION_OFFICER,
-    ROLE_NURSE,
-    ROLE_DOCTOR,
-    ROLE_OPERATIONS_MANAGER,
-}
+VALID_ROLES = {ROLE_ADMIN, ROLE_ADMISSION_OFFICER}
 
 # Centralized Permissions Matrix
-# Least-privilege role boundaries across all five hospital roles
+# Least-privilege role boundaries
 ROLE_PERMISSIONS: Dict[str, Set[str]] = {
     ROLE_ADMIN: {
         "admissions.view",
-        "admissions.view_summary",
         "admissions.create",
         "admissions.update",
         "admissions.discharge",
@@ -168,19 +155,13 @@ ROLE_PERMISSIONS: Dict[str, Set[str]] = {
         "forecasting.manage",
         "optimization.view",
         "optimization.manage",
-        "roster.view",
-        "roster.view_own",
-        "roster.view_summary",
-        "roster.manage",
-        "roster.approve",
-        "whatif.run",
         "simulator.view",
         "inventory.view",
         "resources.manage",
         "decisions.manage",
         "audit.view",
         "users.manage",
-        "settings.view",
+        "settings.view"
     },
     ROLE_ADMISSION_OFFICER: {
         "admissions.view",
@@ -188,47 +169,8 @@ ROLE_PERMISSIONS: Dict[str, Set[str]] = {
         "admissions.update",
         "admissions.discharge",
         "beds.view",
-    },
-    ROLE_NURSE: {
-        "admissions.view",
-        "admissions.create",
-        "admissions.update",
-        "beds.view",
-        "analytics.view",
-        "inventory.view",
-        "roster.view_own",
-    },
-    ROLE_DOCTOR: {
-        "admissions.view",
-        "admissions.view_summary",
-        "admissions.create",
-        "admissions.update",
-        "admissions.discharge",
-        "beds.view",
-        "analytics.view",
-        "forecasting.view",
-        "optimization.view",
-        "simulator.view",
-        "inventory.view",
-        "roster.view_summary",
-    },
-    ROLE_OPERATIONS_MANAGER: {
-        "admissions.view_summary",
-        "beds.view",
-        "analytics.view",
-        "forecasting.view",
-        "optimization.view",
-        "simulator.view",
-        "inventory.view",
-        "whatif.run",
-        "roster.view_summary",
-    },
+    }
 }
-
-
-def get_permissions_matrix() -> Dict[str, List[str]]:
-    """Return a sorted copy of the centralized RBAC role-permission matrix."""
-    return {role: sorted(perms) for role, perms in ROLE_PERMISSIONS.items()}
 
 _RATE_LIMIT_LOCK = threading.RLock()
 _USERNAME_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{2,99}$")
@@ -664,6 +606,17 @@ def authenticate_user(
             action="auth.login",
             status="FAILED",
             details="Authentication failed (invalid credentials)"
+        )
+        return None
+
+    # 4b. Reject accounts with unsupported roles safely without deleting DB records
+    if str(user.get("role") or "").strip().upper() not in VALID_ROLES:
+        log_audit_event(
+            actor_username=user["username"],
+            actor_role=str(user.get("role") or "UNKNOWN"),
+            action="auth.login",
+            status="DENIED",
+            details=f"Authentication denied: unsupported role '{user.get('role')}'"
         )
         return None
 

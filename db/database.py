@@ -337,15 +337,9 @@ def init_db():
         demo_creds = get_demo_credentials()
         admin_uname, admin_pw = demo_creds.get("admin", ("admin", "Admin@Vital2026!"))
         officer_uname, officer_pw = demo_creds.get("admit_officer", ("admit_officer", "Admit@Vital2026!"))
-        doc_uname, doc_pw = demo_creds.get("doctor", ("doctor", "Doctor@Vital2026!"))
-        nurse_uname, nurse_pw = demo_creds.get("nurse", ("nurse", "Nurse@Vital2026!"))
-        ops_uname, ops_pw = demo_creds.get("ops_manager", ("ops_manager", "OpsMgr@Vital2026!"))
         demo_seed_rows = [
             (admin_uname, admin_pw, "ADMIN", "Dr. Rajesh Sharma (Medical Director)", "Hospital Administration"),
             (officer_uname, officer_pw, "ADMISSION_OFFICER", "Priya Nair (Lead Admission Officer)", "Central Admissions & Triage"),
-            (doc_uname, doc_pw, "DOCTOR", "Dr. Ananya Rao (Senior Attending Physician)", "Emergency Medicine"),
-            (nurse_uname, nurse_pw, "NURSE", "Anita Menon (Charge Nurse)", "ICU"),
-            (ops_uname, ops_pw, "HOSPITAL_OPERATIONS_MANAGER", "Vikram Desai (Hospital Operations Manager)", "Hospital Operations"),
         ]
         for uname, pw, role, fname, dept in demo_seed_rows:
             cursor.execute("SELECT id FROM users WHERE LOWER(username) = ?", (uname.lower(),))

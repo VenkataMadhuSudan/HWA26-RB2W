@@ -76,17 +76,17 @@ def render_floating_ai_assistant():
         height: 58px !important;
         min-height: 58px !important;
         border-radius: 50% !important;
-        background: linear-gradient(135deg, #1E60F2 0%, #1040B0 100%) !important;
+        background: linear-gradient(135deg, #008B95 0%, #006B73 100%) !important;
         color: #FFFFFF !important;
-        border: 2px solid rgba(255, 255, 255, 0.4) !important;
-        box-shadow: 0 10px 25px -4px rgba(30, 96, 242, 0.5), 0 6px 12px -2px rgba(15, 23, 42, 0.25) !important;
+        border: 2px solid rgba(255, 255, 255, 0.5) !important;
+        box-shadow: 0 10px 25px -4px rgba(0, 107, 115, 0.45), 0 6px 12px -2px rgba(0, 75, 82, 0.22) !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
         font-size: 1.45rem !important;
         cursor: pointer !important;
         z-index: 9990 !important;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
         padding: 0 !important;
         margin: 0 !important;
     }
@@ -97,12 +97,12 @@ def render_floating_ai_assistant():
     }
     div[class*="st-key-btn_floating_ai_trigger"] button:hover,
     div[data-testid*="btn_floating_ai_trigger"] button:hover {
-        transform: scale(1.1) translateY(-3px) !important;
-        box-shadow: 0 16px 32px -4px rgba(30, 96, 242, 0.65), 0 8px 16px -2px rgba(15, 23, 42, 0.35) !important;
+        transform: scale(1.08) translateY(-2px) !important;
+        box-shadow: 0 14px 28px -4px rgba(0, 107, 115, 0.55), 0 8px 16px -2px rgba(0, 75, 82, 0.28) !important;
         border-color: #FFFFFF !important;
     }
     div[class*="st-key-btn_floating_ai_trigger"] button:focus-visible {
-        outline: 3px solid #60A5FA !important;
+        outline: 3px solid #00ADB5 !important;
         outline-offset: 3px !important;
     }
 
@@ -114,7 +114,7 @@ def render_floating_ai_assistant():
         width: 58px;
         height: 58px;
         border-radius: 50%;
-        background: rgba(30, 96, 242, 0.35);
+        background: rgba(0, 173, 181, 0.35);
         animation: ai-pulse 2.5s infinite;
         z-index: 9989;
         pointer-events: none;
@@ -136,9 +136,9 @@ def render_floating_ai_assistant():
         max-width: calc(100vw - 36px) !important;
         max-height: 78vh !important;
         background: #FFFFFF !important;
-        border: 1px solid #CBD5E1 !important;
-        border-radius: 16px !important;
-        box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.28), 0 12px 24px -8px rgba(15, 23, 42, 0.16) !important;
+        border: 1px solid #DCE8EB !important;
+        border-radius: 12px !important;
+        box-shadow: 0 20px 44px -12px rgba(0, 75, 82, 0.24), 0 10px 20px -8px rgba(0, 75, 82, 0.14) !important;
         z-index: 9991 !important;
         overflow-y: auto !important;
         overflow-x: hidden !important;
@@ -182,15 +182,15 @@ def render_floating_ai_assistant():
         font-size: 0.67rem !important;
         line-height: 1.1 !important;
         border-radius: 12px !important;
-        background: #F1F5F9 !important;
-        border: 1px solid #CBD5E1 !important;
-        color: #334155 !important;
+        background: #F4F8FA !important;
+        border: 1px solid #DCE8EB !important;
+        color: #1F2937 !important;
         white-space: nowrap !important;
     }
     div[class*="st-key-btn_qa_chip_"] button:hover {
-        background: #E2E8F0 !important;
-        border-color: #94A3B8 !important;
-        color: #0F172A !important;
+        background: #E6F7F8 !important;
+        border-color: #008B95 !important;
+        color: #006B73 !important;
     }
     </style>
     """)
@@ -231,11 +231,11 @@ def render_floating_ai_assistant():
         with h_col1:
             st.html(f"""
             <div style="display: flex; align-items: center; gap: 0.5rem;">
-                <div style="width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #1E60F2, #0B4AD4); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.95rem; box-shadow: 0 2px 6px rgba(30,96,242,0.35);">
+                <div style="width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #008B95, #006B73); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.95rem; box-shadow: 0 2px 6px rgba(0,107,115,0.3);">
                     ✨
                 </div>
                 <div>
-                    <div style="font-size: 0.92rem; font-weight: 800; color: #0F172A; line-height: 1.15;">{t('fab_title')}</div>
+                    <div style="font-size: 0.92rem; font-weight: 800; color: #1F2937; line-height: 1.15;">{t('fab_title')}</div>
                     <div style="font-size: 0.69rem; color: #64748B;">{t('fab_subtitle')}</div>
                 </div>
             </div>
@@ -263,11 +263,11 @@ def render_floating_ai_assistant():
         is_fallback = summary.get("isFallback", True)
 
         badge_label = t("fab_rule_based") if is_fallback else f"{t('fab_ai_powered')} ({provider_name.title()})"
-        badge_color = "#3B82F6" if is_fallback else "#10B981"
-        badge_bg = "#EFF6FF" if is_fallback else "#ECFDF5"
+        badge_color = "#006B73" if is_fallback else "#16A34A"
+        badge_bg = "#E6F7F8" if is_fallback else "#ECFDF5"
 
         st.html(f"""
-        <div style="display: flex; justify-content: space-between; align-items: center; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.35rem 0.55rem; margin: 0.55rem 0 0.65rem 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; background: #F4F8FA; border: 1px solid #DCE8EB; border-radius: 8px; padding: 0.35rem 0.55rem; margin: 0.55rem 0 0.65rem 0;">
             <div style="font-size: 0.68rem; color: #64748B; display: flex; align-items: center; gap: 0.25rem;">
                 <span>🕒</span> <span>{t('fab_data_as_of')} <b>{data_as_of}</b></span>
             </div>
@@ -309,8 +309,8 @@ def render_floating_ai_assistant():
         insights = summary.get("keyInsights", [])
         for item in insights:
             sev = item.get("severity", "low")
-            sev_col = "#DC2626" if sev in ["critical", "high"] else ("#D97706" if sev == "medium" else "#2563EB")
-            sev_bg = "#FEE2E2" if sev in ["critical", "high"] else ("#FEF3C7" if sev == "medium" else "#EFF6FF")
+            sev_col = "#DC2626" if sev in ["critical", "high"] else ("#D97706" if sev == "medium" else "#0284C7")
+            sev_bg = "#FEE2E2" if sev in ["critical", "high"] else ("#FEF3C7" if sev == "medium" else "#E0F2FE")
 
             st.html(f"""
             <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.55rem 0.7rem; margin-bottom: 0.45rem; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
@@ -340,8 +340,8 @@ def render_floating_ai_assistant():
         attention = summary.get("attentionItems", [])
         for att in attention:
             sev_str = att.get("severity", "Medium")
-            s_color = "#DC2626" if sev_str in ["Critical", "High"] else ("#D97706" if sev_str == "Medium" else "#2563EB")
-            s_bg = "#FEE2E2" if sev_str in ["Critical", "High"] else ("#FEF3C7" if sev_str == "Medium" else "#EFF6FF")
+            s_color = "#DC2626" if sev_str in ["Critical", "High"] else ("#D97706" if sev_str == "Medium" else "#0284C7")
+            s_bg = "#FEE2E2" if sev_str in ["Critical", "High"] else ("#FEF3C7" if sev_str == "Medium" else "#E0F2FE")
             s_icon = "🔴" if sev_str in ["Critical", "High"] else ("🟠" if sev_str == "Medium" else "🟡")
 
             st.html(f"""
@@ -358,7 +358,7 @@ def render_floating_ai_assistant():
                 <div style="font-size: 0.71rem; color: #334155; line-height: 1.35; margin-bottom: 0.3rem;">
                     <b>{t('fab_impact_lbl')}</b> {att.get('impact')}
                 </div>
-                <div style="font-size: 0.70rem; color: #1D4ED8; background: #EFF6FF; border-radius: 5px; padding: 0.25rem 0.45rem; border: 1px solid #DBEAFE;">
+                <div style="font-size: 0.70rem; color: #006B73; background: #E6F7F8; border-radius: 5px; padding: 0.25rem 0.45rem; border: 1px solid #B8D4D8;">
                     <b>{t('fab_action_lbl')}</b> {att.get('suggestedAction')}
                 </div>
             </div>
@@ -376,9 +376,9 @@ def render_floating_ai_assistant():
         actions = summary.get("recommendedActions", [])
         for act in actions:
             pri = act.get("priority", "High")
-            p_badge = "#10B981" if pri == "High" else "#3B82F6"
+            p_badge = "#16A34A" if pri == "High" else "#008B95"
             st.html(f"""
-            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.55rem 0.7rem; margin-bottom: 0.45rem;">
+            <div style="background: #F4F8FA; border: 1px solid #DCE8EB; border-radius: 8px; padding: 0.55rem 0.7rem; margin-bottom: 0.45rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.2rem;">
                     <div style="font-size: 0.75rem; font-weight: 700; color: #0F172A;">{act.get('title')}</div>
                     <span style="font-size: 0.64rem; font-weight: 700; color: #FFFFFF; background: {p_badge}; padding: 1px 5px; border-radius: 4px;">{pri} Priority</span>
@@ -583,7 +583,7 @@ def render_floating_ai_assistant():
             for idx, item in enumerate(qa_history):
                 # Question header pill
                 st.html(f"""
-                <div style="background: #F1F5F9; border-left: 3px solid #3B82F6; border-radius: 6px; padding: 0.4rem 0.55rem; margin-top: 0.35rem; margin-bottom: 0.25rem;">
+                <div style="background: #E6F7F8; border-left: 3px solid #008B95; border-radius: 6px; padding: 0.4rem 0.55rem; margin-top: 0.35rem; margin-bottom: 0.25rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <span style="font-size: 0.74rem; font-weight: 700; color: #0F172A;">Q: {_escape_html(item.get('question'))}</span>
                         <span style="font-size: 0.64rem; color: #64748B;">{_escape_html(item.get('timestamp', ''))}</span>

@@ -12,7 +12,7 @@ from services.auth_service import (
     get_current_user, require_permission, get_all_users, create_new_user, toggle_user_status, delete_user,
     update_user_password, update_user_profile, validate_password_complexity,
     get_recent_audit_logs, logout_user, has_permission, verify_audit_integrity,
-    ROLE_ADMIN, ROLE_ADMISSION_OFFICER, ROLE_DOCTOR, ROLE_NURSE, ROLE_OPERATIONS_MANAGER,
+    ROLE_ADMIN, ROLE_ADMISSION_OFFICER,
 )
 from ui.components import render_top_nav, render_footer, escape_html, format_safe_ui_error
 from localization import SUPPORTED_LANGUAGES, get_current_language, set_current_language, t
@@ -146,10 +146,6 @@ def show_settings_view():
     users_list = get_all_users(actor_user=user)
     admin_count = sum(1 for u in users_list if u.get("role") == ROLE_ADMIN and u.get("is_active", 1))
     officer_count = sum(1 for u in users_list if u.get("role") == ROLE_ADMISSION_OFFICER and u.get("is_active", 1))
-    clin_ops_count = sum(
-        1 for u in users_list
-        if u.get("role") in (ROLE_DOCTOR, ROLE_NURSE, ROLE_OPERATIONS_MANAGER) and u.get("is_active", 1)
-    )
     active_total = sum(1 for u in users_list if u.get("is_active", 1))
 
     # ── 4 Glassmorphism KPI Cards ──
@@ -183,7 +179,7 @@ def show_settings_view():
                 </span>
             </div>
             <div class="vo-set-kpi-value">{officer_count}</div>
-            <div class="vo-set-kpi-foot"><span class="vo-set-kpi-dot" style="background:#06B6D4;"></span><span>+{clin_ops_count} Clinical / Ops Active</span></div>
+            <div class="vo-set-kpi-foot"><span class="vo-set-kpi-dot" style="background:#06B6D4;"></span><span>Admission Scoped Access</span></div>
         </div>
         <div class="vo-set-kpi-card accent-emerald" tabindex="0">
             <div class="vo-set-kpi-top">
@@ -454,9 +450,6 @@ def show_settings_view():
                                 "All Roles",
                                 ROLE_ADMIN,
                                 ROLE_ADMISSION_OFFICER,
-                                ROLE_DOCTOR,
-                                ROLE_NURSE,
-                                ROLE_OPERATIONS_MANAGER,
                             ],
                             key="set_dir_role",
                             label_visibility="collapsed",
@@ -563,7 +556,7 @@ def show_settings_view():
                             <div class="vo-set-user-id">
                                 <span class="vo-set-avatar">{escape_html(initials)}</span>
                                 <div>
-                                    <div style="font-size: 0.92rem; font-weight: 700; color: #10234B;">{escape_html(raw_name)}</div>
+                                    <div style="font-size: 0.92rem; font-weight: 700; color: #1F2937;">{escape_html(raw_name)}</div>
                                     <div style="font-size: 0.74rem; color: #475569;">@{escape_html(selected_username)} &bull; {escape_html(selected_obj.get('department') or 'General Hospital')}</div>
                                 </div>
                             </div>
@@ -590,9 +583,6 @@ def show_settings_view():
                             role_choices = [
                                 ROLE_ADMIN,
                                 ROLE_ADMISSION_OFFICER,
-                                ROLE_DOCTOR,
-                                ROLE_NURSE,
-                                ROLE_OPERATIONS_MANAGER,
                             ]
                             cur_role_val = selected_obj.get("role", ROLE_ADMISSION_OFFICER)
                             cur_role_idx = role_choices.index(cur_role_val) if cur_role_val in role_choices else 1
@@ -725,23 +715,10 @@ def show_settings_view():
 
                 f3, f4 = st.columns(2)
                 with f3:
-                    _role_labels = {
-                        ROLE_ADMISSION_OFFICER: "Admission Officer (Admission Scoped)",
-                        ROLE_DOCTOR: "Doctor (Clinical & Forecast Scoped)",
-                        ROLE_NURSE: "Nurse (Roster & Ward Scoped)",
-                        ROLE_OPERATIONS_MANAGER: "Hospital Operations Manager (Analytics & What-If)",
-                        ROLE_ADMIN: "Admin (Full Command Center)",
-                    }
                     new_role = st.selectbox(
                         "Assigned Role *",
-                        [
-                            ROLE_ADMISSION_OFFICER,
-                            ROLE_DOCTOR,
-                            ROLE_NURSE,
-                            ROLE_OPERATIONS_MANAGER,
-                            ROLE_ADMIN,
-                        ],
-                        format_func=lambda x: _role_labels.get(x, x),
+                        [ROLE_ADMISSION_OFFICER, ROLE_ADMIN],
+                        format_func=lambda x: "Admission Officer (Admission Scoped)" if x == ROLE_ADMISSION_OFFICER else "Admin (Full Command Center)",
                         key="new_u_role"
                     )
                 with f4:
@@ -813,8 +790,8 @@ def show_settings_view():
                     </div>
                     <span class="vo-set-section-badge teal">RBAC Matrix</span>
                 </div>
-                <div style="background: #F4F7FF; border-radius: 10px; border: 1px solid rgba(23,105,255,0.14); padding: 0.85rem; font-size: 0.79rem; color: #334155; line-height: 1.6;">
-                    <b style="color: #1769FF;">ADMIN Capabilities:</b>
+                <div style="background: #F4F8FA; border-radius: 10px; border: 1px solid #DCE8EB; padding: 0.85rem; font-size: 0.79rem; color: #334155; line-height: 1.6;">
+                    <b style="color: #006B73;">ADMIN Capabilities:</b>
                     <ul style="margin: 0.25rem 0 0.65rem 1.05rem; padding: 0;">
                         <li>Full Hospital Command Center Dashboard &amp; Operational KPIs</li>
                         <li>AI Dashboard Summarizer &amp; Follow-up Q&amp;A Assistant</li>
@@ -825,16 +802,12 @@ def show_settings_view():
                         <li>System Settings &amp; User Access Management</li>
                     </ul>
                     <b style="color: #059669;">ADMISSION_OFFICER Capabilities:</b>
-                    <ul style="margin: 0.25rem 0 0.55rem 1.05rem; padding: 0;">
-                        <li>Admission &amp; Bed Allocation Workspace</li>
-                        <li>Patient Clinical Intake, Transfer &amp; Discharge</li>
-                        <li>Real-Time Departmental Bed Availability Matrix</li>
-                    </ul>
-                    <b style="color: #0284C7;">DOCTOR · NURSE · HOSPITAL_OPERATIONS_MANAGER:</b>
                     <ul style="margin: 0.25rem 0 0 1.05rem; padding: 0;">
-                        <li><b>Doctor:</b> Masked admission status, ward beds, forecasts &amp; surge alerts</li>
-                        <li><b>Nurse:</b> Personal 7-day duty roster, ward bed status &amp; masked unit census</li>
-                        <li><b>Operations Manager:</b> Aggregated hospital analytics, forecasts &amp; CP-SAT What-If</li>
+                        <li>Admission &amp; Bed Allocation Workspace</li>
+                        <li>Patient Clinical Intake &amp; Demographic Registration</li>
+                        <li>Real-Time Departmental Bed Availability Matrix</li>
+                        <li>Active Inpatient Roster &amp; Disposition Tracking</li>
+                        <li>Clinical Patient Discharge &amp; Immediate Bed Release</li>
                     </ul>
                 </div>
                 """, unsafe_allow_html=True)

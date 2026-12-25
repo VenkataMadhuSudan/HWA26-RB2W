@@ -145,18 +145,20 @@ OR_RATE = 67
 
 # Color Palette
 COLORS = {
-    "primary": "#1E60F2",
-    "primary_dark": "#0B192C",
-    "sidebar_bg": "#071426",
+    "primary": "#00ADB5",
+    "secondary": "#008B95",
+    "primary_dark": "#006B73",
+    "primary_light": "#E6F7F8",
+    "sidebar_bg": "#005960",
     "card_bg": "#FFFFFF",
-    "bg_light": "#F4F7FC",
-    "text_dark": "#1E293B",
+    "bg_light": "#F4F8FA",
+    "text_dark": "#1F2937",
     "text_muted": "#64748B",
-    "danger": "#EF4444",
+    "danger": "#DC2626",
     "warning": "#F59E0B",
-    "success": "#10B981",
-    "info": "#3B82F6",
-    "border": "#E2E8F0"
+    "success": "#16A34A",
+    "info": "#0284C7",
+    "border": "#DCE8EB"
 }
 
 
@@ -356,17 +358,5 @@ def get_demo_credentials() -> dict:
         "admit_officer": (
             os.getenv("DEMO_OFFICER_USER", "admit_officer").strip() or "admit_officer",
             os.getenv("DEMO_OFFICER_PASSWORD", "Admit@Vital2026!"),
-        ),
-        "doctor": (
-            os.getenv("DEMO_DOCTOR_USER", "doctor").strip() or "doctor",
-            os.getenv("DEMO_DOCTOR_PASSWORD", "Doctor@Vital2026!"),
-        ),
-        "nurse": (
-            os.getenv("DEMO_NURSE_USER", "nurse").strip() or "nurse",
-            os.getenv("DEMO_NURSE_PASSWORD", "Nurse@Vital2026!"),
-        ),
-        "ops_manager": (
-            os.getenv("DEMO_OPS_USER", "ops_manager").strip() or "ops_manager",
-            os.getenv("DEMO_OPS_PASSWORD", "OpsMgr@Vital2026!"),
         ),
     }

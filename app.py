@@ -25,13 +25,7 @@ from ui.navigation import (
     ADMISSION_ROSTER_PAGE,
     ADMISSION_SECTION_BY_PAGE,
     ADMISSION_SETTINGS_PAGE,
-    DOCTOR_DASHBOARD_PAGE,
     LEGACY_ADMISSION_WORKSPACE_PAGE,
-    NURSE_DASHBOARD_PAGE,
-    OPS_DASHBOARD_PAGE,
-    OPS_WHATIF_PAGE,
-    ROLE_SETTINGS_PAGE,
-    get_default_page_for_role,
 )
 from services.auth_service import get_current_user, has_permission
 from localization import t
@@ -72,15 +66,14 @@ if not current_user:
     current_user = {"role": "GUEST", "full_name": "Guest", "username": "guest"}
 
 # Initialize Session State
-_role_upper = str(current_user.get("role") or "").strip().upper()
 if "current_page" not in st.session_state:
-    st.session_state["current_page"] = get_default_page_for_role(_role_upper)
-elif _role_upper == "ADMISSION_OFFICER":
+    if current_user["role"] == "ADMISSION_OFFICER":
+        st.session_state["current_page"] = ADMISSION_REGISTER_PAGE
+    else:
+        st.session_state["current_page"] = "Dashboard"
+elif current_user["role"] == "ADMISSION_OFFICER":
     if st.session_state["current_page"] not in ADMISSION_SECTION_BY_PAGE:
         st.session_state["current_page"] = ADMISSION_REGISTER_PAGE
-elif _role_upper != "ADMIN":
-    if st.session_state["current_page"] in ADMISSION_SECTION_BY_PAGE or st.session_state.get("current_page") == LEGACY_ADMISSION_WORKSPACE_PAGE:
-        st.session_state["current_page"] = get_default_page_for_role(_role_upper)
 elif st.session_state["current_page"] in ADMISSION_SECTION_BY_PAGE or st.session_state.get("current_page") == LEGACY_ADMISSION_WORKSPACE_PAGE:
     st.session_state["current_page"] = "Dashboard"
 st.session_state["theme"] = "Light Mode"
@@ -101,27 +94,27 @@ with st.sidebar:
     </div>
     """)
 
-    # User Profile & Role Card (Frosted Dark-Slate Glass)
-    role_badge_color = "#93C5FD" if current_user["role"] == "ADMIN" else "#6EE7B7"
-    role_badge_bg = "rgba(37, 99, 235, 0.24)" if current_user["role"] == "ADMIN" else "rgba(16, 185, 129, 0.20)"
-    role_badge_border = "rgba(96, 165, 250, 0.40)" if current_user["role"] == "ADMIN" else "rgba(52, 211, 153, 0.40)"
+    # User Profile & Role Card (Clean Teal Sidebar Card)
+    role_badge_color = "#FFFFFF" if current_user["role"] == "ADMIN" else "#D1FAE5"
+    role_badge_bg = "rgba(0, 173, 181, 0.34)" if current_user["role"] == "ADMIN" else "rgba(22, 163, 74, 0.28)"
+    role_badge_border = "rgba(230, 247, 248, 0.45)" if current_user["role"] == "ADMIN" else "rgba(134, 239, 172, 0.48)"
     st.html(f"""
     <div class="sidebar-user-card">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.3rem;">
-            <div style="font-size: 0.82rem; font-weight: 700; color: #F8FAFC; line-height: 1.25;">{escape_html(current_user.get('full_name'))}</div>
-            <span style="width: 7px; height: 7px; border-radius: 50%; background: #10B981; flex-shrink: 0;"></span>
+            <div style="font-size: 0.82rem; font-weight: 700; color: #FFFFFF; line-height: 1.25;">{escape_html(current_user.get('full_name'))}</div>
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; flex-shrink: 0;"></span>
         </div>
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;">
             <span style="font-size: 0.65rem; font-weight: 700; background: {role_badge_bg}; color: {role_badge_color}; padding: 0.12rem 0.5rem; border-radius: 999px; border: 1px solid {role_badge_border}; flex-shrink: 0;">
                 {escape_html(current_user.get('role'))}
             </span>
-            <span style="font-size: 0.68rem; color: #94A3B8; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{escape_html(current_user.get('department', 'Hospital'))}</span>
+            <span style="font-size: 0.68rem; color: #CDECEE; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{escape_html(current_user.get('department', 'Hospital'))}</span>
         </div>
     </div>
     """)
 
     # Define Navigation Options based on Centralized RBAC
-    if _role_upper == "ADMISSION_OFFICER":
+    if current_user["role"] == "ADMISSION_OFFICER":
         from services.admission_service import get_active_admissions
         active_admission_count = len(get_active_admissions(actor_user=current_user))
         nav_options = [
@@ -133,37 +126,6 @@ with st.sidebar:
             ADMISSION_REGISTER_PAGE: t("adm_nav_register"),
             ADMISSION_ROSTER_PAGE: t("adm_nav_roster", count=active_admission_count),
             ADMISSION_MATRIX_PAGE: t("adm_nav_matrix"),
-        }
-    elif _role_upper == "DOCTOR":
-        nav_options = [
-            DOCTOR_DASHBOARD_PAGE,
-            "Demand Forecasting",
-            "Inventory Forecasting",
-        ]
-        nav_display_labels = {
-            DOCTOR_DASHBOARD_PAGE: "🩺 Doctor Dashboard",
-            "Demand Forecasting": t("nav_demand_forecast"),
-            "Inventory Forecasting": t("nav_inventory"),
-        }
-    elif _role_upper == "NURSE":
-        nav_options = [
-            NURSE_DASHBOARD_PAGE,
-        ]
-        nav_display_labels = {
-            NURSE_DASHBOARD_PAGE: "👩‍⚕️ Nurse Duty Dashboard",
-        }
-    elif _role_upper == "HOSPITAL_OPERATIONS_MANAGER":
-        nav_options = [
-            OPS_DASHBOARD_PAGE,
-            "Demand Forecasting",
-            OPS_WHATIF_PAGE,
-            "Inventory Forecasting",
-        ]
-        nav_display_labels = {
-            OPS_DASHBOARD_PAGE: "📊 Operations Analytics",
-            "Demand Forecasting": t("nav_demand_forecast"),
-            OPS_WHATIF_PAGE: "👩‍⚕️ Roster & What-If Sim",
-            "Inventory Forecasting": t("nav_inventory"),
         }
     else:
         # ADMIN has full executive, analytics, forecasting, optimization, and auditing access
@@ -214,10 +176,6 @@ with st.sidebar:
         ADMISSION_REGISTER_PAGE: "nav_btn_adm_register",
         ADMISSION_ROSTER_PAGE: "nav_btn_adm_roster",
         ADMISSION_MATRIX_PAGE: "nav_btn_adm_matrix",
-        DOCTOR_DASHBOARD_PAGE: "nav_btn_doc_dashboard",
-        NURSE_DASHBOARD_PAGE: "nav_btn_nurse_dashboard",
-        OPS_DASHBOARD_PAGE: "nav_btn_ops_dashboard",
-        OPS_WHATIF_PAGE: "nav_btn_ops_whatif",
     }
 
     with st.container(key="sidebar_nav_menu"):
@@ -245,7 +203,7 @@ with st.sidebar:
             if not is_settings_active:
                 st.session_state["current_page"] = "Settings"
                 st.rerun()
-    elif _role_upper == "ADMISSION_OFFICER":
+    elif current_user.get("role") == "ADMISSION_OFFICER":
         is_settings_active = (st.session_state.get("current_page") == ADMISSION_SETTINGS_PAGE)
         if st.button(
             "⚙️",
@@ -256,17 +214,6 @@ with st.sidebar:
             if not is_settings_active:
                 st.session_state["current_page"] = ADMISSION_SETTINGS_PAGE
                 st.rerun()
-    else:
-        is_settings_active = (st.session_state.get("current_page") == ROLE_SETTINGS_PAGE)
-        if st.button(
-            "⚙️",
-            key="btn_sidebar_settings",
-            help=t("nav_settings"),
-            type="primary" if is_settings_active else "secondary",
-        ):
-            if not is_settings_active:
-                st.session_state["current_page"] = ROLE_SETTINGS_PAGE
-                st.rerun()
 
 # --- Main View Router with Defense-in-Depth Permission Verification ---
 active_view = st.session_state["current_page"]
@@ -274,52 +221,16 @@ active_view = st.session_state["current_page"]
 if active_view in ADMISSION_SECTION_BY_PAGE:
     if current_user.get("role") != "ADMISSION_OFFICER":
         st.warning(t("admission_restricted_notice"))
-        st.session_state["current_page"] = get_default_page_for_role(_role_upper)
+        st.session_state["current_page"] = "Dashboard"
         st.rerun()
     else:
         from ui.views.admission_workspace import show_admission_workspace
         show_admission_workspace(
             section=ADMISSION_SECTION_BY_PAGE[active_view]
         )
-elif active_view == DOCTOR_DASHBOARD_PAGE:
-    if _role_upper not in ("DOCTOR", "ADMIN"):
-        st.error(t("access_denied"))
-    else:
-        from ui.views.role_dashboards import show_doctor_dashboard
-        show_doctor_dashboard()
-elif active_view == NURSE_DASHBOARD_PAGE:
-    if _role_upper not in ("NURSE", "ADMIN"):
-        st.error(t("access_denied"))
-    else:
-        from ui.views.role_dashboards import show_nurse_dashboard
-        show_nurse_dashboard()
-elif active_view == OPS_DASHBOARD_PAGE:
-    if _role_upper not in ("HOSPITAL_OPERATIONS_MANAGER", "ADMIN"):
-        st.error(t("access_denied"))
-    else:
-        from ui.views.role_dashboards import show_operations_manager_dashboard
-        show_operations_manager_dashboard()
-elif active_view == OPS_WHATIF_PAGE:
-    if not has_permission(current_user, "whatif.run"):
-        st.error(t("access_denied"))
-    else:
-        from ui.views.role_dashboards import show_ops_staffing_view
-        show_ops_staffing_view()
-elif active_view == ROLE_SETTINGS_PAGE:
-    from ui.views.role_dashboards import show_role_preferences_view
-    show_role_preferences_view(back_page=get_default_page_for_role(_role_upper))
 elif active_view == "Dashboard":
     if not has_permission(current_user, "analytics.view"):
         st.error(t("access_denied_dashboard"))
-    elif _role_upper == "DOCTOR":
-        from ui.views.role_dashboards import show_doctor_dashboard
-        show_doctor_dashboard()
-    elif _role_upper == "NURSE":
-        from ui.views.role_dashboards import show_nurse_dashboard
-        show_nurse_dashboard()
-    elif _role_upper == "HOSPITAL_OPERATIONS_MANAGER":
-        from ui.views.role_dashboards import show_operations_manager_dashboard
-        show_operations_manager_dashboard()
     else:
         from ui.views.dashboard import show_dashboard
         show_dashboard()
@@ -390,7 +301,7 @@ elif active_view == "Inventory Forecasting":
 
         st.markdown(f"""
         <div style="margin-bottom: 1.5rem;">
-            <h2 style="font-weight: 800; color: #0F172A; margin-bottom: 0.25rem;">{t("inventory_title")}</h2>
+            <h2 style="font-weight: 800; color: #1F2937; margin-bottom: 0.25rem;">{t("inventory_title")}</h2>
             <p style="color: #64748B;">{t("inventory_subtitle")}</p>
         </div>
         """, unsafe_allow_html=True)
@@ -484,10 +395,10 @@ elif active_view == "Inventory Forecasting":
                 '<div style="background: #ECFDF5; color: #047857; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 6px; border: 1px solid #A7F3D0;">✅ Blood Buffers Adequate</div>'
             )
             st.markdown(f"""
-            <div style="margin-top: 2.25rem; margin-bottom: 1.15rem; border-top: 1px solid #E2E8F0; padding-top: 1.5rem;">
+            <div style="margin-top: 2.25rem; margin-bottom: 1.15rem; border-top: 1px solid #DCE8EB; padding-top: 1.5rem;">
                 <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
                     <div>
-                        <h3 style="font-weight: 800; color: #0F172A; margin-bottom: 0.25rem; font-size: 1.35rem; display: flex; align-items: center; gap: 0.45rem;">
+                        <h3 style="font-weight: 800; color: #1F2937; margin-bottom: 0.25rem; font-size: 1.35rem; display: flex; align-items: center; gap: 0.45rem;">
                             <span>🩸</span> Hospital Blood Bank & Transfusion Backup Reserves
                         </h3>
                         <p style="color: #64748B; font-size: 0.88rem; margin: 0;">

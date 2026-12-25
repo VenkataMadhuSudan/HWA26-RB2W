@@ -126,10 +126,10 @@ def get_sorted_hospital_alerts() -> list[dict]:
 def _severity_palette(sev_raw: str) -> tuple[str, str, str, str]:
     sev_lower = sev_raw.strip().lower()
     if sev_lower in ("critical", "high"):
-        return "#FEE2E2", "#DC2626", "#FECACA", "#EF4444"
+        return "#FEE2E2", "#DC2626", "#FECACA", "#DC2626"
     if sev_lower == "medium":
-        return "#FEF3C7", "#D97706", "#FDE68A", "#F59E0B"
-    return "#EFF6FF", "#2563EB", "#BFDBFE", "#3B82F6"
+        return "#FEF3C7", "#B45309", "#FDE68A", "#F59E0B"
+    return "#E0F2FE", "#075985", "#BAE6FD", "#0284C7"
 
 
 def _close_notifications_dialog() -> None:
