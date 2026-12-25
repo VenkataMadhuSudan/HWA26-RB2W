@@ -2008,14 +2008,14 @@ def approve_nurse_roster(
 ) -> Dict[str, Any]:
     """
     Validate, persist, and approve a generated 7-day nurse roster in SQLite `approved_nurse_rosters`.
-    Enforces 'roster.approve' permission (ADMIN only) and refuses invalid rosters with labor violations.
+    Enforces 'optimization.manage' permission (ADMIN only) and refuses invalid rosters with labor violations.
     """
     import json
     import sqlite3
     from config import DB_PATH, utc_now_str
     from services.auth_service import log_audit_event, require_permission
 
-    require_permission("roster.approve", actor_user)
+    require_permission("optimization.manage", actor_user)
     actor_uname = str((actor_user or {}).get("username") or "admin").strip().lower()
     actor_role = str((actor_user or {}).get("role") or "ADMIN").strip().upper()
 
@@ -2139,11 +2139,8 @@ def get_approved_roster_history(
     from config import DB_PATH
     from services.auth_service import has_permission, require_permission
 
-    if not actor_user or not any(
-        has_permission(actor_user, p)
-        for p in ("roster.view", "roster.view_own", "roster.view_summary", "optimization.view")
-    ):
-        require_permission("roster.view", actor_user)
+    if not actor_user or not has_permission(actor_user, "optimization.view"):
+        require_permission("optimization.view", actor_user)
 
     safe_limit = max(1, min(int(limit), 100))
     target_db = Path(db_path or DB_PATH)
@@ -2184,11 +2181,8 @@ def get_latest_approved_roster(
     from config import DB_PATH
     from services.auth_service import has_permission, require_permission
 
-    if not actor_user or not any(
-        has_permission(actor_user, p)
-        for p in ("roster.view", "roster.view_own", "roster.view_summary", "optimization.view")
-    ):
-        require_permission("roster.view", actor_user)
+    if not actor_user or not has_permission(actor_user, "optimization.view"):
+        require_permission("optimization.view", actor_user)
 
     target_db = Path(db_path or DB_PATH)
     if not target_db.exists():
@@ -2216,80 +2210,6 @@ def get_latest_approved_roster(
         conn.close()
 
 
-def get_nurse_personal_roster(
-    actor_user: Optional[Dict[str, Any]] = None,
-    db_path: Optional[Path] = None,
-) -> Dict[str, Any]:
-    """
-    Return ONLY the authenticated nurse's assigned weekly duty roster and department
-    shift-coverage summary, never exposing other staff members' confidential records
-    or full hospital roster administration data.
-    """
-    from services.auth_service import has_permission, require_permission
-
-    if not actor_user or not (
-        has_permission(actor_user, "roster.view_own") or has_permission(actor_user, "roster.view")
-    ):
-        require_permission("roster.view_own", actor_user)
-
-    raw_dept = str(actor_user.get("department") or "ICU").strip()
-    dept_lower = raw_dept.lower()
-    if "icu" in dept_lower:
-        target_dept = "ICU"
-    elif "emergency" in dept_lower or dept_lower.startswith("ed"):
-        target_dept = "Emergency"
-    else:
-        target_dept = "General Ward"
-
-    approved = get_latest_approved_roster(actor_user=actor_user, db_path=db_path)
-    if approved:
-        rdata = approved.get("roster_data") or {}
-        att_rows = rdata.get("attendance_rows") or []
-        cov_rows = rdata.get("coverage_rows") or []
-        day_labels = rdata.get("day_labels") or []
-        roster_status = approved.get("status", "APPROVED")
-        approved_by = approved.get("approved_by") or "-"
-        approved_at = approved.get("approved_at") or "-"
-    else:
-        fc_dem = load_7day_forecast_demand()
-        solved = NurseRosterOptimizer(time_limit_seconds=3.0).solve(
-            start_date=fc_dem.get("start_date"),
-            forecast_daily_arrivals=fc_dem.get("daily_ed_arrivals"),
-        )
-        att_rows = solved["attendance_df"].to_dict(orient="records")
-        cov_rows = solved["patient_care_df"].to_dict(orient="records")
-        day_labels = solved.get("day_labels") or []
-        roster_status = "BASELINE PREVIEW (Pending Admin Approval)"
-        approved_by = "Pending"
-        approved_at = "-"
-
-    dept_rows = [r for r in att_rows if str(r.get("Department", "")).lower() == target_dept.lower()]
-    username_l = str(actor_user.get("username") or "").strip().lower()
-    assigned_row = next(
-        (
-            r for r in dept_rows
-            if username_l and (
-                username_l in str(r.get("Staff ID", "")).lower()
-                or username_l in str(r.get("Staff Name", "")).lower()
-            )
-        ),
-        dept_rows[0] if dept_rows else (att_rows[0] if att_rows else {}),
-    )
-    dept_cov_rows = [r for r in cov_rows if str(r.get("Department", "")).lower() == target_dept.lower()]
-
-    return {
-        "nurse_username": actor_user.get("username"),
-        "nurse_name": actor_user.get("full_name"),
-        "department": target_dept,
-        "roster_status": roster_status,
-        "approved_by": approved_by,
-        "approved_at": approved_at,
-        "day_labels": day_labels,
-        "assigned_slot": assigned_row,
-        "department_coverage": dept_cov_rows,
-    }
-
-
 def run_audited_what_if(
     base_staff_counts: Dict[str, int],
     staff_delta: int,
@@ -2301,13 +2221,11 @@ def run_audited_what_if(
     policy: Optional[Union[WorkforcePolicy, Dict[str, Any]]] = None,
     actor_user: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Enforce 'whatif.run' RBAC permission, execute OR-Tools CP-SAT what-if analysis, and audit."""
+    """Enforce 'optimization.manage' RBAC permission, execute OR-Tools CP-SAT what-if analysis, and audit."""
     from services.auth_service import has_permission, log_audit_event, require_permission
 
-    if not actor_user or not (
-        has_permission(actor_user, "whatif.run") or has_permission(actor_user, "optimization.manage")
-    ):
-        require_permission("whatif.run", actor_user)
+    if not actor_user or not has_permission(actor_user, "optimization.manage"):
+        require_permission("optimization.manage", actor_user)
 
     res = run_staff_what_if(
         base_staff_counts=base_staff_counts,
@@ -2319,7 +2237,7 @@ def run_audited_what_if(
         policy=policy,
     )
     actor_uname = str(actor_user.get("username") or "system").strip().lower()
-    actor_role = str(actor_user.get("role") or "HOSPITAL_OPERATIONS_MANAGER").strip().upper()
+    actor_role = str(actor_user.get("role") or "ADMIN").strip().upper()
     log_audit_event(
         actor_username=actor_uname,
         actor_role=actor_role,

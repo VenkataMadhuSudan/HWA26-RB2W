@@ -472,10 +472,10 @@ def validate_server_session(
         )
         return None
 
-    from services.auth_service import _compute_session_binding, get_user_by_username
+    from services.auth_service import VALID_ROLES, _compute_session_binding, get_user_by_username
 
     user = get_user_by_username(session_row["username"], raise_on_error=True)
-    if not user or not user.get("is_active"):
+    if not user or not user.get("is_active") or str(user.get("role") or "").strip().upper() not in VALID_ROLES:
         revoke_server_session(session_token)
         return None
 

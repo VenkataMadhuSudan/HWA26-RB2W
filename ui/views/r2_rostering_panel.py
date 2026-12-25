@@ -452,7 +452,7 @@ def render_r2_rostering_panel() -> None:
                 width="stretch",
             )
         with act_app:
-            can_approve = bool(actor_user and has_permission(actor_user, "roster.approve"))
+            can_approve = bool(actor_user and has_permission(actor_user, "optimization.manage"))
             if st.button(
                 "✅ Approve & Publish 7-Day Roster",
                 key="nr_approve_roster_btn",

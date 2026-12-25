@@ -46,7 +46,7 @@ VitalOptima unifies **live transactional bed management**, **Google OR-Tools MIL
 | **R1: Live Bed Management & Surge Playbook** | Atomic admit/transfer/discharge, `idx_active_bed_occupancy` unique index, server-side isolation bed validation, Surge Mode & Surge Book restoration, empirical LOS-scored 6h discharge predictions (forecast-only) | `services/admission_service.py`, `services/bed_board_service.py`, `services/surge_service.py`, `ui/bed_board.py`, `ui/surge_book.py`, `ui/views/admission_workspace.py` | `tests/test_r1_surge_and_bed_validation.py`, `tests/test_admission_concurrency.py`, `tests/test_multiprocess_concurrency.py`, `tests/test_isolation_recommendations.py` |
 | **R2: Forecast Validation & Nurse Rostering** | Leakage-free ML forecasts (`shift(1)`), chronological calibration holdout (`cal_fit` → `cal_eval`), ~90% split/adaptive conformal intervals with regime & horizon coverage, 3-phase lexicographic CP-SAT 7-day nurse rostering + staff what-if | `models/forecaster.py`, `models/public_forecast_validator.py`, `models/nurse_roster.py`, `models/scenario_optimizer.py`, `ui/views/r2_validation_panel.py`, `ui/views/r2_rostering_panel.py` | `tests/test_r2_validation_and_rostering.py`, `tests/test_forecast_integrity.py`, `tests/test_external_validation.py`, `tests/test_real_datasets.py`, `tests/test_scenario_optimizer.py` |
 | **R3: HL7 FHIR R4 Integration** | Bidirectional `Patient`, `Location`, `Encounter` sync with HAPI FHIR, bed safety validation, `BEGIN IMMEDIATE` atomic queue claiming (`_claim_due_queue_items`), background worker, 3-retry exponential backoff, loop prevention, Bed Board `LOCAL`/`FHIR` badges | `services/fhir_client.py`, `services/fhir_sync_service.py`, `ui/views/fhir_settings_panel.py`, `scripts/seed_fhir_demo.py`, `scripts/mc3_fhir_demo.py` | `tests/test_fhir_integration.py` |
-| **R4: RBAC & Admission Record Security** | `ADMIN`, `ADMISSION_OFFICER`, `NURSE`, `DOCTOR` least-privilege RBAC, FastAPI REST endpoints (`401`/`403`/`429`), PBKDF2-HMAC-SHA256 (600k iterations), brute-force lockout, rate limiting, SHA-256 hash-chained audit log | `services/auth_service.py`, `services/auth_session.py`, `services/auth_audit.py`, `services/rbac_api.py`, `ui/views/login_view.py`, `ui/views/settings_view.py` | `tests/test_r4_auth_rbac.py`, `tests/test_comprehensive_security.py`, `tests/test_audit_hash_chain.py`, `tests/test_r4_*.py` |
+| **R4: RBAC & Admission Record Security** | `ADMIN`, `ADMISSION_OFFICER` least-privilege RBAC, PBKDF2-HMAC-SHA256 (600k iterations), brute-force lockout, rate limiting, SHA-256 hash-chained audit log | `services/auth_service.py`, `services/auth_session.py`, `services/auth_audit.py`, `ui/views/login_view.py`, `ui/views/settings_view.py` | `tests/test_r4_auth_rbac.py`, `tests/test_comprehensive_security.py`, `tests/test_audit_hash_chain.py`, `tests/test_r4_*.py` |
 | **R5: Multilingual & Accessible Dashboard** | 100% English, Telugu, and Hindi translation parity, audio/voice alert cues, 360px mobile responsive layout, replayable 5-step onboarding tour | `localization/translations.py`, `services/alert_audio.py`, `services/telugu_tts.py`, `services/voice_service.py`, `ui/styles.py`, `ui/styles_sidebar.py`, `ui/onboarding.py` | `tests/test_localization.py`, `tests/test_alert_audio.py`, `tests/test_live_alert_demo.py`, `tests/test_responsive_foundation.py`, `tests/test_accessibility.py`, `tests/test_onboarding.py` |
 | **NFR: Performance, Tests & Setup** | 200-bed optimization `< 10s`, backend dashboard refresh `< 3s`, `pytest --cov` across `services`, `models`, `db`, `src`, one-command startup & verification | `scripts/nfr_benchmark.py`, `scripts/benchmark_nfr.py`, `scripts/run_nfr_checks.ps1`, `start.sh`, `docker-compose.yml`, `README.md` | `tests/test_audit_remediations.py`, `tests/test_nfr_e2e_user_flow.py`, `tests/test_smoke.py` |
 
@@ -114,7 +114,6 @@ VitalOptima unifies **live transactional bed management**, **Google OR-Tools MIL
 | Layer | Technologies (Verified from `pyproject.toml` & `requirements.txt`) |
 | :--- | :--- |
 | **Frontend UI** | Streamlit (`>=1.35.0`), Plotly (`>=5.18.0`), Pillow (`>=10.0.0`) |
-| **REST API (RBAC)** | FastAPI, Pydantic (`services/rbac_api.py`) |
 | **Optimization** | Google OR-Tools (`>=9.8.0` — SCIP/CBC MILP & CP-SAT), SciPy (`>=1.11.0`) |
 | **Machine Learning** | scikit-learn (`>=1.3.0`), Pandas (`>=2.0.0`), NumPy (`>=1.24.0`) |
 | **Healthcare Standard** | HL7 FHIR R4 (`fhir.resources>=7.1.0`), `httpx>=0.27.0`, HAPI FHIR |
@@ -130,7 +129,6 @@ VitalOptima unifies **live transactional bed management**, **Google OR-Tools MIL
 ```mermaid
 flowchart LR
     UI["Streamlit UI (app.py, ui/views/*, @st.fragment)"] --> Services
-    API["FastAPI RBAC API (services/rbac_api.py: 401/403/429)"] --> Services
 
     subgraph Services ["Application Services (services/)"]
         Adm["admission_service.py & bed_board_service.py"]
@@ -216,11 +214,7 @@ VitalOptima uses **SQLite (`db/vitaloptima.db`, WAL mode)** as its fast local op
    streamlit run app.py
    ```
    Open `http://localhost:8501` in your browser.
-6. **Optional — Start the FastAPI RBAC REST API:**
-   ```bash
-   python -m uvicorn services.rbac_api:app --host 127.0.0.1 --port 8000
-   ```
-7. **Optional — One-command Linux/macOS startup script (`start.sh`):**
+6. **Optional — One-command Linux/macOS startup script (`start.sh`):**
    ```bash
    ./start.sh --check   # Verify DB readiness and environment
    ./start.sh           # Start VitalOptima
