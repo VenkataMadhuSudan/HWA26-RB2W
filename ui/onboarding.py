@@ -32,7 +32,7 @@ def _build_admin_illustration(step_num: int) -> str:
             <span class="vo-onb-visual-tag">Platform Architecture &amp; Navigation</span>
             <div class="vo-onb-wire-grid">
                 <div class="vo-onb-wire-side">
-                    <div style="font-size:0.63rem;font-weight:800;color:#8FE4E8;letter-spacing:0.05em;">LEFT SIDEBAR</div>
+                    <div style="font-size:0.63rem;font-weight:800;color:#D8B4FE;letter-spacing:0.05em;">LEFT SIDEBAR</div>
                     <div class="vo-onb-wire-nav is-lit">Dashboard</div>
                     <div class="vo-onb-wire-nav">AI Insights &amp; Agent</div>
                     <div class="vo-onb-wire-nav">Resource Mgmt</div>
@@ -76,19 +76,19 @@ def _build_admin_illustration(step_num: int) -> str:
             <span class="vo-onb-visual-tag">Live Telemetry &amp; AI Briefing</span>
             <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.45rem;">
                 <div class="vo-onb-mini-panel">
-                    <div style="font-size:0.68rem;font-weight:700;color:#E2E8F0;">General Beds</div>
-                    <div class="vo-onb-bar-track"><div class="vo-onb-bar-fill" style="width:74%;background:linear-gradient(90deg,#006B73,#00ADB5);"></div></div>
+                    <div style="font-size:0.68rem;font-weight:700;color:#EAE0FF;">General Beds</div>
+                    <div class="vo-onb-bar-track"><div class="vo-onb-bar-fill" style="width:74%;background:linear-gradient(90deg,#4A00C2,#6200EE);"></div></div>
                 </div>
                 <div class="vo-onb-mini-panel">
-                    <div style="font-size:0.68rem;font-weight:700;color:#E2E8F0;">ICU Beds</div>
-                    <div class="vo-onb-bar-track"><div class="vo-onb-bar-fill" style="width:68%;background:linear-gradient(90deg,#008B95,#00ADB5);"></div></div>
+                    <div style="font-size:0.68rem;font-weight:700;color:#EAE0FF;">ICU Beds</div>
+                    <div class="vo-onb-bar-track"><div class="vo-onb-bar-fill" style="width:68%;background:linear-gradient(90deg,#7C3AED,#6200EE);"></div></div>
                 </div>
                 <div class="vo-onb-mini-panel">
-                    <div style="font-size:0.68rem;font-weight:700;color:#E2E8F0;">Staff Coverage</div>
+                    <div style="font-size:0.68rem;font-weight:700;color:#EAE0FF;">Staff Coverage</div>
                     <div class="vo-onb-bar-track"><div class="vo-onb-bar-fill" style="width:86%;background:linear-gradient(90deg,#0D9488,#10B981);"></div></div>
                 </div>
                 <div class="vo-onb-mini-panel">
-                    <div style="font-size:0.68rem;font-weight:700;color:#E2E8F0;">Operating Rooms</div>
+                    <div style="font-size:0.68rem;font-weight:700;color:#EAE0FF;">Operating Rooms</div>
                     <div class="vo-onb-bar-track"><div class="vo-onb-bar-fill" style="width:62%;background:linear-gradient(90deg,#0284C7,#06B6D4);"></div></div>
                 </div>
             </div>
@@ -100,7 +100,7 @@ def _build_admin_illustration(step_num: int) -> str:
                         <path d="M6 36 C42 32, 70 18, 106 23 C140 28, 168 15, 204 18" stroke="#A78BFA" stroke-width="1.8" stroke-dasharray="4 4"/>
                     </svg>
                 </div>
-                <div style="background:rgba(23,105,255,0.28);border:1px solid rgba(147,197,253,0.45);border-radius:10px;padding:0.42rem 0.55rem;text-align:center;min-width:94px;">
+                <div style="background:rgba(23,105,255,0.28);border:1px solid rgba(196, 181, 253,0.45);border-radius:10px;padding:0.42rem 0.55rem;text-align:center;min-width:94px;">
                     <div style="font-size:0.85rem;">✨</div>
                     <div style="font-size:0.66rem;font-weight:800;color:#E0F2FE;">AI Insights</div>
                     <div style="font-size:0.60rem;color:#93C5FD;">Live Q&amp;A</div>
@@ -117,29 +117,29 @@ def _build_admin_illustration(step_num: int) -> str:
                 <div class="vo-onb-mini-panel">
                     <div style="font-size:0.66rem;font-weight:700;color:#93C5FD;">7-Day Demand Forecast</div>
                     <svg width="100%" height="52" viewBox="0 0 150 52" fill="none" style="margin-top:0.2rem;">
-                        <path d="M6 38 L34 31 L62 24 L90 29 L118 16 L144 19 L144 36 L118 33 L90 42 L62 37 L34 43 L6 46 Z" fill="rgba(56,189,248,0.16)"/>
+                        <path d="M6 38 L34 31 L62 24 L90 29 L118 16 L144 19 L144 36 L118 33 L90 42 L62 37 L34 43 L6 46 Z" fill="rgba(124, 58, 237,0.16)"/>
                         <path class="vo-onb-draw-path" d="M6 42 L34 37 L62 30 L90 35 L118 24 L144 27" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
                     </svg>
-                    <div style="font-size:0.62rem;color:#CBD5E1;">Resource Mgmt &bull; Prediction Intervals</div>
+                    <div style="font-size:0.62rem;color:#E5E0F0;">Resource Mgmt &bull; Prediction Intervals</div>
                 </div>
                 <div class="vo-onb-mini-panel">
                     <div style="font-size:0.66rem;font-weight:700;color:#6EE7B7;">7-Day Nurse Roster</div>
                     <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:0.38rem 0;">
                         <span style="height:12px;border-radius:3px;background:#16A34A;"></span>
-                        <span style="height:12px;border-radius:3px;background:#006B73;"></span>
+                        <span style="height:12px;border-radius:3px;background:#4A00C2;"></span>
                         <span style="height:12px;border-radius:3px;background:#16A34A;"></span>
-                        <span style="height:12px;border-radius:3px;background:#00ADB5;"></span>
+                        <span style="height:12px;border-radius:3px;background:#6200EE;"></span>
                         <span style="height:12px;border-radius:3px;background:#16A34A;"></span>
-                        <span style="height:12px;border-radius:3px;background:#006B73;"></span>
-                        <span style="height:12px;border-radius:3px;background:#00ADB5;"></span>
+                        <span style="height:12px;border-radius:3px;background:#4A00C2;"></span>
+                        <span style="height:12px;border-radius:3px;background:#6200EE;"></span>
                     </div>
-                    <div style="font-size:0.62rem;color:#CBD5E1;">LP Optimizer &bull; Review Shifts</div>
+                    <div style="font-size:0.62rem;color:#E5E0F0;">LP Optimizer &bull; Review Shifts</div>
                 </div>
             </div>
             <div class="vo-onb-mini-panel" style="display:flex;align-items:center;justify-content:space-between;">
                 <div>
                     <div style="font-size:0.68rem;font-weight:700;color:#E0F2FE;">What-if Simulator</div>
-                    <div style="font-size:0.62rem;color:#94A3B8;">Stress-test surge scenarios before approval</div>
+                    <div style="font-size:0.62rem;color:#C4B5FD;">Stress-test surge scenarios before approval</div>
                 </div>
                 <div style="width:92px;">
                     <div class="vo-onb-bar-track"><div class="vo-onb-bar-fill" style="width:82%;background:linear-gradient(90deg,#F59E0B,#EF4444);"></div></div>
@@ -167,11 +167,11 @@ def _build_admin_illustration(step_num: int) -> str:
                     <div style="font-size:0.66rem;font-weight:700;color:#FDE68A;">Inventory Forecasting</div>
                     <div class="vo-onb-bar-track" style="margin-top:0.35rem;"><div class="vo-onb-bar-fill" style="width:76%;background:#10B981;"></div></div>
                     <div class="vo-onb-bar-track" style="margin-top:0.28rem;"><div class="vo-onb-bar-fill" style="width:28%;background:#F59E0B;"></div></div>
-                    <div style="font-size:0.61rem;color:#CBD5E1;margin-top:0.25rem;">Stockout &amp; reorder alerts</div>
+                    <div style="font-size:0.61rem;color:#E5E0F0;margin-top:0.25rem;">Stockout &amp; reorder alerts</div>
                 </div>
                 <div class="vo-onb-mini-panel">
                     <div style="font-size:0.66rem;font-weight:700;color:#93C5FD;">Decision Log &amp; Records</div>
-                    <div style="display:flex;flex-direction:column;gap:4px;margin-top:0.32rem;font-size:0.61rem;color:#E2E8F0;">
+                    <div style="display:flex;flex-direction:column;gap:4px;margin-top:0.32rem;font-size:0.61rem;color:#EAE0FF;">
                         <div>● Audit trail entry recorded</div>
                         <div>● PostgreSQL / SQLite explorer</div>
                     </div>
@@ -192,7 +192,7 @@ def _build_admin_illustration(step_num: int) -> str:
                     <div style="display:flex;gap:0.28rem;margin-top:0.22rem;">
                         <span style="font-size:0.58rem;font-weight:700;padding:1px 6px;border-radius:99px;background:rgba(239,68,68,0.28);color:#FCA5A5;">CRITICAL</span>
                         <span style="font-size:0.58rem;font-weight:700;padding:1px 6px;border-radius:99px;background:rgba(245,158,11,0.28);color:#FDE68A;">WARNING</span>
-                        <span style="font-size:0.58rem;font-weight:700;padding:1px 6px;border-radius:99px;background:rgba(56,189,248,0.22);color:#BAE6FD;">INFO</span>
+                        <span style="font-size:0.58rem;font-weight:700;padding:1px 6px;border-radius:99px;background:rgba(124, 58, 237,0.22);color:#BAE6FD;">INFO</span>
                     </div>
                 </div>
             </div>
@@ -201,8 +201,8 @@ def _build_admin_illustration(step_num: int) -> str:
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;">
             <div class="vo-onb-mini-panel">
                 <div style="font-size:0.66rem;font-weight:700;color:#93C5FD;">Settings Console</div>
-                <div style="font-size:0.61rem;color:#E2E8F0;margin-top:0.22rem;">EN &bull; తెలుగు &bull; हिन्दी</div>
-                <div style="font-size:0.61rem;color:#94A3B8;margin-top:0.12rem;">RBAC &bull; HL7 FHIR R4 Sync</div>
+                <div style="font-size:0.61rem;color:#EAE0FF;margin-top:0.22rem;">EN &bull; తెలుగు &bull; हिन्दी</div>
+                <div style="font-size:0.61rem;color:#C4B5FD;margin-top:0.12rem;">RBAC &bull; HL7 FHIR R4 Sync</div>
             </div>
             <div class="vo-onb-mini-panel" style="border-color:rgba(52,211,153,0.45);background:rgba(16,185,129,0.14);">
                 <div style="font-size:0.66rem;font-weight:800;color:#6EE7B7;">Need Help Anytime?</div>

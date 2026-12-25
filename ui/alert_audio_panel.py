@@ -195,7 +195,7 @@ def render_audio_bridge(
                     var stripEl = targetWin.document && targetWin.document.getElementById("vo-audio-strip-status");
                     if (stripEl && diag) {{
                         var stText = "";
-                        var stBg = "#F8FAFC", stFg = "#334155";
+                        var stBg = "#F8FAFC", stFg = "#4A00C2";
                         var ps = diag.playbackStatus || "idle";
                         if (ps === "playing" || ps === "starting") {{
                             stText = "🔊 " + (dl.status || "Status") + ": Playing announcement (" + diag.locale + ")";
@@ -306,7 +306,7 @@ def render_audio_bridge(
                             var pName = d.activeProvider === "browser_native"
                                 ? (d.matchedVoice ? d.matchedVoice.name : "Browser Native")
                                 : (d.activeProvider === "local_piper_tts" ? "Local Piper TTS (te_IN-padmavathi-medium)" : "Unavailable");
-                            tpEl.innerHTML = "<div style='padding:0.55rem 0.8rem;border-radius:8px;background:#F8FAFC;border:1px solid #CBD5E1;font-size:0.78rem;color:#0F172A;'>"
+                            tpEl.innerHTML = "<div style='padding:0.55rem 0.8rem;border-radius:8px;background:#F8FAFC;border:1px solid #E5E0F0;font-size:0.78rem;color:#0F172A;'>"
                                 + "✅ <b>" + latest.alert_id + "</b> (" + latest.severity + " / " + latest.locale + ") · "
                                 + "Sound: <b>" + (data.config.muted ? "muted" : (data.config.soundEnabled ? latest.sound_mode : "disabled")) + "</b> · "
                                 + "Provider: <b>" + pName + "</b> · "
@@ -334,13 +334,13 @@ def render_audio_status_strip() -> None:
 
     if prefs["muted"]:
         status_txt = t("audio_status_muted")
-        pill_bg, pill_fg = "#F1F5F9", "#475569"
+        pill_bg, pill_fg = "#F6F2FF", "#475569"
     elif unlocked:
         status_txt = t("audio_status_ready")
         pill_bg, pill_fg = "#ECFDF5", "#065F46"
     else:
         status_txt = t("audio_status_waiting")
-        pill_bg, pill_fg = "#E6F7F8", "#006B73"
+        pill_bg, pill_fg = "#F3E8FF", "#4A00C2"
 
     c_stat, c_act, c_rep, c_mute = st.columns([2.4, 1.5, 1.5, 1.0], vertical_alignment="center")
     with c_stat:
