@@ -68,7 +68,7 @@ def show_historical_data_view():
                 <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #10B981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);"></span>
                 <span style="font-weight: 700; color: #0F172A; font-size: 0.88rem;">Cloud Hospital Archive Connected</span>
                 <span style="background: #E2E8F0; color: #475569; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; font-weight: 600;">{total_tables} Operational Tables</span>
-                <span style="background: #E6F7F8; color: #006B73; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; font-weight: 600;">{total_records:,} Indexed Records</span>
+                <span style="background: #E8F4FD; color: #0C4A6E; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; font-weight: 600;">{total_records:,} Indexed Records</span>
             </div>
             <div style="font-size: 0.8rem; color: #64748B;">
                 Database Engine: <b>PostgreSQL 18.6 (Cloud AWS)</b> &nbsp;|&nbsp; Latency: <b>{conn_info.get('latency_ms', 0)} ms</b>
@@ -236,15 +236,15 @@ def show_historical_data_view():
                 safe_q_time = html.escape(str(q_time), quote=True)
                 # Question Bubble
                 st.markdown(f"""
-                <div style="background: #E6F7F8; border-left: 4px solid #006B73; padding: 0.85rem 1.15rem; border-radius: 8px; margin-top: 1rem; margin-bottom: 0.75rem;">
+                <div style="background: #E8F4FD; border-left: 4px solid #0C4A6E; padding: 0.85rem 1.15rem; border-radius: 8px; margin-top: 1rem; margin-bottom: 0.75rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <div style="display: flex; align-items: center; gap: 0.6rem;">
-                            <span style="font-weight: 700; color: #006B73; font-size: 0.95rem;">👤 Administrator Question:</span>
-                            <span style="background: #FFFFFF; color: #006B73; border: 1px solid #B8D4D8; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;">{safe_engine_badge}</span>
+                            <span style="font-weight: 700; color: #0C4A6E; font-size: 0.95rem;">👤 Administrator Question:</span>
+                            <span style="background: #FFFFFF; color: #0C4A6E; border: 1px solid #9EC5EA; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;">{safe_engine_badge}</span>
                         </div>
                         <span style="font-size: 0.75rem; color: #64748B;">{safe_q_time} ({exec_ms} ms)</span>
                     </div>
-                    <div style="font-size: 1.05rem; font-weight: 600; color: #1F2937; margin-top: 0.25rem;">
+                    <div style="font-size: 1.05rem; font-weight: 600; color: #0F223A; margin-top: 0.25rem;">
                         "{safe_q}"
                     </div>
                 </div>

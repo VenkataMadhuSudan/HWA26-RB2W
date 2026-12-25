@@ -76,10 +76,10 @@ def render_floating_ai_assistant():
         height: 58px !important;
         min-height: 58px !important;
         border-radius: 50% !important;
-        background: linear-gradient(135deg, #008B95 0%, #006B73 100%) !important;
+        background: linear-gradient(135deg, #1D6FD8 0%, #0C4A6E 100%) !important;
         color: #FFFFFF !important;
         border: 2px solid rgba(255, 255, 255, 0.5) !important;
-        box-shadow: 0 10px 25px -4px rgba(0, 107, 115, 0.45), 0 6px 12px -2px rgba(0, 75, 82, 0.22) !important;
+        box-shadow: 0 10px 25px -4px rgba(12, 74, 110, 0.45), 0 6px 12px -2px rgba(12, 58, 104, 0.22) !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
@@ -98,11 +98,11 @@ def render_floating_ai_assistant():
     div[class*="st-key-btn_floating_ai_trigger"] button:hover,
     div[data-testid*="btn_floating_ai_trigger"] button:hover {
         transform: scale(1.08) translateY(-2px) !important;
-        box-shadow: 0 14px 28px -4px rgba(0, 107, 115, 0.55), 0 8px 16px -2px rgba(0, 75, 82, 0.28) !important;
+        box-shadow: 0 14px 28px -4px rgba(12, 74, 110, 0.55), 0 8px 16px -2px rgba(12, 58, 104, 0.28) !important;
         border-color: #FFFFFF !important;
     }
     div[class*="st-key-btn_floating_ai_trigger"] button:focus-visible {
-        outline: 3px solid #00ADB5 !important;
+        outline: 3px solid #0EA5E9 !important;
         outline-offset: 3px !important;
     }
 
@@ -114,7 +114,7 @@ def render_floating_ai_assistant():
         width: 58px;
         height: 58px;
         border-radius: 50%;
-        background: rgba(0, 173, 181, 0.35);
+        background: rgba(14, 165, 233, 0.35);
         animation: ai-pulse 2.5s infinite;
         z-index: 9989;
         pointer-events: none;
@@ -136,9 +136,9 @@ def render_floating_ai_assistant():
         max-width: calc(100vw - 36px) !important;
         max-height: 78vh !important;
         background: #FFFFFF !important;
-        border: 1px solid #DCE8EB !important;
+        border: 1px solid #CFE0F2 !important;
         border-radius: 12px !important;
-        box-shadow: 0 20px 44px -12px rgba(0, 75, 82, 0.24), 0 10px 20px -8px rgba(0, 75, 82, 0.14) !important;
+        box-shadow: 0 20px 44px -12px rgba(12, 58, 104, 0.24), 0 10px 20px -8px rgba(12, 58, 104, 0.14) !important;
         z-index: 9991 !important;
         overflow-y: auto !important;
         overflow-x: hidden !important;
@@ -182,15 +182,15 @@ def render_floating_ai_assistant():
         font-size: 0.67rem !important;
         line-height: 1.1 !important;
         border-radius: 12px !important;
-        background: #F4F8FA !important;
-        border: 1px solid #DCE8EB !important;
-        color: #1F2937 !important;
+        background: #F4F8FD !important;
+        border: 1px solid #CFE0F2 !important;
+        color: #0F223A !important;
         white-space: nowrap !important;
     }
     div[class*="st-key-btn_qa_chip_"] button:hover {
-        background: #E6F7F8 !important;
-        border-color: #008B95 !important;
-        color: #006B73 !important;
+        background: #E8F4FD !important;
+        border-color: #1D6FD8 !important;
+        color: #0C4A6E !important;
     }
     </style>
     """)
@@ -231,11 +231,11 @@ def render_floating_ai_assistant():
         with h_col1:
             st.html(f"""
             <div style="display: flex; align-items: center; gap: 0.5rem;">
-                <div style="width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #008B95, #006B73); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.95rem; box-shadow: 0 2px 6px rgba(0,107,115,0.3);">
+                <div style="width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #1D6FD8, #0C4A6E); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.95rem; box-shadow: 0 2px 6px rgba(12, 74, 110,0.3);">
                     ✨
                 </div>
                 <div>
-                    <div style="font-size: 0.92rem; font-weight: 800; color: #1F2937; line-height: 1.15;">{t('fab_title')}</div>
+                    <div style="font-size: 0.92rem; font-weight: 800; color: #0F223A; line-height: 1.15;">{t('fab_title')}</div>
                     <div style="font-size: 0.69rem; color: #64748B;">{t('fab_subtitle')}</div>
                 </div>
             </div>
@@ -263,11 +263,11 @@ def render_floating_ai_assistant():
         is_fallback = summary.get("isFallback", True)
 
         badge_label = t("fab_rule_based") if is_fallback else f"{t('fab_ai_powered')} ({provider_name.title()})"
-        badge_color = "#006B73" if is_fallback else "#16A34A"
-        badge_bg = "#E6F7F8" if is_fallback else "#ECFDF5"
+        badge_color = "#0C4A6E" if is_fallback else "#16A34A"
+        badge_bg = "#E8F4FD" if is_fallback else "#ECFDF5"
 
         st.html(f"""
-        <div style="display: flex; justify-content: space-between; align-items: center; background: #F4F8FA; border: 1px solid #DCE8EB; border-radius: 8px; padding: 0.35rem 0.55rem; margin: 0.55rem 0 0.65rem 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; background: #F4F8FD; border: 1px solid #CFE0F2; border-radius: 8px; padding: 0.35rem 0.55rem; margin: 0.55rem 0 0.65rem 0;">
             <div style="font-size: 0.68rem; color: #64748B; display: flex; align-items: center; gap: 0.25rem;">
                 <span>🕒</span> <span>{t('fab_data_as_of')} <b>{data_as_of}</b></span>
             </div>
@@ -358,7 +358,7 @@ def render_floating_ai_assistant():
                 <div style="font-size: 0.71rem; color: #334155; line-height: 1.35; margin-bottom: 0.3rem;">
                     <b>{t('fab_impact_lbl')}</b> {att.get('impact')}
                 </div>
-                <div style="font-size: 0.70rem; color: #006B73; background: #E6F7F8; border-radius: 5px; padding: 0.25rem 0.45rem; border: 1px solid #B8D4D8;">
+                <div style="font-size: 0.70rem; color: #0C4A6E; background: #E8F4FD; border-radius: 5px; padding: 0.25rem 0.45rem; border: 1px solid #9EC5EA;">
                     <b>{t('fab_action_lbl')}</b> {att.get('suggestedAction')}
                 </div>
             </div>
@@ -376,9 +376,9 @@ def render_floating_ai_assistant():
         actions = summary.get("recommendedActions", [])
         for act in actions:
             pri = act.get("priority", "High")
-            p_badge = "#16A34A" if pri == "High" else "#008B95"
+            p_badge = "#16A34A" if pri == "High" else "#1D6FD8"
             st.html(f"""
-            <div style="background: #F4F8FA; border: 1px solid #DCE8EB; border-radius: 8px; padding: 0.55rem 0.7rem; margin-bottom: 0.45rem;">
+            <div style="background: #F4F8FD; border: 1px solid #CFE0F2; border-radius: 8px; padding: 0.55rem 0.7rem; margin-bottom: 0.45rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.2rem;">
                     <div style="font-size: 0.75rem; font-weight: 700; color: #0F172A;">{act.get('title')}</div>
                     <span style="font-size: 0.64rem; font-weight: 700; color: #FFFFFF; background: {p_badge}; padding: 1px 5px; border-radius: 4px;">{pri} Priority</span>
@@ -583,7 +583,7 @@ def render_floating_ai_assistant():
             for idx, item in enumerate(qa_history):
                 # Question header pill
                 st.html(f"""
-                <div style="background: #E6F7F8; border-left: 3px solid #008B95; border-radius: 6px; padding: 0.4rem 0.55rem; margin-top: 0.35rem; margin-bottom: 0.25rem;">
+                <div style="background: #E8F4FD; border-left: 3px solid #1D6FD8; border-radius: 6px; padding: 0.4rem 0.55rem; margin-top: 0.35rem; margin-bottom: 0.25rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <span style="font-size: 0.74rem; font-weight: 700; color: #0F172A;">Q: {_escape_html(item.get('question'))}</span>
                         <span style="font-size: 0.64rem; color: #64748B;">{_escape_html(item.get('timestamp', ''))}</span>

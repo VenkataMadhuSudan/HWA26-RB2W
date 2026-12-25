@@ -24,9 +24,9 @@ STATUS_STYLES = {
         "icon": "●"
     },
     "Occupied": {
-        "background": "#E6F7F8",
+        "background": "#E8F4FD",
         "border": "#7DC9CE",
-        "text": "#006B73",
+        "text": "#0C4A6E",
         "icon": "●"
     },
     "EVS Cleaning": {
@@ -459,14 +459,14 @@ def _render_compact_bed_board(beds):
 
             <div style="
                 height:8px;
-                background:#DCE8EB;
+                background:#CFE0F2;
                 border-radius:10px;
                 overflow:hidden;
             ">
                 <div style="
                     width:{occupancy_rate}%;
                     height:100%;
-                    background:#00ADB5;
+                    background:#0EA5E9;
                     border-radius:10px;
                 "></div>
             </div>
@@ -487,7 +487,7 @@ def _render_compact_bed_board(beds):
                 🟢 Available: {available}
             </span>
 
-            <span style="color:#006B73;">
+            <span style="color:#0C4A6E;">
                 ● Occupied: {occupied}
             </span>
 
@@ -733,9 +733,9 @@ def _render_full_bed_board(
                 width:52px;
                 height:52px;
                 border-radius:50%;
-                background:#E6F7F8;
-                border:2.5px solid #00ADB5;
-                color:#006B73;
+                background:#E8F4FD;
+                border:2.5px solid #0EA5E9;
+                color:#0C4A6E;
                 font-size:15px;
                 font-weight:800;
                 display:flex;
@@ -746,7 +746,7 @@ def _render_full_bed_board(
             <div style="
                 font-size:11px;
                 font-weight:700;
-                color:#006B73;
+                color:#0C4A6E;
                 text-align:center;
                 white-space:nowrap;
             ">Occupancy Rate</div>

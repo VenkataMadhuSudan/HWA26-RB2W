@@ -44,10 +44,10 @@ def _render_officer_header_and_kpis(user: dict, depts_info: list[dict], active_c
 
     st.markdown(
         f"""
-        <div class="welcome-header-container" style="display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #DCE8EB; border-left: 4px solid #00ADB5; border-radius: 12px; padding: 0.75rem 1.25rem; margin-bottom: 0.65rem; width: 100%; box-sizing: border-box;">
+        <div class="welcome-header-container" style="display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #CFE0F2; border-left: 4px solid #0EA5E9; border-radius: 12px; padding: 0.75rem 1.25rem; margin-bottom: 0.65rem; width: 100%; box-sizing: border-box;">
             <div>
-                <div style="color: #006B73; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.15rem;">{escape_html(t('adm_control_center'))}</div>
-                <h1 style="font-size: 1.35rem; font-weight: 800; color: #1F2937; margin: 0; letter-spacing: -0.02em;">{escape_html(greeting_title)}</h1>
+                <div style="color: #0C4A6E; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.15rem;">{escape_html(t('adm_control_center'))}</div>
+                <h1 style="font-size: 1.35rem; font-weight: 800; color: #0F223A; margin: 0; letter-spacing: -0.02em;">{escape_html(greeting_title)}</h1>
             </div>
         </div>
         """,
@@ -105,7 +105,7 @@ def _render_officer_header_and_kpis(user: dict, depts_info: list[dict], active_c
                 gen_tot,
                 t("occupied"),
                 gen_rate,
-                "#00ADB5",
+                "#0EA5E9",
                 gen_avail,
                 t("available"),
                 "#16A34A",
@@ -120,7 +120,7 @@ def _render_officer_header_and_kpis(user: dict, depts_info: list[dict], active_c
                 icu_tot,
                 t("occupied"),
                 icu_rate,
-                "#008B95",
+                "#1D6FD8",
                 icu_avail,
                 t("available"),
                 "#16A34A",
@@ -135,7 +135,7 @@ def _render_officer_header_and_kpis(user: dict, depts_info: list[dict], active_c
                 ed_tot,
                 t("occupied"),
                 ed_rate,
-                "#006B73",
+                "#0C4A6E",
                 ed_avail,
                 t("available"),
                 "#16A34A",
@@ -168,7 +168,7 @@ def _render_ward_donut(dept_name: str, occ_c: int, av_c: int, unav_c: int):
                 labels=["Occupied", "Available", "Offline / Cleaning"],
                 values=[max(0, occ_c), max(0, av_c), max(0, unav_c)],
                 hole=0.64,
-                marker=dict(colors=["#008B95", "#16A34A", "#DCE8EB"], line=dict(color="#FFFFFF", width=2)),
+                marker=dict(colors=["#1D6FD8", "#16A34A", "#CFE0F2"], line=dict(color="#FFFFFF", width=2)),
                 textinfo="value",
                 textfont=dict(size=12, color="#0F172A"),
                 hovertemplate="%{label}: %{value} beds (%{percent})<extra></extra>",
@@ -523,9 +523,9 @@ def _render_capacity_matrix(dept_matrix: list[dict]):
             unsafe_allow_html=True,
         )
         fig = go.Figure()
-        fig.add_trace(go.Bar(y=chart_df["department"], x=chart_df["occupied_capacity"], name="Occupied", orientation="h", marker_color="#008B95"))
+        fig.add_trace(go.Bar(y=chart_df["department"], x=chart_df["occupied_capacity"], name="Occupied", orientation="h", marker_color="#1D6FD8"))
         fig.add_trace(go.Bar(y=chart_df["department"], x=chart_df["available_capacity"], name="Available", orientation="h", marker_color="#16A34A"))
-        fig.add_trace(go.Bar(y=chart_df["department"], x=chart_df["unavailable_capacity"], name="Offline / Maint", orientation="h", marker_color="#DCE8EB"))
+        fig.add_trace(go.Bar(y=chart_df["department"], x=chart_df["unavailable_capacity"], name="Offline / Maint", orientation="h", marker_color="#CFE0F2"))
         fig.update_layout(
             barmode="stack",
             height=max(280, len(chart_df) * 26 + 50),

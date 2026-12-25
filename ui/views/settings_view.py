@@ -556,7 +556,7 @@ def show_settings_view():
                             <div class="vo-set-user-id">
                                 <span class="vo-set-avatar">{escape_html(initials)}</span>
                                 <div>
-                                    <div style="font-size: 0.92rem; font-weight: 700; color: #1F2937;">{escape_html(raw_name)}</div>
+                                    <div style="font-size: 0.92rem; font-weight: 700; color: #0F223A;">{escape_html(raw_name)}</div>
                                     <div style="font-size: 0.74rem; color: #475569;">@{escape_html(selected_username)} &bull; {escape_html(selected_obj.get('department') or 'General Hospital')}</div>
                                 </div>
                             </div>
@@ -790,8 +790,8 @@ def show_settings_view():
                     </div>
                     <span class="vo-set-section-badge teal">RBAC Matrix</span>
                 </div>
-                <div style="background: #F4F8FA; border-radius: 10px; border: 1px solid #DCE8EB; padding: 0.85rem; font-size: 0.79rem; color: #334155; line-height: 1.6;">
-                    <b style="color: #006B73;">ADMIN Capabilities:</b>
+                <div style="background: #F4F8FD; border-radius: 10px; border: 1px solid #CFE0F2; padding: 0.85rem; font-size: 0.79rem; color: #334155; line-height: 1.6;">
+                    <b style="color: #0C4A6E;">ADMIN Capabilities:</b>
                     <ul style="margin: 0.25rem 0 0.65rem 1.05rem; padding: 0;">
                         <li>Full Hospital Command Center Dashboard &amp; Operational KPIs</li>
                         <li>AI Dashboard Summarizer &amp; Follow-up Q&amp;A Assistant</li>

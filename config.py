@@ -145,20 +145,20 @@ OR_RATE = 67
 
 # Color Palette
 COLORS = {
-    "primary": "#00ADB5",
-    "secondary": "#008B95",
-    "primary_dark": "#006B73",
-    "primary_light": "#E6F7F8",
-    "sidebar_bg": "#005960",
+    "primary": "#0EA5E9",
+    "secondary": "#1D6FD8",
+    "primary_dark": "#0C4A6E",
+    "primary_light": "#E8F4FD",
+    "sidebar_bg": "#0D4B7A",
     "card_bg": "#FFFFFF",
-    "bg_light": "#F4F8FA",
-    "text_dark": "#1F2937",
-    "text_muted": "#64748B",
+    "bg_light": "#F4F8FD",
+    "text_dark": "#0F223A",
+    "text_muted": "#4E6580",
     "danger": "#DC2626",
     "warning": "#F59E0B",
     "success": "#16A34A",
     "info": "#0284C7",
-    "border": "#DCE8EB"
+    "border": "#CFE0F2"
 }
 
 

@@ -443,7 +443,7 @@ def _get_login_static_css() -> str:
     }
 
     .vo-brand-accent {
-        background: linear-gradient(135deg, #006B73 0%, #008B95 55%, #00ADB5 100%);
+        background: linear-gradient(135deg, #0C4A6E 0%, #1D6FD8 55%, #0EA5E9 100%);
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -454,8 +454,8 @@ def _get_login_static_css() -> str:
         height: 3px;
         margin: 0.45rem auto 0.5rem auto;
         border-radius: 9999px;
-        background: linear-gradient(90deg, #006B73 0%, #00ADB5 100%);
-        box-shadow: 0 0 10px rgba(0, 173, 181, 0.30);
+        background: linear-gradient(90deg, #0C4A6E 0%, #0EA5E9 100%);
+        box-shadow: 0 0 10px rgba(14, 165, 233, 0.30);
     }
 
     [data-testid="stAppViewContainer"]:has(.vo-login-revealed-marker) .vo-brand-underline {
@@ -515,15 +515,15 @@ def _get_login_static_css() -> str:
         margin: 0 !important;
         padding: 0 !important;
         border-radius: 9999px !important;
-        background: linear-gradient(135deg, #006B73 0%, #008B95 100%) !important;
+        background: linear-gradient(135deg, #0C4A6E 0%, #1D6FD8 100%) !important;
         border: 1px solid rgba(255, 255, 255, 0.45) !important;
         color: #FFFFFF !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
         box-shadow:
-            0 8px 22px -4px rgba(0, 107, 115, 0.44),
-            0 2px 10px rgba(0, 173, 181, 0.28) !important;
+            0 8px 22px -4px rgba(12, 74, 110, 0.44),
+            0 2px 10px rgba(14, 165, 233, 0.28) !important;
         animation: vo-arrow-jump 1.5s ease-in-out 2.75s infinite !important;
         transition:
             transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
@@ -535,14 +535,14 @@ def _get_login_static_css() -> str:
         0%, 100% {
             transform: translateY(0);
             box-shadow:
-                0 8px 22px -4px rgba(0, 107, 115, 0.42),
-                0 0 0 0 rgba(0, 173, 181, 0.35);
+                0 8px 22px -4px rgba(12, 74, 110, 0.42),
+                0 0 0 0 rgba(14, 165, 233, 0.35);
         }
         38% {
             transform: translateY(-10px);
             box-shadow:
-                0 14px 26px -4px rgba(0, 107, 115, 0.48),
-                0 0 0 8px rgba(0, 173, 181, 0);
+                0 14px 26px -4px rgba(12, 74, 110, 0.48),
+                0 0 0 8px rgba(14, 165, 233, 0);
         }
         58% {
             transform: translateY(-2px);
@@ -567,13 +567,13 @@ def _get_login_static_css() -> str:
         animation-play-state: paused !important;
         transform: translateY(3px) scale(1.06) !important;
         box-shadow:
-            0 12px 26px -4px rgba(0, 107, 115, 0.52),
-            0 0 18px rgba(0, 173, 181, 0.38) !important;
+            0 12px 26px -4px rgba(12, 74, 110, 0.52),
+            0 0 18px rgba(14, 165, 233, 0.38) !important;
         filter: brightness(1.06) !important;
     }
 
     div[class*="st-key-btn_get_started"] button:focus-visible {
-        outline: 3px solid rgba(0, 139, 149, 0.45) !important;
+        outline: 3px solid rgba(29, 111, 216, 0.45) !important;
         outline-offset: 3px !important;
     }
 
@@ -593,11 +593,11 @@ def _get_login_static_css() -> str:
         width: 42px;
         height: 42px;
         border-radius: 9999px;
-        background: linear-gradient(135deg, #006B73 0%, #008B95 100%);
+        background: linear-gradient(135deg, #0C4A6E 0%, #1D6FD8 100%);
         color: #FFFFFF;
         font-size: 1.15rem;
         font-weight: 700;
-        box-shadow: 0 8px 20px -4px rgba(0, 107, 115, 0.4);
+        box-shadow: 0 8px 20px -4px rgba(12, 74, 110, 0.4);
     }
 
     @keyframes vo-exit-collapse {
@@ -716,14 +716,14 @@ def _get_login_static_css() -> str:
 
     div[class*="st-key-login_glass_card"] [data-baseweb="input"]:focus-within {
         background: rgba(255, 255, 255, 0.90) !important;
-        border-color: #008B95 !important;
-        box-shadow: 0 0 0 3px rgba(0, 173, 181, 0.18) !important;
+        border-color: #1D6FD8 !important;
+        box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18) !important;
     }
 
     div[class*="st-key-login_glass_card"] [data-baseweb="input"] input {
         background: transparent !important;
-        color: #1F2937 !important;
-        -webkit-text-fill-color: #1F2937 !important;
+        color: #0F223A !important;
+        -webkit-text-fill-color: #0F223A !important;
         border: none !important;
     }
 
@@ -733,17 +733,17 @@ def _get_login_static_css() -> str:
     }
 
     div[class*="st-key-login_glass_card"] [data-baseweb="input"] button:hover {
-        color: #006B73 !important;
+        color: #0C4A6E !important;
     }
 
     div[class*="st-key-login_glass_card"] [data-testid="stFormSubmitButton"] button {
         border-radius: 10px !important;
-        background: linear-gradient(135deg, #006B73 0%, #008B95 100%) !important;
+        background: linear-gradient(135deg, #0C4A6E 0%, #1D6FD8 100%) !important;
         border: none !important;
         color: #FFFFFF !important;
         font-weight: 600 !important;
         min-height: 38px !important;
-        box-shadow: 0 6px 16px -4px rgba(0, 107, 115, 0.38) !important;
+        box-shadow: 0 6px 16px -4px rgba(12, 74, 110, 0.38) !important;
         transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
     }
 
@@ -754,7 +754,7 @@ def _get_login_static_css() -> str:
 
     div[class*="st-key-login_glass_card"] [data-testid="stFormSubmitButton"] button:hover {
         transform: translateY(-1px) !important;
-        box-shadow: 0 10px 20px -4px rgba(0, 107, 115, 0.46) !important;
+        box-shadow: 0 10px 20px -4px rgba(12, 74, 110, 0.46) !important;
         filter: brightness(0.95) !important;
     }
 
@@ -784,9 +784,9 @@ def _get_login_static_css() -> str:
 
     div[class*="st-key-quick_admin_btn"] button:hover,
     div[class*="st-key-quick_admit_btn"] button:hover {
-        border-color: #008B95 !important;
-        background: #E6F7F8 !important;
-        box-shadow: 0 4px 12px rgba(0, 139, 149, 0.14) !important;
+        border-color: #1D6FD8 !important;
+        background: #E8F4FD !important;
+        box-shadow: 0 4px 12px rgba(29, 111, 216, 0.14) !important;
         transform: translateY(-1px) !important;
     }
 
@@ -904,21 +904,21 @@ def _build_hero_html() -> str:
         '<svg class="vo-ecg-svg" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">',
         '<defs>',
         '<linearGradient id="vo-ecg-green-left" x1="0%" y1="0%" x2="100%" y2="0%">',
-        '<stop offset="0%" stop-color="#E6F7F8" stop-opacity="0.35" />',
+        '<stop offset="0%" stop-color="#E8F4FD" stop-opacity="0.35" />',
         '<stop offset="35%" stop-color="#5FD0D6" stop-opacity="0.95" />',
-        '<stop offset="80%" stop-color="#00ADB5" stop-opacity="1" />',
-        '<stop offset="100%" stop-color="#008B95" stop-opacity="1" />',
+        '<stop offset="80%" stop-color="#0EA5E9" stop-opacity="1" />',
+        '<stop offset="100%" stop-color="#1D6FD8" stop-opacity="1" />',
         '</linearGradient>',
         '<linearGradient id="vo-ecg-green-right" x1="0%" y1="0%" x2="100%" y2="0%">',
-        '<stop offset="0%" stop-color="#008B95" stop-opacity="1" />',
-        '<stop offset="20%" stop-color="#00ADB5" stop-opacity="1" />',
+        '<stop offset="0%" stop-color="#1D6FD8" stop-opacity="1" />',
+        '<stop offset="20%" stop-color="#0EA5E9" stop-opacity="1" />',
         '<stop offset="65%" stop-color="#5FD0D6" stop-opacity="0.95" />',
-        '<stop offset="100%" stop-color="#E6F7F8" stop-opacity="0.35" />',
+        '<stop offset="100%" stop-color="#E8F4FD" stop-opacity="0.35" />',
         '</linearGradient>',
         '<linearGradient id="vo-pulse-green-grad" x1="0%" y1="0%" x2="100%" y2="0%">',
-        '<stop offset="0%" stop-color="#E6F7F8" />',
-        '<stop offset="50%" stop-color="#00ADB5" />',
-        '<stop offset="100%" stop-color="#006B73" />',
+        '<stop offset="0%" stop-color="#E8F4FD" />',
+        '<stop offset="50%" stop-color="#0EA5E9" />',
+        '<stop offset="100%" stop-color="#0C4A6E" />',
         '</linearGradient>',
         '<filter id="vo-neon-glow" x="-20%" y="-100%" width="140%" height="300%">',
         '<feGaussianBlur stdDeviation="3.0" result="blur" />',

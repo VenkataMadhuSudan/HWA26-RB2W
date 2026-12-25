@@ -334,7 +334,7 @@ def render_interactive_whatif_simulator_card():
         hdr1, hdr2 = st.columns([2.2, 1.3], gap="small")
 
         with hdr1:
-            st.html('<div class="panel-title" style="font-size: 0.88rem; margin: 0; padding-top: 2px; white-space: normal; overflow-wrap: anywhere;"><span style="color:#008B95;">🔬</span> What-if Simulator</div>')
+            st.html('<div class="panel-title" style="font-size: 0.88rem; margin: 0; padding-top: 2px; white-space: normal; overflow-wrap: anywhere;"><span style="color:#1D6FD8;">🔬</span> What-if Simulator</div>')
 
         with hdr2:
             if st.button("Simulate →", key="btn_run_sim_trigger_link", type="tertiary"):
@@ -388,7 +388,7 @@ def render_live_dashboard_kpis():
 
     with col_status_info:
         st.html(f"""
-        <div style="display: flex; align-items: center; gap: 0.4rem; background: #E6F7F8; border: 1px solid #DCE8EB; padding: 0.38rem 0.75rem; border-radius: 8px; margin-bottom: 0.65rem; font-size: 0.75rem; color: #1F2937;">
+        <div style="display: flex; align-items: center; gap: 0.4rem; background: #E8F4FD; border: 1px solid #CFE0F2; padding: 0.38rem 0.75rem; border-radius: 8px; margin-bottom: 0.65rem; font-size: 0.75rem; color: #0F223A;">
             <span style="color: #16A34A; font-size: 0.85rem;">●</span>
             <b>Live Operational Metrics:</b> Synced with Hospital DB (Cycle #{sync_v} • Auto-refresh: 15s • Updated: {sync_time or 'Just now'})
         </div>
@@ -407,7 +407,7 @@ def render_live_dashboard_kpis():
         st.html(render_kpi_card_compact(
             "🛏️", t("general_beds"),
             gen_occ, gen_tot, t("occupied"),
-            gen_rate, "#00ADB5",
+            gen_rate, "#0EA5E9",
             gen_avail, t("available"), "#16A34A"
         ))
 
@@ -415,7 +415,7 @@ def render_live_dashboard_kpis():
         st.html(render_kpi_card_compact(
             "🫀", t("icu_beds"),
             icu_occ, icu_tot, t("occupied"),
-            icu_rate, "#008B95",
+            icu_rate, "#1D6FD8",
             icu_avail, t("available"), "#16A34A"
         ))
 
@@ -432,7 +432,7 @@ def render_live_dashboard_kpis():
         st.html(render_kpi_card_compact(
             "🩺", t("operating_suites"),
             or_occ, or_tot, t("occupied"),
-            or_rate, "#006B73",
+            or_rate, "#0C4A6E",
             or_avail, t("available"), "#16A34A"
         ))
 
@@ -482,12 +482,12 @@ def render_ai_helper_tip():
     """Existing dashboard AI helper tip."""
 
     st.html("""
-    <div style="background: #FFFFFF; border: 1px solid #DCE8EB; border-radius: 10px; padding: 0.65rem 0.85rem; display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; box-shadow: 0 1px 3px rgba(0,75,82,0.04); margin-bottom: 0.65rem;">
+    <div style="background: #FFFFFF; border: 1px solid #CFE0F2; border-radius: 10px; padding: 0.65rem 0.85rem; display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; box-shadow: 0 1px 3px rgba(12, 58, 104,0.04); margin-bottom: 0.65rem;">
         <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <span style="font-size: 1.1rem; color: #008B95;">💡</span>
+            <span style="font-size: 1.1rem; color: #1D6FD8;">💡</span>
             <span style="font-size: 0.72rem; color: #475569; line-height: 1.35;">Using real-time data and predictive analytics to help you make better decisions.</span>
         </div>
-        <div style="width: 24px; height: 24px; border-radius: 50%; background: #E6F7F8; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #006B73; font-size: 0.75rem;">
+        <div style="width: 24px; height: 24px; border-radius: 50%; background: #E8F4FD; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #0C4A6E; font-size: 0.75rem;">
             ✦
         </div>
     </div>
@@ -538,7 +538,7 @@ def show_dashboard():
             st.html("""
             <div class="panel-header" style="display: block; margin-bottom: 0.25rem;">
                 <div class="panel-title" style="font-size: 0.90rem;">
-                    <span style="color:#008B95;">📈</span>
+                    <span style="color:#1D6FD8;">📈</span>
                     Predicted vs Actual Patient Arrivals
                 </div>
                 <div style="font-size: 0.72rem; color: #64748B; margin-top: 0.1rem;">
@@ -560,7 +560,7 @@ def show_dashboard():
             st.html("""
             <div class="panel-header" style="display: block; margin-bottom: 0.35rem;">
                 <div class="panel-title" style="font-size: 0.90rem;">
-                    <span style="color:#008B95;">🔄</span>
+                    <span style="color:#1D6FD8;">🔄</span>
                     Before vs After Optimization
                 </div>
                 <div class="panel-subtitle" style="font-size: 0.72rem; color: #64748B; margin-top: 0.1rem;">

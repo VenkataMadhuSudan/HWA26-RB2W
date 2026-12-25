@@ -96,7 +96,7 @@ def format_safe_ui_error(
     return fallback
 
 
-def render_donut_gauge(value, label, color="#00ADB5", bg_color="#DCE8EB", height=100, width=100):
+def render_donut_gauge(value, label, color="#0EA5E9", bg_color="#CFE0F2", height=100, width=100):
     """
     Renders a sleek circular donut gauge showing a percentage.
     """
@@ -122,7 +122,7 @@ def render_donut_gauge(value, label, color="#00ADB5", bg_color="#DCE8EB", height
             dict(
                 text=f"<b>{int(value)}%</b>",
                 x=0.5, y=0.58,
-                font=dict(size=15, color="#1F2937", family="Plus Jakarta Sans"),
+                font=dict(size=15, color="#0F223A", family="Plus Jakarta Sans"),
                 showarrow=False
             ),
             dict(
@@ -159,10 +159,10 @@ def render_top_nav(
         safe_shift_name = escape_html(shift["name"])
 
     is_dark = st.session_state.get("theme", "Dark Mode") == "Dark Mode"
-    border_col = "#1E2D4A" if is_dark else "#DCE8EB"
-    text_pri = "#F8FAFC" if is_dark else "#1F2937"
+    border_col = "#1E2D4A" if is_dark else "#CFE0F2"
+    text_pri = "#F8FAFC" if is_dark else "#0F223A"
     text_sec = "#94A3B8" if is_dark else "#64748B"
-    badge_bg = "#13233D" if is_dark else "#E6F7F8"
+    badge_bg = "#13233D" if is_dark else "#E8F4FD"
 
     if show_shift:
         shift_html = (
@@ -196,7 +196,7 @@ def render_top_nav(
                 <div style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.76rem; color: {text_sec}; font-weight: 500; white-space: nowrap; flex-shrink: 0;">
                     <span>🕒</span>
                     <b style="color: {text_pri};">{safe_time}</b>
-                    <span style="background: #E6F7F8; color: #006B73; font-size: 0.66rem; font-weight: 700; padding: 0.1rem 0.32rem; border-radius: 5px; border: 1px solid #B8D4D8;">
+                    <span style="background: #E8F4FD; color: #0C4A6E; font-size: 0.66rem; font-weight: 700; padding: 0.1rem 0.32rem; border-radius: 5px; border: 1px solid #9EC5EA;">
                         {safe_tz}
                     </span>
                     {shift_html}
@@ -214,7 +214,7 @@ def render_top_nav(
             st.html(f"""
             <div style="display: flex; align-items: center; justify-content: flex-end; gap: 0.55rem; flex-wrap: nowrap;">
                 <div style="display: flex; align-items: center; gap: 0.35rem; font-weight: 600; font-size: 0.76rem; color: {text_pri}; white-space: nowrap;">
-                    <div style="background: #006B73; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.70rem; flex-shrink: 0;">{safe_initials}</div>
+                    <div style="background: #0C4A6E; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.70rem; flex-shrink: 0;">{safe_initials}</div>
                     <span style="max-width: 170px; overflow: hidden; text-overflow: ellipsis;">{safe_user}</span>
                 </div>
                 <div style="background: rgba(16, 185, 129, 0.12); color: #047857; font-size: 0.68rem; font-weight: 700; padding: 0.22rem 0.55rem; border-radius: 20px; border: 1px solid rgba(4, 120, 87, 0.35); display: inline-flex; align-items: center; gap: 0.28rem; white-space: nowrap; flex-shrink: 0;">
@@ -243,23 +243,23 @@ def render_welcome_header(hospital_img_path=None, title="Good afternoon, Admin",
     """
     is_dark = st.session_state.get("theme", "Dark Mode") == "Dark Mode"
     panel_bg = "#0D192E" if is_dark else "#FFFFFF"
-    border_col = "#1E2D4A" if is_dark else "#DCE8EB"
-    text_pri = "#F8FAFC" if is_dark else "#1F2937"
+    border_col = "#1E2D4A" if is_dark else "#CFE0F2"
+    text_pri = "#F8FAFC" if is_dark else "#0F223A"
     text_sec = "#94A3B8" if is_dark else "#64748B"
 
     img_tag = ""
     if hospital_img_path and Path(hospital_img_path).exists():
         with open(hospital_img_path, "rb") as f:
             encoded = base64.b64encode(f.read()).decode()
-            img_tag = f'''<div class="welcome-header-img" style="width: 200px; height: 64px; border-radius: 8px; overflow: hidden; border: 1px solid {border_col}; box-shadow: 0 2px 8px rgba(0,75,82,0.06); flex-shrink: 0;"><img src="data:image/jpeg;base64,{encoded}" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="City General Hospital Campus" /></div>'''
+            img_tag = f'''<div class="welcome-header-img" style="width: 200px; height: 64px; border-radius: 8px; overflow: hidden; border: 1px solid {border_col}; box-shadow: 0 2px 8px rgba(12, 58, 104,0.06); flex-shrink: 0;"><img src="data:image/jpeg;base64,{encoded}" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="City General Hospital Campus" /></div>'''
 
     safe_title = escape_html(title)
     safe_subtitle = escape_html(subtitle)
 
     st.markdown(f"""
-    <div class="welcome-header-container" style="display: flex; justify-content: space-between; align-items: center; background: {panel_bg}; border: 1px solid {border_col}; border-left: 4px solid #00ADB5; border-radius: 12px; padding: 0.75rem 1.25rem; margin-bottom: 0.65rem; width: 100%; box-sizing: border-box;">
+    <div class="welcome-header-container" style="display: flex; justify-content: space-between; align-items: center; background: {panel_bg}; border: 1px solid {border_col}; border-left: 4px solid #0EA5E9; border-radius: 12px; padding: 0.75rem 1.25rem; margin-bottom: 0.65rem; width: 100%; box-sizing: border-box;">
         <div>
-            <div style="color: #006B73; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.15rem;">Hospital Command Center</div>
+            <div style="color: #0C4A6E; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.15rem;">Hospital Command Center</div>
             <h1 style="font-size: 1.35rem; font-weight: 800; color: {text_pri}; margin: 0 0 0.15rem 0; letter-spacing: -0.02em;">{safe_title}</h1>
             <p style="color: {text_sec}; font-size: 0.82rem; margin: 0;">{safe_subtitle}</p>
         </div>
@@ -297,10 +297,10 @@ def create_demand_forecast_chart(df_forecast):
         y=df_forecast["Predicted_Demand"],
         mode="lines+markers",
         name="Predicted",
-        line=dict(color="#00ADB5", width=2.5),
-        marker=dict(size=6, color="#006B73"),
+        line=dict(color="#0EA5E9", width=2.5),
+        marker=dict(size=6, color="#0C4A6E"),
         fill='tozeroy',
-        fillcolor='rgba(0, 173, 181, 0.10)'
+        fillcolor='rgba(14, 165, 233, 0.10)'
     ))
 
     # Peak annotation box at 15:00 (value 92)
@@ -312,14 +312,14 @@ def create_demand_forecast_chart(df_forecast):
         arrowhead=2,
         arrowsize=1,
         arrowwidth=1.5,
-        arrowcolor="#008B95",
+        arrowcolor="#1D6FD8",
         ax=0,
         ay=-45,
         bgcolor="#FFFFFF",
-        bordercolor="#B8D4D8",
+        bordercolor="#9EC5EA",
         borderwidth=1,
         borderpad=6,
-        font=dict(size=10, color="#1F2937", family="Plus Jakarta Sans")
+        font=dict(size=10, color="#0F223A", family="Plus Jakarta Sans")
     )
 
     fig.update_layout(
@@ -513,7 +513,7 @@ def render_alerts_panel(active_alerts, shortage_alerts):
         f'<div class="dashboard-panel" style="margin-bottom:0.75rem;">'
         f'<div class="panel-header" style="margin-bottom:0.4rem;">'
         f'<div class="panel-title"><span>🚨</span> Alerts & Notifications</div>'
-        f'<a href="#" style="font-size:0.78rem; color:#006B73; font-weight:600; text-decoration:none;">View all →</a>'
+        f'<a href="#" style="font-size:0.78rem; color:#0C4A6E; font-weight:600; text-decoration:none;">View all →</a>'
         f'</div>'
         f'<div class="alert-section-title" style="margin-top:0.2rem;"><span style="color:#EF4444;">⚡</span> Active Alerts ({len(active_alerts)})</div>'
         f'<div class="alert-section-sub" style="margin-bottom:0.35rem;">Immediate attention required</div>'
@@ -608,14 +608,14 @@ def create_optimization_impact_chart():
         x=categories,
         y=before_vals,
         name="Before",
-        marker_color="#B8D4D8",
+        marker_color="#9EC5EA",
         width=0.28
     ))
     fig.add_trace(go.Bar(
         x=categories,
         y=after_vals,
         name="After",
-        marker_color="#008B95",
+        marker_color="#1D6FD8",
         width=0.28
     ))
 
@@ -658,7 +658,7 @@ def render_ai_recommendation_card():
     <div class="dashboard-panel" style="margin-bottom:0.75rem;">
         <div class="panel-header" style="margin-bottom:0.4rem;">
             <div class="panel-title"><span style="color:#10B981;">✨</span> AI Recommendation</div>
-            <a href="#" style="font-size:0.78rem; color:#006B73; font-weight:600; text-decoration:none;">View details →</a>
+            <a href="#" style="font-size:0.78rem; color:#0C4A6E; font-weight:600; text-decoration:none;">View details →</a>
         </div>
         <div style="font-size:0.86rem; font-weight:700; color:#0F172A; margin-bottom:0.25rem;">
             Reallocate 4 nurses from Surgery to ED (next 6 hours)
@@ -685,8 +685,8 @@ def render_whatif_simulator_card():
     return f"""
     <div class="dashboard-panel" style="margin-bottom:0.75rem;">
         <div class="panel-header" style="margin-bottom:0.4rem;">
-            <div class="panel-title"><span style="color:#008B95;">🔬</span> {t('nav_simulator')}</div>
-            <a href="#" style="font-size:0.78rem; color:#006B73; font-weight:600; text-decoration:none;">{t('run_simulation_arrow')}</a>
+            <div class="panel-title"><span style="color:#1D6FD8;">🔬</span> {t('nav_simulator')}</div>
+            <a href="#" style="font-size:0.78rem; color:#0C4A6E; font-weight:600; text-decoration:none;">{t('run_simulation_arrow')}</a>
         </div>
         <div style="display:flex; flex-direction:column; gap:0.45rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; background:#FEF2F2; border:1px solid #FEE2E2; border-radius:8px; padding:0.5rem 0.75rem; cursor:pointer;">
@@ -743,12 +743,12 @@ def render_recent_forecasts_table():
     return f"""
     <div class="dashboard-panel" style="margin-top:0; margin-bottom:0.75rem; overflow-x:auto;">
         <div class="panel-header" style="margin-bottom:0.4rem; flex-wrap:wrap; gap:0.25rem;">
-            <div class="panel-title" style="font-size:0.88rem;"><span style="color:#008B95;">📈</span> {t('recent_forecasts_hdr')}</div>
-            <span style="font-size:0.68rem; color:#64748B;">{t('telemetry_sync_lbl')} <b style="color:#1F2937;">{escape_html(fc_snap['timestamp'])}</b></span>
+            <div class="panel-title" style="font-size:0.88rem;"><span style="color:#1D6FD8;">📈</span> {t('recent_forecasts_hdr')}</div>
+            <span style="font-size:0.68rem; color:#64748B;">{t('telemetry_sync_lbl')} <b style="color:#0F223A;">{escape_html(fc_snap['timestamp'])}</b></span>
         </div>
         <table style="width:100%; table-layout:fixed; border-collapse:collapse; font-size:0.74rem;">
             <thead>
-                <tr style="border-bottom:1px solid #DCE8EB; color:#006B73; background:#E6F7F8; text-align:left;">
+                <tr style="border-bottom:1px solid #CFE0F2; color:#0C4A6E; background:#E8F4FD; text-align:left;">
                     <th style="padding:0.35rem 0.3rem; font-weight:600; width:34%;">{t('col_target')}</th>
                     <th style="padding:0.35rem 0.3rem; font-weight:600; width:28%;">{t('col_model')}</th>
                     <th style="padding:0.35rem 0.3rem; font-weight:600; width:22%;">{t('col_next_24h')}</th>
@@ -825,7 +825,7 @@ def create_predicted_vs_actual_chart(df_forecast=None):
         mode='lines',
         line=dict(width=0),
         fill='tonexty',
-        fillcolor='rgba(0, 173, 181, 0.14)',
+        fillcolor='rgba(14, 165, 233, 0.14)',
         hoverinfo='none',
         showlegend=False
     ))
@@ -845,8 +845,8 @@ def create_predicted_vs_actual_chart(df_forecast=None):
         y=actual_vals,
         mode='lines+markers',
         name='Actual',
-        line=dict(color='#006B73', width=3),
-        marker=dict(size=6, color='#00ADB5', line=dict(color='#006B73', width=1))
+        line=dict(color='#0C4A6E', width=3),
+        marker=dict(size=6, color='#0EA5E9', line=dict(color='#0C4A6E', width=1))
     ))
 
     # Peak annotation
@@ -857,14 +857,14 @@ def create_predicted_vs_actual_chart(df_forecast=None):
         showarrow=True,
         arrowhead=2,
         arrowsize=1,
-        arrowcolor="#008B95",
+        arrowcolor="#1D6FD8",
         ax=0,
         ay=-36,
         bgcolor="#FFFFFF",
-        bordercolor="#B8D4D8",
+        bordercolor="#9EC5EA",
         borderwidth=1,
         borderpad=5,
-        font=dict(size=9.5, color="#006B73", family="Plus Jakarta Sans, sans-serif")
+        font=dict(size=9.5, color="#0C4A6E", family="Plus Jakarta Sans, sans-serif")
     )
 
     fig.update_layout(
@@ -907,7 +907,7 @@ def render_forecast_confidence_panel():
     <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 0.75rem 0.85rem; height: 100%; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box;">
         <div>
             <div style="font-size: 0.78rem; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.45rem;">
-                <span style="color:#008B95;">📈</span> Forecast Confidence
+                <span style="color:#1D6FD8;">📈</span> Forecast Confidence
             </div>
             <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.65rem;">
                 <div style="width: 44px; height: 44px; border-radius: 50%; border: 3px solid #10B981; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.78rem; color: #0F172A; flex-shrink: 0; background: #FFFFFF;">
@@ -921,7 +921,7 @@ def render_forecast_confidence_panel():
         </div>
         <div>
             <div style="font-size: 0.74rem; font-weight: 700; color: #0F172A; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.3rem;">
-                <span style="color:#008B95;">🗝️</span> Key Factors
+                <span style="color:#1D6FD8;">🗝️</span> Key Factors
             </div>
             <ul style="margin: 0; padding-left: 1rem; font-size: 0.71rem; color: #64748B; line-height: 1.45;">
                 <li>Historical seasonal trend</li>
@@ -946,7 +946,7 @@ def render_compact_active_alerts():
     <div class="dashboard-panel" style="margin-bottom: 0.55rem; padding: 0.75rem 0.95rem;">
         <div class="panel-header" style="margin-bottom: 0.35rem;">
             <div class="panel-title" style="font-size: 0.88rem;"><span style="color:#EF4444;">🚨</span> Active Alerts</div>
-            <a href="#" style="font-size: 0.74rem; color: #006B73; font-weight: 600; text-decoration: none;">View all →</a>
+            <a href="#" style="font-size: 0.74rem; color: #0C4A6E; font-weight: 600; text-decoration: none;">View all →</a>
         </div>
         <div style="display: flex; flex-direction: column; gap: 0.4rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 0.35rem; border-bottom: 1px solid #F1F5F9;">
@@ -1002,7 +1002,7 @@ def render_compact_ai_recommendation():
     <div class="dashboard-panel" style="margin-bottom: 0; padding: 0.75rem 0.95rem;">
         <div class="panel-header" style="margin-bottom: 0.3rem;">
             <div class="panel-title" style="font-size: 0.88rem;"><span style="color:#10B981;">✨</span> AI Recommendation</div>
-            <a href="#" style="font-size: 0.74rem; color: #006B73; font-weight: 600; text-decoration: none;">View details →</a>
+            <a href="#" style="font-size: 0.74rem; color: #0C4A6E; font-weight: 600; text-decoration: none;">View details →</a>
         </div>
         <div style="font-size: 0.82rem; font-weight: 700; color: #0F172A; margin-bottom: 0.2rem;">
             Reallocate 4 nurses from Surgery to ED (next 6 hours)
@@ -1049,7 +1049,7 @@ def render_metric_card(title: str, value: str, subtext: str, card_type: str = "d
     """
     Renders an executive metric card with custom styling and accent badges.
     """
-    border_color = "#DCE8EB"
+    border_color = "#CFE0F2"
     if card_type == "alert":
         border_color = "#FCA5A5"
     elif card_type == "warning":
@@ -1058,12 +1058,12 @@ def render_metric_card(title: str, value: str, subtext: str, card_type: str = "d
         border_color = "#A7F3D0"
 
     st.markdown(f"""
-    <div style="background: #FFFFFF; border: 1px solid {border_color}; border-radius: 10px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,75,82,0.05);">
+    <div style="background: #FFFFFF; border: 1px solid {border_color}; border-radius: 10px; padding: 1rem; box-shadow: 0 1px 3px rgba(12, 58, 104,0.05);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
             <span style="font-size: 0.78rem; font-weight: 600; color: #64748B;">{title}</span>
             <span style="font-size: 1.1rem;">{icon}</span>
         </div>
-        <div style="font-size: 1.35rem; font-weight: 800; color: #1F2937; margin-bottom: 0.25rem;">{value}</div>
+        <div style="font-size: 1.35rem; font-weight: 800; color: #0F223A; margin-bottom: 0.25rem;">{value}</div>
         <div style="font-size: 0.75rem; color: #64748B;">{subtext}</div>
     </div>
     """, unsafe_allow_html=True)

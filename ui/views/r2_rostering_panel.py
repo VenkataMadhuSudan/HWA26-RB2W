@@ -104,7 +104,7 @@ def _style_shift_cell(val: object) -> str:
     s = str(val)
     if "(Care)" in s:
         if s.startswith("Morning"):
-            return "background-color: #E6F7F8; color: #006B73; font-weight: 600;"
+            return "background-color: #E8F4FD; color: #0C4A6E; font-weight: 600;"
         if s.startswith("Evening"):
             return "background-color: #FEF3C7; color: #92400E; font-weight: 600;"
         if s.startswith("Night"):
@@ -486,8 +486,8 @@ def render_r2_rostering_panel() -> None:
         agg = cdf.groupby("Department", as_index=False)[["Required Staff", "Assigned Staff", "Standby Staff", "Shortage"]].sum()
         fig_cov = go.Figure()
         fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Required Staff"], name=t("required_staff"), marker_color="#94A3B8"))
-        fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Assigned Staff"], name=t("duty_patient_care"), marker_color="#006B73"))
-        fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Standby Staff"], name=t("duty_standby"), marker_color="#00ADB5"))
+        fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Assigned Staff"], name=t("duty_patient_care"), marker_color="#0C4A6E"))
+        fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Standby Staff"], name=t("duty_standby"), marker_color="#0EA5E9"))
         if (agg["Shortage"] > 0).any():
             fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Shortage"], name=t("shortage"), marker_color="#DC2626"))
         fig_cov.update_layout(
@@ -555,7 +555,7 @@ def render_r2_rostering_panel() -> None:
             fig_sw.add_trace(go.Scatter(
                 x=sweep_df["Total Nurses"], y=sweep_df["Coverage (%)"],
                 mode="lines+markers", name=t("coverage_pct"),
-                line=dict(color="#006B73", width=2.5), marker=dict(size=8, color="#00ADB5"),
+                line=dict(color="#0C4A6E", width=2.5), marker=dict(size=8, color="#0EA5E9"),
             ))
             fig_sw.add_trace(go.Scatter(
                 x=sweep_df["Total Nurses"], y=sweep_df["Slot Compliance (%)"],

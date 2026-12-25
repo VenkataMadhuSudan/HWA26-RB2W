@@ -66,7 +66,7 @@ def show_optimization():
                 <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.05rem; margin-bottom: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.65rem;">
                         <div style="flex:1 1 210px; min-width:0; overflow-wrap:anywhere;">
-                            <span style="background: #E6F7F8; color: #006B73; font-weight: 700; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px;">{rec['category']}</span>
+                            <span style="background: #E8F4FD; color: #0C4A6E; font-weight: 700; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px;">{rec['category']}</span>
                             <h4 style="margin: 0.5rem 0 0.25rem 0; color: #0F172A; font-weight: 700;">{rec['id']}: {rec['title']}</h4>
                             <p style="color: #64748B; font-size: 0.85rem; margin: 0;"><b>Expected Operational Impact:</b> {rec['impact']}</p>
                         </div>

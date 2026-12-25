@@ -210,15 +210,15 @@ def show_simulator():
                 safe_q_text = escape_html(q_text)
                 # User Prompt Banner
                 st.markdown(f"""
-                <div style="background: #E6F7F8; border-left: 4px solid #006B73; padding: 0.85rem 1.15rem; border-radius: 8px; margin-top: 1.25rem; margin-bottom: 0.75rem;">
+                <div style="background: #E8F4FD; border-left: 4px solid #0C4A6E; padding: 0.85rem 1.15rem; border-radius: 8px; margin-top: 1.25rem; margin-bottom: 0.75rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <div style="display: flex; align-items: center; gap: 0.6rem;">
-                            <span style="font-weight: 700; color: #006B73; font-size: 0.95rem;">👤 Emergency Coordinator Inquiry:</span>
-                            <span style="background: #FFFFFF; color: #006B73; border: 1px solid #B8D4D8; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;">{engine_badge}</span>
+                            <span style="font-weight: 700; color: #0C4A6E; font-size: 0.95rem;">👤 Emergency Coordinator Inquiry:</span>
+                            <span style="background: #FFFFFF; color: #0C4A6E; border: 1px solid #9EC5EA; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;">{engine_badge}</span>
                         </div>
                         <span style="font-size: 0.75rem; color: #64748B;">{q_time} ({exec_ms} ms)</span>
                     </div>
-                    <div style="font-size: 1.05rem; font-weight: 600; color: #1F2937; margin-top: 0.25rem;">
+                    <div style="font-size: 1.05rem; font-weight: 600; color: #0F223A; margin-top: 0.25rem;">
                         "{safe_q_text}"
                     </div>
                 </div>
@@ -276,7 +276,7 @@ def show_simulator():
                                 <div style="font-size: 1.65rem; font-weight: 800; color: #0F172A; margin: 0.1rem 0;">
                                     {r.get('req_nurses', 75)} Nurses
                                 </div>
-                                <div style="font-size: 0.72rem; font-weight: 700; color: #006B73;">
+                                <div style="font-size: 0.72rem; font-weight: 700; color: #0C4A6E;">
                                     To Maintain Acuity
                                 </div>
                             </div>
@@ -404,7 +404,7 @@ def show_simulator():
                         st.markdown(f"""
                         <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; margin-bottom: 0.25rem;">
                             <span style="font-size: 0.92rem; font-weight: 800; color: #0F172A;">{tbl_title}</span>
-                            <span style="background: #E6F7F8; color: #006B73; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;">
+                            <span style="background: #E8F4FD; color: #0C4A6E; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;">
                                 Intent: {intent_label}
                             </span>
                         </div>
@@ -811,9 +811,9 @@ def show_simulator():
                 rec_impact = rec_item.get("impact") or rec_item.get("rationale") or ""
                 with r_cols[r_idx]:
                     st.markdown(f"""
-                    <div style="background: #FFFFFF; border: 1px solid #DCE8EB; border-top: 3px solid #008B95; border-radius: 8px; padding: 0.75rem 0.85rem; height: 100%;">
-                        <div style="font-size: 0.72rem; font-weight: 700; color: #006B73; text-transform: uppercase;">{rec_item.get('category', 'Resource Allocation')}</div>
-                        <div style="font-size: 0.86rem; font-weight: 700; color: #1F2937; margin: 0.2rem 0;">{rec_title}</div>
+                    <div style="background: #FFFFFF; border: 1px solid #CFE0F2; border-top: 3px solid #1D6FD8; border-radius: 8px; padding: 0.75rem 0.85rem; height: 100%;">
+                        <div style="font-size: 0.72rem; font-weight: 700; color: #0C4A6E; text-transform: uppercase;">{rec_item.get('category', 'Resource Allocation')}</div>
+                        <div style="font-size: 0.86rem; font-weight: 700; color: #0F223A; margin: 0.2rem 0;">{rec_title}</div>
                         <div style="font-size: 0.78rem; color: #64748B;">{rec_impact}</div>
                     </div>
                     """, unsafe_allow_html=True)
@@ -822,7 +822,7 @@ def show_simulator():
         expl = opt_crisis.get("explanation", "")
         if expl:
             st.markdown(f"""
-            <div style="background: #E6F7F8; border-left: 4px solid #008B95; padding: 0.65rem 0.9rem; border-radius: 4px; margin-top: 0.75rem; font-size: 0.84rem; color: #1F2937; line-height: 1.45;">
+            <div style="background: #E8F4FD; border-left: 4px solid #1D6FD8; padding: 0.65rem 0.9rem; border-radius: 4px; margin-top: 0.75rem; font-size: 0.84rem; color: #0F223A; line-height: 1.45;">
                 <b>Mathematical Explanation:</b> {expl}
             </div>
             """, unsafe_allow_html=True)

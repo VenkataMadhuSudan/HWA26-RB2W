@@ -72,7 +72,7 @@ def show_ai_insights():
                 <h2 style="font-weight: 800; color: #0F172A; margin: 0; letter-spacing: -0.02em;">
                     {t('ai_page_heading')}
                 </h2>
-                <span style="background: #E6F7F8; color: #006B73; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 999px; border: 1px solid #B8D4D8;">
+                <span style="background: #E8F4FD; color: #0C4A6E; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 999px; border: 1px solid #9EC5EA;">
                     xAI Grok + ML Telemetry
                 </span>
             </div>
@@ -194,8 +194,8 @@ def show_ai_insights():
                     y=filtered_df[metric_selected],
                     mode="lines+markers",
                     name="Daily Actual Telemetry",
-                    line=dict(color="#006B73", width=1.8),
-                    marker=dict(size=4, color="#00ADB5")
+                    line=dict(color="#0C4A6E", width=1.8),
+                    marker=dict(size=4, color="#0EA5E9")
                 ))
 
                 rolling_avg = filtered_df[metric_selected].rolling(window=7, min_periods=1).mean()
@@ -239,7 +239,7 @@ def show_ai_insights():
                             x="day_name",
                             y=dow_cols,
                             barmode="group",
-                            color_discrete_sequence=["#008B95", "#16A34A"],
+                            color_discrete_sequence=["#1D6FD8", "#16A34A"],
                             height=220
                         )
                         fig_dow.update_layout(margin=dict(l=10, r=10, t=10, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
@@ -254,7 +254,7 @@ def show_ai_insights():
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.4rem;">
                         <span style="font-size: 0.82rem; color: #475569;">Peak Single-Day ED Arrivals:</span>
-                        <strong style="color: #006B73; font-size: 0.95rem;">304 Patients (Monday)</strong>
+                        <strong style="color: #0C4A6E; font-size: 0.95rem;">304 Patients (Monday)</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.4rem;">
                         <span style="font-size: 0.82rem; color: #475569;">Days Above 90% Risk Barrier:</span>
@@ -292,7 +292,7 @@ def show_ai_insights():
             if "forecast_emergency_arrivals" in fc_df.columns:
                 fig_fc.add_trace(go.Bar(x=fc_df["date"], y=fc_df["forecast_emergency_arrivals"], name="Forecasted ED Arrivals", marker_color="#7DC9CE"))
             if "forecast_admissions" in fc_df.columns:
-                fig_fc.add_trace(go.Bar(x=fc_df["date"], y=fc_df["forecast_admissions"], name="Forecasted Inpatient Admissions", marker_color="#006B73"))
+                fig_fc.add_trace(go.Bar(x=fc_df["date"], y=fc_df["forecast_admissions"], name="Forecasted Inpatient Admissions", marker_color="#0C4A6E"))
             if "projected_occupancy_pct" in fc_df.columns:
                 fig_fc.add_trace(go.Scatter(x=fc_df["date"], y=fc_df["projected_occupancy_pct"], name="Projected Bed Occupancy (%)", yaxis="y2", mode="lines+markers", line=dict(color="#DC2626", width=2.5)))
 
@@ -335,7 +335,7 @@ def show_ai_insights():
                         fig_eval = go.Figure()
                         fig_eval.add_trace(go.Scatter(x=adm_preds[date_c], y=adm_preds.get("actual", adm_preds.iloc[:, 2]), mode="lines", name="Actual Admissions", line=dict(color="#0F172A", width=1.5)))
                         pred_col = "random_forest_pred" if "random_forest_pred" in adm_preds.columns else ("selected_pred" if "selected_pred" in adm_preds.columns else "actual")
-                        fig_eval.add_trace(go.Scatter(x=adm_preds[date_c], y=adm_preds[pred_col], mode="lines", name="RF Predicted", line=dict(color="#008B95", width=1.8, dash="dash")))
+                        fig_eval.add_trace(go.Scatter(x=adm_preds[date_c], y=adm_preds[pred_col], mode="lines", name="RF Predicted", line=dict(color="#1D6FD8", width=1.8, dash="dash")))
                         fig_eval.update_layout(template="plotly_white", height=240, margin=dict(l=10, r=10, t=20, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
                         st.plotly_chart(fig_eval, width="stretch")
                     else:
@@ -344,7 +344,7 @@ def show_ai_insights():
                     fig_eval = go.Figure()
                     fig_eval.add_trace(go.Scatter(x=preds_df[date_c], y=preds_df["actual_admissions"], mode="lines", name="Actual Admissions", line=dict(color="#0F172A", width=1.5)))
                     rf_c = "rf_admissions" if "rf_admissions" in preds_df.columns else "actual_admissions"
-                    fig_eval.add_trace(go.Scatter(x=preds_df[date_c], y=preds_df[rf_c], mode="lines", name="RF Predicted", line=dict(color="#008B95", width=1.8, dash="dash")))
+                    fig_eval.add_trace(go.Scatter(x=preds_df[date_c], y=preds_df[rf_c], mode="lines", name="RF Predicted", line=dict(color="#1D6FD8", width=1.8, dash="dash")))
                     fig_eval.update_layout(template="plotly_white", height=240, margin=dict(l=10, r=10, t=20, b=10))
                     st.plotly_chart(fig_eval, width="stretch")
                 else:
@@ -458,7 +458,7 @@ def show_ai_insights():
                     <div style="font-weight: 700; font-size: 0.92rem; color: #0F172A;">
                         🚀 {op.get('title', 'Improvement Initiative')}
                     </div>
-                    <span style="font-size: 0.7rem; background: #E6F7F8; color: #006B73; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid #B8D4D8;">
+                    <span style="font-size: 0.7rem; background: #E8F4FD; color: #0C4A6E; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid #9EC5EA;">
                         {op.get('category', 'Operations')}
                     </span>
                 </div>

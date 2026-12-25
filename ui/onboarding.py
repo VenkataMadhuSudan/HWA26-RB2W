@@ -32,7 +32,7 @@ def _build_admin_illustration(step_num: int) -> str:
             <span class="vo-onb-visual-tag">Platform Architecture &amp; Navigation</span>
             <div class="vo-onb-wire-grid">
                 <div class="vo-onb-wire-side">
-                    <div style="font-size:0.63rem;font-weight:800;color:#8FE4E8;letter-spacing:0.05em;">LEFT SIDEBAR</div>
+                    <div style="font-size:0.63rem;font-weight:800;color:#7DD3FC;letter-spacing:0.05em;">LEFT SIDEBAR</div>
                     <div class="vo-onb-wire-nav is-lit">Dashboard</div>
                     <div class="vo-onb-wire-nav">AI Insights &amp; Agent</div>
                     <div class="vo-onb-wire-nav">Resource Mgmt</div>
@@ -77,11 +77,11 @@ def _build_admin_illustration(step_num: int) -> str:
             <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.45rem;">
                 <div class="vo-onb-mini-panel">
                     <div style="font-size:0.68rem;font-weight:700;color:#E2E8F0;">General Beds</div>
-                    <div class="vo-onb-bar-track"><div class="vo-onb-bar-fill" style="width:74%;background:linear-gradient(90deg,#006B73,#00ADB5);"></div></div>
+                    <div class="vo-onb-bar-track"><div class="vo-onb-bar-fill" style="width:74%;background:linear-gradient(90deg,#0C4A6E,#0EA5E9);"></div></div>
                 </div>
                 <div class="vo-onb-mini-panel">
                     <div style="font-size:0.68rem;font-weight:700;color:#E2E8F0;">ICU Beds</div>
-                    <div class="vo-onb-bar-track"><div class="vo-onb-bar-fill" style="width:68%;background:linear-gradient(90deg,#008B95,#00ADB5);"></div></div>
+                    <div class="vo-onb-bar-track"><div class="vo-onb-bar-fill" style="width:68%;background:linear-gradient(90deg,#1D6FD8,#0EA5E9);"></div></div>
                 </div>
                 <div class="vo-onb-mini-panel">
                     <div style="font-size:0.68rem;font-weight:700;color:#E2E8F0;">Staff Coverage</div>
@@ -126,12 +126,12 @@ def _build_admin_illustration(step_num: int) -> str:
                     <div style="font-size:0.66rem;font-weight:700;color:#6EE7B7;">7-Day Nurse Roster</div>
                     <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:0.38rem 0;">
                         <span style="height:12px;border-radius:3px;background:#16A34A;"></span>
-                        <span style="height:12px;border-radius:3px;background:#006B73;"></span>
+                        <span style="height:12px;border-radius:3px;background:#0C4A6E;"></span>
                         <span style="height:12px;border-radius:3px;background:#16A34A;"></span>
-                        <span style="height:12px;border-radius:3px;background:#00ADB5;"></span>
+                        <span style="height:12px;border-radius:3px;background:#0EA5E9;"></span>
                         <span style="height:12px;border-radius:3px;background:#16A34A;"></span>
-                        <span style="height:12px;border-radius:3px;background:#006B73;"></span>
-                        <span style="height:12px;border-radius:3px;background:#00ADB5;"></span>
+                        <span style="height:12px;border-radius:3px;background:#0C4A6E;"></span>
+                        <span style="height:12px;border-radius:3px;background:#0EA5E9;"></span>
                     </div>
                     <div style="font-size:0.62rem;color:#CBD5E1;">LP Optimizer &bull; Review Shifts</div>
                 </div>

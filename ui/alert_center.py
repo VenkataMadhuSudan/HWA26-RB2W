@@ -102,7 +102,7 @@ def show_alert_center_dialog(user_role: Optional[str] = None) -> None:
                 sty = SEVERITY_STYLE.get(sev, SEVERITY_STYLE[SEVERITY_INFO])
                 title, desc, sev_lbl, cat_lbl = localize_alert(item)
                 read_badge = t("alert_read_badge") if item.get("is_read") else t("alert_unread_badge")
-                read_bg = "#DCE8EB" if item.get("is_read") else "#006B73"
+                read_bg = "#CFE0F2" if item.get("is_read") else "#0C4A6E"
                 read_fg = "#475569" if item.get("is_read") else "#FFFFFF"
 
                 st.html(f"""
