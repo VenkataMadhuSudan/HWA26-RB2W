@@ -44,10 +44,10 @@ def _render_officer_header_and_kpis(user: dict, depts_info: list[dict], active_c
 
     st.markdown(
         f"""
-        <div class="welcome-header-container" style="display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #CFE0F2; border-left: 4px solid #0EA5E9; border-radius: 12px; padding: 0.75rem 1.25rem; margin-bottom: 0.65rem; width: 100%; box-sizing: border-box;">
+        <div class="welcome-header-container" style="display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #E5E0F0; border-left: 4px solid #6200EE; border-radius: 12px; padding: 0.75rem 1.25rem; margin-bottom: 0.65rem; width: 100%; box-sizing: border-box;">
             <div>
-                <div style="color: #0C4A6E; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.15rem;">{escape_html(t('adm_control_center'))}</div>
-                <h1 style="font-size: 1.35rem; font-weight: 800; color: #0F223A; margin: 0; letter-spacing: -0.02em;">{escape_html(greeting_title)}</h1>
+                <div style="color: #4A00C2; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.15rem;">{escape_html(t('adm_control_center'))}</div>
+                <h1 style="font-size: 1.35rem; font-weight: 800; color: #1F1F2E; margin: 0; letter-spacing: -0.02em;">{escape_html(greeting_title)}</h1>
             </div>
         </div>
         """,
@@ -62,7 +62,7 @@ def _render_officer_header_and_kpis(user: dict, depts_info: list[dict], active_c
     with col_status_info:
         st.html(
             f"""
-            <div style="display: flex; align-items: center; gap: 0.4rem; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 0.38rem 0.75rem; border-radius: 6px; margin-bottom: 0.65rem; font-size: 0.75rem; color: #475569;">
+            <div style="display: flex; align-items: center; gap: 0.4rem; background: #F8FAFC; border: 1px solid #EAE0FF; padding: 0.38rem 0.75rem; border-radius: 6px; margin-bottom: 0.65rem; font-size: 0.75rem; color: #475569;">
                 <span style="color: #10B981; font-size: 0.85rem;">●</span>
                 <b>{escape_html(t('adm_live_telemetry_hdr'))}</b> Synced with Hospital DB (Cycle #{sync_v} • Auto-refresh: 15s • Updated: {escape_html(sync_time or 'Just now')})
             </div>
@@ -105,7 +105,7 @@ def _render_officer_header_and_kpis(user: dict, depts_info: list[dict], active_c
                 gen_tot,
                 t("occupied"),
                 gen_rate,
-                "#0EA5E9",
+                "#6200EE",
                 gen_avail,
                 t("available"),
                 "#16A34A",
@@ -120,7 +120,7 @@ def _render_officer_header_and_kpis(user: dict, depts_info: list[dict], active_c
                 icu_tot,
                 t("occupied"),
                 icu_rate,
-                "#1D6FD8",
+                "#7C3AED",
                 icu_avail,
                 t("available"),
                 "#16A34A",
@@ -135,7 +135,7 @@ def _render_officer_header_and_kpis(user: dict, depts_info: list[dict], active_c
                 ed_tot,
                 t("occupied"),
                 ed_rate,
-                "#0C4A6E",
+                "#4A00C2",
                 ed_avail,
                 t("available"),
                 "#16A34A",
@@ -168,7 +168,7 @@ def _render_ward_donut(dept_name: str, occ_c: int, av_c: int, unav_c: int):
                 labels=["Occupied", "Available", "Offline / Cleaning"],
                 values=[max(0, occ_c), max(0, av_c), max(0, unav_c)],
                 hole=0.64,
-                marker=dict(colors=["#1D6FD8", "#16A34A", "#CFE0F2"], line=dict(color="#FFFFFF", width=2)),
+                marker=dict(colors=["#7C3AED", "#16A34A", "#E5E0F0"], line=dict(color="#FFFFFF", width=2)),
                 textinfo="value",
                 textfont=dict(size=12, color="#0F172A"),
                 hovertemplate="%{label}: %{value} beds (%{percent})<extra></extra>",
@@ -350,7 +350,7 @@ def _render_registration_section(user: dict, depts_info: list[dict]):
                             "#10B981",
                             unav_c,
                             "Offline",
-                            "#94A3B8",
+                            "#C4B5FD",
                         )
                     )
 
@@ -523,9 +523,9 @@ def _render_capacity_matrix(dept_matrix: list[dict]):
             unsafe_allow_html=True,
         )
         fig = go.Figure()
-        fig.add_trace(go.Bar(y=chart_df["department"], x=chart_df["occupied_capacity"], name="Occupied", orientation="h", marker_color="#1D6FD8"))
+        fig.add_trace(go.Bar(y=chart_df["department"], x=chart_df["occupied_capacity"], name="Occupied", orientation="h", marker_color="#7C3AED"))
         fig.add_trace(go.Bar(y=chart_df["department"], x=chart_df["available_capacity"], name="Available", orientation="h", marker_color="#16A34A"))
-        fig.add_trace(go.Bar(y=chart_df["department"], x=chart_df["unavailable_capacity"], name="Offline / Maint", orientation="h", marker_color="#CFE0F2"))
+        fig.add_trace(go.Bar(y=chart_df["department"], x=chart_df["unavailable_capacity"], name="Offline / Maint", orientation="h", marker_color="#E5E0F0"))
         fig.update_layout(
             barmode="stack",
             height=max(280, len(chart_df) * 26 + 50),
@@ -533,7 +533,7 @@ def _render_capacity_matrix(dept_matrix: list[dict]):
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1.0),
-            xaxis=dict(title="Beds", gridcolor="#F1F5F9"),
+            xaxis=dict(title="Beds", gridcolor="#F6F2FF"),
             yaxis=dict(title="", automargin=True),
         )
         st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})

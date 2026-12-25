@@ -72,7 +72,7 @@ def show_ai_insights():
                 <h2 style="font-weight: 800; color: #0F172A; margin: 0; letter-spacing: -0.02em;">
                     {t('ai_page_heading')}
                 </h2>
-                <span style="background: #E8F4FD; color: #0C4A6E; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 999px; border: 1px solid #9EC5EA;">
+                <span style="background: #F3E8FF; color: #4A00C2; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 999px; border: 1px solid #C4B5FD;">
                     xAI Grok + ML Telemetry
                 </span>
             </div>
@@ -112,11 +112,11 @@ def show_ai_insights():
             """)
         else:
             st.html(f"""
-            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.55rem 0.9rem; margin-bottom: 0.85rem; display: flex; align-items: center; justify-content: space-between;">
-                <div style="display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; color: #334155; font-weight: 600;">
+            <div style="background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 8px; padding: 0.55rem 0.9rem; margin-bottom: 0.85rem; display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; color: #4A00C2; font-weight: 600;">
                     <span>🛡️</span> <strong>{t('ai_det_mode')}</strong>
                 </div>
-                <span style="font-size: 0.72rem; background: #E2E8F0; color: #475569; padding: 0.15rem 0.5rem; border-radius: 4px; font-weight: 600;">
+                <span style="font-size: 0.72rem; background: #EAE0FF; color: #475569; padding: 0.15rem 0.5rem; border-radius: 4px; font-weight: 600;">
                     {t('ai_offline_safe')}
                 </span>
             </div>
@@ -194,8 +194,8 @@ def show_ai_insights():
                     y=filtered_df[metric_selected],
                     mode="lines+markers",
                     name="Daily Actual Telemetry",
-                    line=dict(color="#0C4A6E", width=1.8),
-                    marker=dict(size=4, color="#0EA5E9")
+                    line=dict(color="#4A00C2", width=1.8),
+                    marker=dict(size=4, color="#6200EE")
                 ))
 
                 rolling_avg = filtered_df[metric_selected].rolling(window=7, min_periods=1).mean()
@@ -239,7 +239,7 @@ def show_ai_insights():
                             x="day_name",
                             y=dow_cols,
                             barmode="group",
-                            color_discrete_sequence=["#1D6FD8", "#16A34A"],
+                            color_discrete_sequence=["#7C3AED", "#16A34A"],
                             height=220
                         )
                         fig_dow.update_layout(margin=dict(l=10, r=10, t=10, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
@@ -247,16 +247,16 @@ def show_ai_insights():
             with col_d2:
                 st.markdown(t("ai_stress_highlights_hdr"))
                 st.html("""
-                <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.85rem; height: 220px; display: flex; flex-direction: column; justify-content: space-around;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.4rem;">
+                <div style="background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 8px; padding: 0.85rem; height: 220px; display: flex; flex-direction: column; justify-content: space-around;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #EAE0FF; padding-bottom: 0.4rem;">
                         <span style="font-size: 0.82rem; color: #475569;">Peak Historical Census:</span>
                         <strong style="color: #DC2626; font-size: 0.95rem;">328 Beds (99.4%)</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.4rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #EAE0FF; padding-bottom: 0.4rem;">
                         <span style="font-size: 0.82rem; color: #475569;">Peak Single-Day ED Arrivals:</span>
-                        <strong style="color: #0C4A6E; font-size: 0.95rem;">304 Patients (Monday)</strong>
+                        <strong style="color: #4A00C2; font-size: 0.95rem;">304 Patients (Monday)</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.4rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #EAE0FF; padding-bottom: 0.4rem;">
                         <span style="font-size: 0.82rem; color: #475569;">Days Above 90% Risk Barrier:</span>
                         <strong style="color: #D97706; font-size: 0.95rem;">24 Days (Nov–Jan)</strong>
                     </div>
@@ -292,7 +292,7 @@ def show_ai_insights():
             if "forecast_emergency_arrivals" in fc_df.columns:
                 fig_fc.add_trace(go.Bar(x=fc_df["date"], y=fc_df["forecast_emergency_arrivals"], name="Forecasted ED Arrivals", marker_color="#7DC9CE"))
             if "forecast_admissions" in fc_df.columns:
-                fig_fc.add_trace(go.Bar(x=fc_df["date"], y=fc_df["forecast_admissions"], name="Forecasted Inpatient Admissions", marker_color="#0C4A6E"))
+                fig_fc.add_trace(go.Bar(x=fc_df["date"], y=fc_df["forecast_admissions"], name="Forecasted Inpatient Admissions", marker_color="#4A00C2"))
             if "projected_occupancy_pct" in fc_df.columns:
                 fig_fc.add_trace(go.Scatter(x=fc_df["date"], y=fc_df["projected_occupancy_pct"], name="Projected Bed Occupancy (%)", yaxis="y2", mode="lines+markers", line=dict(color="#DC2626", width=2.5)))
 
@@ -335,7 +335,7 @@ def show_ai_insights():
                         fig_eval = go.Figure()
                         fig_eval.add_trace(go.Scatter(x=adm_preds[date_c], y=adm_preds.get("actual", adm_preds.iloc[:, 2]), mode="lines", name="Actual Admissions", line=dict(color="#0F172A", width=1.5)))
                         pred_col = "random_forest_pred" if "random_forest_pred" in adm_preds.columns else ("selected_pred" if "selected_pred" in adm_preds.columns else "actual")
-                        fig_eval.add_trace(go.Scatter(x=adm_preds[date_c], y=adm_preds[pred_col], mode="lines", name="RF Predicted", line=dict(color="#1D6FD8", width=1.8, dash="dash")))
+                        fig_eval.add_trace(go.Scatter(x=adm_preds[date_c], y=adm_preds[pred_col], mode="lines", name="RF Predicted", line=dict(color="#7C3AED", width=1.8, dash="dash")))
                         fig_eval.update_layout(template="plotly_white", height=240, margin=dict(l=10, r=10, t=20, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
                         st.plotly_chart(fig_eval, width="stretch")
                     else:
@@ -344,7 +344,7 @@ def show_ai_insights():
                     fig_eval = go.Figure()
                     fig_eval.add_trace(go.Scatter(x=preds_df[date_c], y=preds_df["actual_admissions"], mode="lines", name="Actual Admissions", line=dict(color="#0F172A", width=1.5)))
                     rf_c = "rf_admissions" if "rf_admissions" in preds_df.columns else "actual_admissions"
-                    fig_eval.add_trace(go.Scatter(x=preds_df[date_c], y=preds_df[rf_c], mode="lines", name="RF Predicted", line=dict(color="#1D6FD8", width=1.8, dash="dash")))
+                    fig_eval.add_trace(go.Scatter(x=preds_df[date_c], y=preds_df[rf_c], mode="lines", name="RF Predicted", line=dict(color="#7C3AED", width=1.8, dash="dash")))
                     fig_eval.update_layout(template="plotly_white", height=240, margin=dict(l=10, r=10, t=20, b=10))
                     st.plotly_chart(fig_eval, width="stretch")
                 else:
@@ -354,8 +354,8 @@ def show_ai_insights():
 
         # Concise Modeling Constraints
         st.html(f"""
-        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.75rem 1rem; margin-top: 0.5rem;">
-            <div style="font-weight: 700; color: #334155; font-size: 0.85rem; margin-bottom: 0.25rem;">
+        <div style="background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 8px; padding: 0.75rem 1rem; margin-top: 0.5rem;">
+            <div style="font-weight: 700; color: #4A00C2; font-size: 0.85rem; margin-bottom: 0.25rem;">
                 {t('ai_constraints_hdr')}
             </div>
             <div style="font-size: 0.8rem; color: #64748B; line-height: 1.45;">
@@ -385,7 +385,7 @@ def show_ai_insights():
             fg_badge = "#991B1B" if prio == "High" else ("#92400E" if prio == "Medium" else "#065F46")
 
             st.html(f"""
-            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 5px solid {border_col}; border-radius: 10px; padding: 0.95rem 1.15rem; margin-bottom: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+            <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-left: 5px solid {border_col}; border-radius: 10px; padding: 0.95rem 1.15rem; margin-bottom: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.35rem;">
                     <div style="display: flex; align-items: center; gap: 0.5rem;">
                         <span style="font-size: 0.7rem; font-weight: 700; background: {bg_badge}; color: {fg_badge}; padding: 0.15rem 0.5rem; border-radius: 4px;">
@@ -402,7 +402,7 @@ def show_ai_insights():
                 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.5rem;">
                     <div style="background: #F8FAFC; border-radius: 6px; padding: 0.65rem 0.8rem;">
-                        <div style="font-size: 0.72rem; font-weight: 700; color: #334155; margin-bottom: 0.2rem;">
+                        <div style="font-size: 0.72rem; font-weight: 700; color: #4A00C2; margin-bottom: 0.2rem;">
                             {t('ai_verified_evidence_lbl')}
                         </div>
                         <div style="font-size: 0.8rem; color: #0F172A; font-family: monospace; line-height: 1.35;">
@@ -453,12 +453,12 @@ def show_ai_insights():
         opps = insights.get("improvement_opportunities", [])
         for op in opps:
             st.html(f"""
-            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.85rem 1.15rem; margin-bottom: 0.65rem; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
+            <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 8px; padding: 0.85rem 1.15rem; margin-bottom: 0.65rem; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.35rem;">
                     <div style="font-weight: 700; font-size: 0.92rem; color: #0F172A;">
                         🚀 {op.get('title', 'Improvement Initiative')}
                     </div>
-                    <span style="font-size: 0.7rem; background: #E8F4FD; color: #0C4A6E; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid #9EC5EA;">
+                    <span style="font-size: 0.7rem; background: #F3E8FF; color: #4A00C2; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid #C4B5FD;">
                         {op.get('category', 'Operations')}
                     </span>
                 </div>
@@ -467,7 +467,7 @@ def show_ai_insights():
                     <strong>Intervention:</strong> {op.get('recommended_intervention', '')}
                 </div>
                 
-                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.76rem; color: #334155; background: #F8FAFC; padding: 0.4rem 0.65rem; border-radius: 5px;">
+                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.76rem; color: #4A00C2; background: #F8FAFC; padding: 0.4rem 0.65rem; border-radius: 5px;">
                     <div><strong>✓ Evidence:</strong> {op.get('supporting_evidence', '')}</div>
                     <div><strong>📈 Expected Impact:</strong> <span style="color: #059669; font-weight: 600;">{op.get('expected_impact', '')}</span></div>
                 </div>

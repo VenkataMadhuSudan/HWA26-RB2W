@@ -28,7 +28,7 @@ def _render_sync_health_ring(health_pct: float | None, synced_count: int, total_
     circumference = 2 * 3.14159265 * radius
     if health_pct is None:
         dash_offset = circumference
-        ring_color = "#CBD5E1"
+        ring_color = "#E5E0F0"
         pct_text = "--"
         sub_text = "No queued events"
     else:
@@ -41,13 +41,13 @@ def _render_sync_health_ring(health_pct: float | None, synced_count: int, total_
     return (
         f'<div class="vo-fhir-ring-card">'
         f'  <svg width="100" height="100" viewBox="0 0 102 102" aria-label="Synchronization Health">'
-        f'    <circle cx="51" cy="51" r="{radius}" fill="none" stroke="#E2E8F0" stroke-width="8"/>'
+        f'    <circle cx="51" cy="51" r="{radius}" fill="none" stroke="#EAE0FF" stroke-width="8"/>'
         f'    <circle cx="51" cy="51" r="{radius}" fill="none" stroke="{ring_color}" stroke-width="8" '
         f'      stroke-linecap="round" stroke-dasharray="{circumference:.2f}" stroke-dashoffset="{dash_offset:.2f}" '
         f'      transform="rotate(-90 51 51)"/>'
-        f'    <text x="51" y="55" text-anchor="middle" font-size="18" font-weight="800" fill="#0F223A">{pct_text}</text>'
+        f'    <text x="51" y="55" text-anchor="middle" font-size="18" font-weight="800" fill="#1F1F2E">{pct_text}</text>'
         f'  </svg>'
-        f'  <div style="font-size:0.75rem; font-weight:700; color:#0F223A; margin-top:0.2rem;">Sync Health</div>'
+        f'  <div style="font-size:0.75rem; font-weight:700; color:#1F1F2E; margin-top:0.2rem;">Sync Health</div>'
         f'  <div style="font-size:0.70rem; color:#64748B;">{html.escape(sub_text)}</div>'
         f'</div>'
     )
@@ -154,7 +154,7 @@ def render_fhir_settings_tab(user: dict) -> None:
             status_card = (
                 f'<div class="vo-fhir-status-card">'
                 f'  <div>'
-                f'    <div style="font-size:0.9rem;font-weight:700;color:#0F223A;">{srv_name}</div>'
+                f'    <div style="font-size:0.9rem;font-weight:700;color:#1F1F2E;">{srv_name}</div>'
                 f'    <div style="font-size:0.77rem;color:#475569;margin-top:0.15rem;">Endpoint: <code>{base_url}</code> &bull; Version: <b>{ver}</b></div>'
                 f'  </div>'
                 f'  <span class="vo-fhir-conn-badge online">Connected &bull; {lat} ms</span>'
@@ -166,7 +166,7 @@ def render_fhir_settings_tab(user: dict) -> None:
             status_card = (
                 f'<div class="vo-fhir-status-card">'
                 f'  <div>'
-                f'    <div style="font-size:0.9rem;font-weight:700;color:#0F223A;">Local Fallback Mode Active</div>'
+                f'    <div style="font-size:0.9rem;font-weight:700;color:#1F1F2E;">Local Fallback Mode Active</div>'
                 f'    <div style="font-size:0.77rem;color:#475569;margin-top:0.15rem;">Endpoint: <code>{base_url}</code> &bull; {err_txt}</div>'
                 f'  </div>'
                 f'  <span class="vo-fhir-conn-badge offline">Server Unavailable</span>'
@@ -187,7 +187,7 @@ def render_fhir_settings_tab(user: dict) -> None:
             </div>
             <div class="vo-fhir-kpi-box">
                 <div class="vo-fhir-kpi-label">Pending Items</div>
-                <div class="vo-fhir-kpi-val" style="color:{'#B45309' if pending_q else '#0F223A'};">{pending_q}</div>
+                <div class="vo-fhir-kpi-val" style="color:{'#B45309' if pending_q else '#1F1F2E'};">{pending_q}</div>
             </div>
             <div class="vo-fhir-kpi-box">
                 <div class="vo-fhir-kpi-label">Total Processed Records</div>
@@ -215,17 +215,17 @@ def render_fhir_settings_tab(user: dict) -> None:
                         x=[k for k, _ in ordered],
                         y=[v for _, v in ordered],
                         mode="lines+markers",
-                        line=dict(color="#0C4A6E", width=2.5),
-                        marker=dict(size=6, color="#0EA5E9"),
+                        line=dict(color="#4A00C2", width=2.5),
+                        marker=dict(size=6, color="#6200EE"),
                         fill="tozeroy",
-                        fillcolor="rgba(14, 165, 233, 0.12)",
+                        fillcolor="rgba(98, 0, 238, 0.12)",
                     )
                 ]
             )
             fig.update_layout(
                 height=165,
                 margin=dict(l=10, r=10, t=22, b=12),
-                title=dict(text="Recorded FHIR Queue Activity Over Time", font=dict(size=12, color="#0F223A")),
+                title=dict(text="Recorded FHIR Queue Activity Over Time", font=dict(size=12, color="#1F1F2E")),
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
                 xaxis=dict(showgrid=False, tickfont=dict(size=10, color="#64748B")),

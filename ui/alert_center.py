@@ -102,7 +102,7 @@ def show_alert_center_dialog(user_role: Optional[str] = None) -> None:
                 sty = SEVERITY_STYLE.get(sev, SEVERITY_STYLE[SEVERITY_INFO])
                 title, desc, sev_lbl, cat_lbl = localize_alert(item)
                 read_badge = t("alert_read_badge") if item.get("is_read") else t("alert_unread_badge")
-                read_bg = "#CFE0F2" if item.get("is_read") else "#0C4A6E"
+                read_bg = "#E5E0F0" if item.get("is_read") else "#4A00C2"
                 read_fg = "#475569" if item.get("is_read") else "#FFFFFF"
 
                 st.html(f"""
@@ -117,7 +117,7 @@ def show_alert_center_dialog(user_role: Optional[str] = None) -> None:
                             <span style="background:{read_bg}; color:{read_fg}; font-size:0.65rem; font-weight:700; padding:0.12rem 0.45rem; border-radius:999px;">{read_badge}</span>
                         </div>
                     </div>
-                    <div style="font-size:0.82rem; color:#334155; margin-bottom:0.25rem;">{desc}</div>
+                    <div style="font-size:0.82rem; color:#4A00C2; margin-bottom:0.25rem;">{desc}</div>
                     <div style="font-size:0.72rem; color:#64748B;">
                         <b>{cat_lbl}</b> • {t('alert_source_lbl')}: {item.get('source_module', '')} • {item.get('timestamp', '')}
                     </div>
@@ -177,7 +177,7 @@ def show_alert_center_dialog(user_role: Optional[str] = None) -> None:
                     else (t("alert_dismissed_badge") if item.get("is_dismissed") else t("alert_read_badge"))
                 )
                 st.html(f"""
-                <div role="article" aria-label="{sev_lbl}: {title} ({state_lbl})" style="background:#FFFFFF; border:1px solid #E2E8F0; border-left:4px solid {sty['border']}; border-radius:8px; padding:0.55rem 0.8rem; margin-bottom:0.4rem;">
+                <div role="article" aria-label="{sev_lbl}: {title} ({state_lbl})" style="background:#FFFFFF; border:1px solid #EAE0FF; border-left:4px solid {sty['border']}; border-radius:8px; padding:0.55rem 0.8rem; margin-bottom:0.4rem;">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
                         <span style="font-weight:700; font-size:0.82rem; color:#0F172A;">{sty['icon']} {title}</span>
                         <span style="font-size:0.66rem; font-weight:700; color:{sty['badge_fg']}; background:{sty['badge_bg']}; padding:0.1rem 0.45rem; border-radius:999px;">{sev_lbl} · {state_lbl}</span>

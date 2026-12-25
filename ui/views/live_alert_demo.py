@@ -117,7 +117,7 @@ def show_live_alert_demo() -> None:
         f"<span style='background:#B45309;color:#FFFFFF;font-size:0.72rem;font-weight:800;letter-spacing:0.04em;padding:0.2rem 0.6rem;border-radius:6px;'>🧪 {t('demo_mode_badge')}</span>"
         f"</div>"
         f"<h2 style='margin:0.45rem 0 0.25rem 0;color:#0F172A;font-size:1.35rem;font-weight:800;'>{t('demo_page_title')}</h2>"
-        f"<p style='margin:0 0 0.35rem 0;color:#334155;font-size:0.88rem;line-height:1.45;'>{t('demo_page_subtitle')}</p>"
+        f"<p style='margin:0 0 0.35rem 0;color:#4A00C2;font-size:0.88rem;line-height:1.45;'>{t('demo_page_subtitle')}</p>"
         f"<p style='margin:0;color:#78350F;font-size:0.78rem;font-weight:600;'>🔒 {t('demo_isolation_note')}</p>"
         f"</div>"
     )
@@ -125,16 +125,16 @@ def show_live_alert_demo() -> None:
     # --- A. Demonstration Status & One-Time Audio Activation ---
     if prefs["muted"]:
         voice_status_text = t("demo_voice_muted")
-        voice_bg, voice_fg = "#F1F5F9", "#475569"
+        voice_bg, voice_fg = "#F6F2FF", "#475569"
     elif not prefs["voice_enabled"]:
         voice_status_text = t("demo_voice_disabled")
-        voice_bg, voice_fg = "#F1F5F9", "#475569"
+        voice_bg, voice_fg = "#F6F2FF", "#475569"
     elif unlocked:
         voice_status_text = t("demo_voice_ready")
         voice_bg, voice_fg = "#ECFDF5", "#065F46"
     else:
         voice_status_text = t("demo_voice_waiting")
-        voice_bg, voice_fg = "#E8F4FD", "#0C4A6E"
+        voice_bg, voice_fg = "#F3E8FF", "#4A00C2"
 
     last_eval = st.session_state.get("_vo_demo_last_eval")
     active_preset_key = st.session_state.get("_vo_demo_active_preset", "normal")
@@ -287,7 +287,7 @@ def show_live_alert_demo() -> None:
                 for idx, ch in enumerate(changes):
                     with ch_cols[idx % len(ch_cols)]:
                         st.markdown(
-                            f"<div style='background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:0.45rem 0.65rem;font-size:0.8rem;'>"
+                            f"<div style='background:#F8FAFC;border:1px solid #EAE0FF;border-radius:8px;padding:0.45rem 0.65rem;font-size:0.8rem;'>"
                             f"<div style='color:#64748B;font-weight:600;'>{t(ch['label_key'])}</div>"
                             f"<div style='color:#0F172A;font-weight:700;'>{ch['before']} → {ch['after']}</div>"
                             f"</div>",
@@ -311,10 +311,10 @@ def show_live_alert_demo() -> None:
                         f"border-radius:10px;padding:0.7rem 0.9rem;margin-bottom:0.5rem;'>"
                         f"<div style='display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.4rem;'>"
                         f"<span style='background:{sty['border']};color:#FFFFFF;font-size:0.7rem;font-weight:800;padding:0.15rem 0.5rem;border-radius:6px;'>{sty['icon']} {sev_l}</span>"
-                        f"<span style='font-size:0.74rem;font-weight:700;color:#1E293B;'>{a.get('resource', '')} · {notif_badge}</span>"
+                        f"<span style='font-size:0.74rem;font-weight:700;color:#1F1F2E;'>{a.get('resource', '')} · {notif_badge}</span>"
                         f"</div>"
                         f"<div style='font-weight:700;color:#0F172A;font-size:0.92rem;margin-top:0.35rem;'>{loc_t}</div>"
-                        f"<div style='color:#334155;font-size:0.82rem;margin-top:0.15rem;'>{loc_d}</div>"
+                        f"<div style='color:#4A00C2;font-size:0.82rem;margin-top:0.15rem;'>{loc_d}</div>"
                         f"</div>"
                     )
                 if not prefs["muted"] and prefs["voice_enabled"]:

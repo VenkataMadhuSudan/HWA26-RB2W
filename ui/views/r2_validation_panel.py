@@ -20,7 +20,7 @@ from localization import t
 
 def render_r2_validation_panel() -> None:
     st.markdown(f"""
-    <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.1rem 1.35rem; margin-bottom: 1rem;">
+    <div style="background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 12px; padding: 1.1rem 1.35rem; margin-bottom: 1rem;">
         <h3 style="color: #0F172A; font-weight: 800; font-size: 1.2rem; margin: 0 0 0.25rem 0;">
             🔬 {t("r2_val_title")}
         </h3>
@@ -143,17 +143,17 @@ def render_r2_validation_panel() -> None:
     ))
     fig.add_trace(go.Scatter(
         x=dates, y=lo, mode="lines", line=dict(width=0),
-        fill="tonexty", fillcolor="rgba(14, 165, 233, 0.16)",
+        fill="tonexty", fillcolor="rgba(98, 0, 238, 0.16)",
         name=f"90% PI — {band_choice} ({iv_stats['observed_coverage_pct']:.1f}% covered)",
     ))
     fig.add_trace(go.Scatter(
         x=dates, y=actual, mode="lines",
-        line=dict(color="#0F223A", width=1.6),
+        line=dict(color="#1F1F2E", width=1.6),
         name=t("actual_ed_reattendances"),
     ))
     fig.add_trace(go.Scatter(
         x=dates, y=pred, mode="lines",
-        line=dict(color="#1D6FD8", width=2.2),
+        line=dict(color="#7C3AED", width=2.2),
         name=f"{t('forecasted_demand')} ({report['selected_model']})",
     ))
     if misses.any():
@@ -169,8 +169,8 @@ def render_r2_validation_panel() -> None:
         paper_bgcolor="#FFFFFF",
         plot_bgcolor="#FFFFFF",
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1.0, font=dict(size=10)),
-        xaxis=dict(title=t("test_date_axis"), gridcolor="#F1F5F9"),
-        yaxis=dict(title=t("patients_axis"), gridcolor="#F1F5F9"),
+        xaxis=dict(title=t("test_date_axis"), gridcolor="#F6F2FF"),
+        yaxis=dict(title=t("patients_axis"), gridcolor="#F6F2FF"),
         hovermode="x unified",
     )
     st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})

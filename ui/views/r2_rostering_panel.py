@@ -104,7 +104,7 @@ def _style_shift_cell(val: object) -> str:
     s = str(val)
     if "(Care)" in s:
         if s.startswith("Morning"):
-            return "background-color: #E8F4FD; color: #0C4A6E; font-weight: 600;"
+            return "background-color: #F3E8FF; color: #4A00C2; font-weight: 600;"
         if s.startswith("Evening"):
             return "background-color: #FEF3C7; color: #92400E; font-weight: 600;"
         if s.startswith("Night"):
@@ -112,9 +112,9 @@ def _style_shift_cell(val: object) -> str:
     if "(Standby)" in s:
         return "background-color: #DCFCE7; color: #15803D; font-weight: 600;"
     if s == "Emergency Reserve":
-        return "background-color: #F1F5F9; color: #64748B; font-style: italic;"
+        return "background-color: #F6F2FF; color: #64748B; font-style: italic;"
     if s == "OFF":
-        return "background-color: #F8FAFC; color: #94A3B8;"
+        return "background-color: #F8FAFC; color: #C4B5FD;"
     return ""
 
 
@@ -226,7 +226,7 @@ def _render_policy_config_section(u_name: str) -> WorkforcePolicy:
 def render_r2_rostering_panel() -> None:
     _, u_name = get_user_display_context()
     st.markdown(f"""
-    <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.1rem 1.35rem; margin-bottom: 1rem;">
+    <div style="background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 12px; padding: 1.1rem 1.35rem; margin-bottom: 1rem;">
         <h3 style="color: #0F172A; font-weight: 800; font-size: 1.2rem; margin: 0 0 0.25rem 0;">
             👩‍⚕️ {t("roster_panel_title")}
         </h3>
@@ -485,9 +485,9 @@ def render_r2_rostering_panel() -> None:
 
         agg = cdf.groupby("Department", as_index=False)[["Required Staff", "Assigned Staff", "Standby Staff", "Shortage"]].sum()
         fig_cov = go.Figure()
-        fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Required Staff"], name=t("required_staff"), marker_color="#94A3B8"))
-        fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Assigned Staff"], name=t("duty_patient_care"), marker_color="#0C4A6E"))
-        fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Standby Staff"], name=t("duty_standby"), marker_color="#0EA5E9"))
+        fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Required Staff"], name=t("required_staff"), marker_color="#C4B5FD"))
+        fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Assigned Staff"], name=t("duty_patient_care"), marker_color="#4A00C2"))
+        fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Standby Staff"], name=t("duty_standby"), marker_color="#6200EE"))
         if (agg["Shortage"] > 0).any():
             fig_cov.add_trace(go.Bar(x=agg["Department"], y=agg["Shortage"], name=t("shortage"), marker_color="#DC2626"))
         fig_cov.update_layout(
@@ -495,7 +495,7 @@ def render_r2_rostering_panel() -> None:
             barmode="group", height=280, margin=dict(l=32, r=12, t=44, b=36),
             paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
             xaxis=dict(automargin=True),
-            yaxis=dict(title=t("nurse_shifts_axis"), gridcolor="#F1F5F9", automargin=True),
+            yaxis=dict(title=t("nurse_shifts_axis"), gridcolor="#F6F2FF", automargin=True),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0.0, font=dict(size=10)),
         )
         st.plotly_chart(fig_cov, width="stretch", config={"responsive": True, "displayModeBar": False})
@@ -555,7 +555,7 @@ def render_r2_rostering_panel() -> None:
             fig_sw.add_trace(go.Scatter(
                 x=sweep_df["Total Nurses"], y=sweep_df["Coverage (%)"],
                 mode="lines+markers", name=t("coverage_pct"),
-                line=dict(color="#0C4A6E", width=2.5), marker=dict(size=8, color="#0EA5E9"),
+                line=dict(color="#4A00C2", width=2.5), marker=dict(size=8, color="#6200EE"),
             ))
             fig_sw.add_trace(go.Scatter(
                 x=sweep_df["Total Nurses"], y=sweep_df["Slot Compliance (%)"],
@@ -566,13 +566,13 @@ def render_r2_rostering_panel() -> None:
                 x=wi["adjusted"]["total_nurses"], line_dash="dot", line_color="#DC2626",
                 annotation_text=f"What-If ({wi['adjusted']['total_nurses']})", annotation_position="top right",
             )
-            fig_sw.add_hline(y=100, line_dash="dot", line_color="#94A3B8")
+            fig_sw.add_hline(y=100, line_dash="dot", line_color="#C4B5FD")
             fig_sw.update_layout(
                 autosize=True,
                 height=300, margin=dict(l=32, r=12, t=44, b=36),
                 paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
-                xaxis=dict(title=t("total_certified_nurses_axis"), gridcolor="#F1F5F9", automargin=True),
-                yaxis=dict(title=t("coverage_compliance_axis"), range=[0, 108], gridcolor="#F1F5F9", automargin=True),
+                xaxis=dict(title=t("total_certified_nurses_axis"), gridcolor="#F6F2FF", automargin=True),
+                yaxis=dict(title=t("coverage_compliance_axis"), range=[0, 108], gridcolor="#F6F2FF", automargin=True),
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0.0, font=dict(size=10)),
             )
             st.plotly_chart(fig_sw, width="stretch", config={"responsive": True, "displayModeBar": False})
