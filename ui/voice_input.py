@@ -67,9 +67,9 @@ _VOICE_CSS = """
 }
 .vo-btn {
   border-radius: 8px;
-  border: 1px solid #E5E0F0;
-  background: #F8F7FC;
-  color: #1F1F2E;
+  border: 1px solid #CFE0F2;
+  background: #F4F8FD;
+  color: #0F223A;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -82,9 +82,9 @@ _VOICE_CSS = """
   width: 100%;
 }
 .vo-mic-btn:hover {
-  background: #F3E8FF;
-  border-color: #7C3AED;
-  color: #4A00C2;
+  background: #E8F4FD;
+  border-color: #1D6FD8;
+  color: #0C4A6E;
 }
 .vo-active-group {
   width: 100%;
@@ -102,13 +102,13 @@ _VOICE_CSS = """
   height: 40px;
 }
 .vo-pause-btn {
-  background: #F3E8FF;
+  background: #E8F4FD;
   border-color: #8FD4D8;
-  color: #4A00C2;
+  color: #0C4A6E;
 }
 .vo-pause-btn:hover {
   background: #D0EFF1;
-  border-color: #7C3AED;
+  border-color: #1D6FD8;
 }
 .vo-voice-wrap[data-state="paused"] .vo-pause-btn {
   background: #FEF3C7;

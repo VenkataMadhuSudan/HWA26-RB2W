@@ -387,6 +387,7 @@ def init_db():
                 CHECK (status IN (
                     'Available',
                     'Occupied',
+                    'Reserved',
                     'EVS Cleaning',
                     'Maintenance',
                     'Blocked',
@@ -404,6 +405,7 @@ def init_db():
     if bed_status_schema and (
         "'Blocked'" not in bed_status_schema["sql"]
         or "'Unavailable'" not in bed_status_schema["sql"]
+        or "'Reserved'" not in bed_status_schema["sql"]
     ):
         cursor.execute("""
             CREATE TABLE bed_status_r1_migration (
@@ -413,6 +415,7 @@ def init_db():
                     CHECK (status IN (
                         'Available',
                         'Occupied',
+                        'Reserved',
                         'EVS Cleaning',
                         'Maintenance',
                         'Blocked',

@@ -7,9 +7,11 @@ from services.admission_service import get_all_departments
 from services.auth_service import has_permission
 from services.surge_service import (
     activate_surge,
+    apply_surge_recommendations,
     deactivate_surge,
     get_surge_book,
     record_surge_playbook_action,
+    simulate_surge_scenario,
 )
 
 
@@ -202,3 +204,87 @@ def _render_controls(state, user):
                 st.rerun()
             except PermissionError as exc:
                 st.error(f"Could not deactivate surge: {exc}")
+
+    # Emergency surge simulation & prioritized reallocation playbook (non-mutating until confirmed)
+    with st.expander("Simulate surge scenario & reallocation playbook", expanded=False):
+        sim_depts = st.multiselect(
+            "Departments to stress-test",
+            options,
+            default=options[:2] if len(options) >= 2 else options,
+            key="surge_sim_departments",
+        )
+        sim_c1, sim_c2 = st.columns(2)
+        with sim_c1:
+            sim_type = st.selectbox(
+                "Scenario type",
+                [
+                    "Mass Casualty Incident",
+                    "Winter Respiratory Surge",
+                    "Staffing/Critical Capacity Event",
+                    "Other",
+                ],
+                key="surge_sim_type",
+            )
+        with sim_c2:
+            sim_pct = st.slider(
+                "Projected admission surge (%)",
+                min_value=5,
+                max_value=100,
+                value=30,
+                key="surge_sim_pct",
+            )
+        if st.button("Run Surge Simulation", key="surge_sim_run_btn", width="stretch"):
+            if not sim_depts:
+                st.warning("Select at least one department to simulate.")
+            else:
+                try:
+                    with st.spinner("Computing projected demand & safety-compliant reallocations..."):
+                        st.session_state["last_surge_simulation"] = simulate_surge_scenario(
+                            surge_type=sim_type,
+                            surge_level_pct=sim_pct,
+                            affected_departments=sim_depts,
+                        )
+                except Exception as exc:
+                    st.error(f"Simulation failed: {exc}")
+
+        sim_res = st.session_state.get("last_surge_simulation")
+        if sim_res:
+            k1, k2, k3 = st.columns(3)
+            with k1:
+                st.metric("Usable Capacity", sim_res["total_capacity"])
+            with k2:
+                st.metric("Projected Demand", sim_res["total_projected_demand"])
+            with k3:
+                st.metric("Projected Shortage", sim_res["total_shortage"])
+
+            st.caption("**Department Impact (Simulated — Not Applied)**")
+            st.dataframe(pd.DataFrame(sim_res["department_impact"]), hide_index=True, width="stretch")
+
+            if sim_res["recommended_reallocations"]:
+                st.caption("**Recommended Bed Reallocations**")
+                st.dataframe(pd.DataFrame(sim_res["recommended_reallocations"]), hide_index=True, width="stretch")
+            else:
+                st.info("No internal bed reallocations required for this scenario.")
+
+            st.caption("**Prioritized Operational Surge Playbook**")
+            st.dataframe(pd.DataFrame(sim_res["playbook"]), hide_index=True, width="stretch")
+
+            confirm_apply = st.checkbox(
+                "I confirm applying this simulated surge plan to live hospital capacity.",
+                value=False,
+                key="surge_sim_confirm_chk",
+            )
+            if st.button(
+                "Apply Confirmed Surge Plan",
+                key="surge_sim_apply_btn",
+                type="primary",
+                disabled=not confirm_apply,
+                width="stretch",
+            ):
+                try:
+                    apply_surge_recommendations(sim_res, confirmed=True, actor_user=user)
+                    st.success("Confirmed surge plan applied and recorded in the audit trail.")
+                    st.session_state.pop("last_surge_simulation", None)
+                    st.rerun()
+                except (ValueError, PermissionError, RuntimeError) as exc:
+                    st.error(f"Could not apply surge plan: {exc}")

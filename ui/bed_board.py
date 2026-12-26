@@ -24,9 +24,15 @@ STATUS_STYLES = {
         "icon": "●"
     },
     "Occupied": {
-        "background": "#F3E8FF",
+        "background": "#E8F4FD",
         "border": "#7DC9CE",
-        "text": "#4A00C2",
+        "text": "#0C4A6E",
+        "icon": "●"
+    },
+    "Reserved": {
+        "background": "#DBEAFE",
+        "border": "#93C5FD",
+        "text": "#1E40AF",
         "icon": "●"
     },
     "EVS Cleaning": {
@@ -48,8 +54,8 @@ STATUS_STYLES = {
         "icon": "●"
     },
     "Unavailable": {
-        "background": "#F6F2FF",
-        "border": "#E5E0F0",
+        "background": "#F1F5F9",
+        "border": "#CBD5E1",
         "text": "#475569",
         "icon": "●"
     }
@@ -219,7 +225,7 @@ def _render_bed_grid(beds, columns_per_row=6, freeing_bed_ids=None):
                     + "</div>"
                 )
             elif fhir_sync_status in ("FAILED", "PENDING", "RETRYING", "SYNCED"):
-                fg, bg = ("#991B1B", "#FEE2E2") if fhir_sync_status == "FAILED" else (("#92400E", "#FEF3C7") if fhir_sync_status in ("PENDING", "RETRYING") else ("#4A00C2", "#EAE0FF"))
+                fg, bg = ("#991B1B", "#FEE2E2") if fhir_sync_status == "FAILED" else (("#92400E", "#FEF3C7") if fhir_sync_status in ("PENDING", "RETRYING") else ("#334155", "#E2E8F0"))
                 source_badge = (
                     f"<div style=\"font-size:9px;font-weight:700;color:{fg};background:{bg};"
                     f"padding:1px 5px;border-radius:4px;width:fit-content;\">LOCAL · {sync_label}</div>"
@@ -265,7 +271,7 @@ def _render_bed_grid(beds, columns_per_row=6, freeing_bed_ids=None):
                 <div style="
                     font-size:12px;
                     font-weight:800;
-                    color:#1F1F2E;
+                    color:#1E293B;
                     letter-spacing:0.2px;
                     overflow-wrap:anywhere;
                 ">
@@ -314,7 +320,7 @@ def _render_bed_grid(beds, columns_per_row=6, freeing_bed_ids=None):
 
             .hospital-bed-grid > div:hover {{
                 transform:translateY(-2px);
-                box-shadow:0 4px 12px rgba(31, 31, 46,0.10);
+                box-shadow:0 4px 12px rgba(15,23,42,0.10);
             }}
         </style>
 
@@ -452,21 +458,21 @@ def _render_compact_bed_board(beds):
             ">
                 <span>Bed Occupancy</span>
 
-                <b style="color:#1F1F2E;">
+                <b style="color:#1E293B;">
                     {occupancy_rate}%
                 </b>
             </div>
 
             <div style="
                 height:8px;
-                background:#E5E0F0;
+                background:#CFE0F2;
                 border-radius:10px;
                 overflow:hidden;
             ">
                 <div style="
                     width:{occupancy_rate}%;
                     height:100%;
-                    background:#6200EE;
+                    background:#0EA5E9;
                     border-radius:10px;
                 "></div>
             </div>
@@ -487,7 +493,7 @@ def _render_compact_bed_board(beds):
                 🟢 Available: {available}
             </span>
 
-            <span style="color:#4A00C2;">
+            <span style="color:#0C4A6E;">
                 ● Occupied: {occupied}
             </span>
 
@@ -509,7 +515,7 @@ def _render_compact_bed_board(beds):
         </div>
     """)
 
-    st.html("<hr style='margin: 0.45rem 0 0.65rem 0; border: none; border-top: 1px solid #EAE0FF;' />")
+    st.html("<hr style='margin: 0.45rem 0 0.65rem 0; border: none; border-top: 1px solid #E2E8F0;' />")
     # Show a limited number of beds in the dashboard.
     preview_limit = 18
 
@@ -733,9 +739,9 @@ def _render_full_bed_board(
                 width:52px;
                 height:52px;
                 border-radius:50%;
-                background:#F3E8FF;
-                border:2.5px solid #6200EE;
-                color:#4A00C2;
+                background:#E8F4FD;
+                border:2.5px solid #0EA5E9;
+                color:#0C4A6E;
                 font-size:15px;
                 font-weight:800;
                 display:flex;
@@ -746,7 +752,7 @@ def _render_full_bed_board(
             <div style="
                 font-size:11px;
                 font-weight:700;
-                color:#4A00C2;
+                color:#0C4A6E;
                 text-align:center;
                 white-space:nowrap;
             ">Occupancy Rate</div>
@@ -765,7 +771,7 @@ def _render_full_bed_board(
         </div>
     """)
 
-    st.html("<hr style='margin: 0.45rem 0 0.65rem 0; border: none; border-top: 1px solid #EAE0FF;' />")
+    st.html("<hr style='margin: 0.45rem 0 0.65rem 0; border: none; border-top: 1px solid #E2E8F0;' />")
 
     # Complete hospital bed visualization
     st.markdown("#### Individual Bed Status")
@@ -788,7 +794,7 @@ def _render_full_bed_board(
         freeing_bed_ids=full_freeing_ids
     )
 
-    st.html("<hr style='margin: 0.45rem 0 0.65rem 0; border: none; border-top: 1px solid #EAE0FF;' />")
+    st.html("<hr style='margin: 0.45rem 0 0.65rem 0; border: none; border-top: 1px solid #E2E8F0;' />")
 
     _render_bed_legend(
         last_read=f"{get_bed_board_last_updated()} | Use Refresh to retrieve updated records."

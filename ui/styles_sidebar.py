@@ -92,7 +92,7 @@ def _svg_data_uri(inner_svg: str, stroke_hex: str) -> str:
 def _build_sidebar_icon_css() -> str:
     rules = []
     for btn_key, inner_svg in _SIDEBAR_ICON_PATHS.items():
-        inactive_uri = _svg_data_uri(inner_svg, "#E5E0F0")
+        inactive_uri = _svg_data_uri(inner_svg, "#CFE7F8")
         active_uri = _svg_data_uri(inner_svg, "#FFFFFF")
         rules.append(
             f"""
@@ -110,14 +110,17 @@ def _build_sidebar_icon_css() -> str:
 def get_sidebar_and_topnav_css() -> str:
     """Return CSS rules for the sidebar navigation, settings trigger, and top bell bar."""
     css = """
-    /* Streamlit Sidebar custom styling — Electric Purple & White (PixLab-inspired) */
+    /* Streamlit Sidebar custom styling — Crystal Blue Frosted Glass */
     [data-testid="stSidebar"],
     [data-testid="stSidebar"] > div:first-child {
         background:
-            radial-gradient(320px circle at 14% 4%, rgba(216, 180, 254, 0.28), transparent 68%),
-            linear-gradient(180deg, #6200EE 0%, #5200CC 58%, #3B0099 100%) !important;
-        border-right: 1px solid rgba(237, 233, 254, 0.25) !important;
-        box-shadow: 4px 0 24px rgba(98, 0, 238, 0.18) !important;
+            radial-gradient(320px circle at 14% 4%, rgba(125, 211, 252, 0.34), transparent 68%),
+            radial-gradient(280px circle at 92% 86%, rgba(56, 189, 248, 0.24), transparent 70%),
+            linear-gradient(180deg, rgba(13, 75, 122, 0.96) 0%, rgba(11, 58, 93, 0.97) 55%, rgba(9, 44, 76, 0.98) 100%) !important;
+        backdrop-filter: blur(20px) saturate(160%) !important;
+        -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+        border-right: 1px solid rgba(224, 242, 254, 0.28) !important;
+        box-shadow: 6px 0 28px rgba(12, 58, 104, 0.22), inset -1px 0 0 rgba(255, 255, 255, 0.12) !important;
     }
 
     [data-testid="stSidebar"] [data-testid="stSidebarHeader"] {
@@ -132,14 +135,14 @@ def get_sidebar_and_topnav_css() -> str:
         visibility: visible !important;
         color: #FFFFFF !important;
         background: rgba(255, 255, 255, 0.12) !important;
-        border: 1px solid rgba(237, 233, 254, 0.30) !important;
+        border: 1px solid rgba(224, 242, 254, 0.30) !important;
         border-radius: 10px !important;
         width: 34px !important;
         height: 34px !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        box-shadow: 0 2px 6px rgba(31, 31, 46, 0.20) !important;
+        box-shadow: 0 2px 6px rgba(9, 44, 76, 0.20) !important;
         transition: all 0.18s ease !important;
     }
     [data-testid="stSidebar"] [data-testid="stSidebarHeader"] button svg,
@@ -153,8 +156,8 @@ def get_sidebar_and_topnav_css() -> str:
     [data-testid="stSidebar"] [data-testid="stSidebarHeader"] button:hover,
     [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button:hover {
         color: #FFFFFF !important;
-        background: rgba(98, 0, 238, 0.35) !important;
-        border-color: rgba(237, 233, 254, 0.62) !important;
+        background: rgba(14, 165, 233, 0.35) !important;
+        border-color: rgba(224, 242, 254, 0.62) !important;
     }
 
     [data-testid="stSidebar"] [data-testid="stSidebarContent"] {
@@ -168,7 +171,7 @@ def get_sidebar_and_topnav_css() -> str:
     [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
     [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] span,
     [data-testid="stSidebar"] label span {
-        color: #F3E8FF !important;
+        color: #E8F4FD !important;
     }
 
     [data-testid="stSidebar"] .brand-title {
@@ -188,26 +191,26 @@ def get_sidebar_and_topnav_css() -> str:
     }
 
     [data-testid="stSidebar"] .brand-optima {
-        color: #D8B4FE !important;
+        color: #7DD3FC !important;
         background: none !important;
-        -webkit-text-fill-color: #D8B4FE !important;
+        -webkit-text-fill-color: #7DD3FC !important;
     }
 
     [data-testid="stSidebar"] .sidebar-user-card {
         background: rgba(255, 255, 255, 0.13);
         backdrop-filter: blur(14px) saturate(150%);
         -webkit-backdrop-filter: blur(14px) saturate(150%);
-        border: 1px solid rgba(237, 233, 254, 0.30);
+        border: 1px solid rgba(224, 242, 254, 0.30);
         border-radius: 12px;
         padding: 0.7rem 0.85rem;
         margin-bottom: 0.85rem;
-        box-shadow: 0 6px 18px rgba(31, 31, 46, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        box-shadow: 0 6px 18px rgba(9, 44, 76, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
         transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
     [data-testid="stSidebar"] .sidebar-user-card:hover {
         transform: translateY(-1px);
         background: rgba(255, 255, 255, 0.14);
-        border-color: rgba(237, 233, 254, 0.42);
+        border-color: rgba(224, 242, 254, 0.42);
     }
 
     .sidebar-nav-section {
@@ -215,7 +218,7 @@ def get_sidebar_and_topnav_css() -> str:
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: #DDD6FE;
+        color: #B3D9F4;
         padding: 0.1rem 0.35rem 0.25rem 0.35rem;
     }
 
@@ -274,8 +277,8 @@ def get_sidebar_and_topnav_css() -> str:
         position: relative !important;
         z-index: 30 !important;
         cursor: pointer !important;
-        background: #F3E8FF !important;
-        border: 1px solid #E5E0F0 !important;
+        background: #E8F4FD !important;
+        border: 1px solid #CFE0F2 !important;
         border-radius: 10px !important;
         width: 38px !important;
         min-width: 38px !important;
@@ -290,8 +293,8 @@ def get_sidebar_and_topnav_css() -> str:
     }
 
     div[class*="st-key-btn_top_nav_notifications"] button:hover {
-        border-color: #6200EE !important;
-        background: #EAE0FF !important;
+        border-color: #0EA5E9 !important;
+        background: #D2F1F3 !important;
     }
 
     div[class*="st-key-btn_top_nav_notifications"] button::before {
@@ -306,7 +309,7 @@ def get_sidebar_and_topnav_css() -> str:
         background-repeat: no-repeat;
         background-position: center;
         background-size: contain;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%236200EE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9'/%3E%3Cpath d='M13.73 21a2 2 0 0 1-3.46 0'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23006B73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9'/%3E%3Cpath d='M13.73 21a2 2 0 0 1-3.46 0'/%3E%3C/svg%3E");
     }
 
     div[class*="st-key-btn_top_nav_notifications"] button::after {
@@ -345,8 +348,8 @@ def get_sidebar_and_topnav_css() -> str:
         padding: 0 !important;
         border-radius: 12px !important;
         background: rgba(255, 255, 255, 0.12) !important;
-        border: 1px solid rgba(237, 233, 254, 0.28) !important;
-        box-shadow: 0 4px 12px rgba(31, 31, 46, 0.24) !important;
+        border: 1px solid rgba(224, 242, 254, 0.28) !important;
+        box-shadow: 0 4px 12px rgba(9, 44, 76, 0.24) !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
@@ -361,15 +364,15 @@ def get_sidebar_and_topnav_css() -> str:
     }
 
     [data-testid="stSidebar"] div[class*="st-key-btn_sidebar_settings"] button:hover {
-        background: rgba(98, 0, 238, 0.36) !important;
-        border-color: rgba(237, 233, 254, 0.62) !important;
+        background: rgba(14, 165, 233, 0.36) !important;
+        border-color: rgba(224, 242, 254, 0.62) !important;
         transform: translateY(-1px) !important;
     }
 
     [data-testid="stSidebar"] div[class*="st-key-btn_sidebar_settings"] button[kind="primary"] {
-        background: #6200EE !important;
-        border-color: #F3E8FF !important;
-        box-shadow: 0 6px 16px rgba(31, 31, 46, 0.30) !important;
+        background: #0EA5E9 !important;
+        border-color: #E8F4FD !important;
+        box-shadow: 0 6px 16px rgba(9, 44, 76, 0.30) !important;
     }
 
     [data-testid="stSidebar"] div[class*="st-key-sidebar_nav_menu"] button {
@@ -426,14 +429,14 @@ def get_sidebar_and_topnav_css() -> str:
     }
     [data-testid="stSidebar"] div[class*="st-key-sidebar_nav_menu"] button[kind="secondary"] p,
     [data-testid="stSidebar"] div[class*="st-key-sidebar_nav_menu"] button[data-testid="baseButton-secondary"] p {
-        color: #F3E8FF !important;
+        color: #E8F4FD !important;
         font-weight: 500 !important;
     }
 
     [data-testid="stSidebar"] div[class*="st-key-sidebar_nav_menu"] button[kind="secondary"]:hover,
     [data-testid="stSidebar"] div[class*="st-key-sidebar_nav_menu"] button[data-testid="baseButton-secondary"]:hover {
         background: rgba(255, 255, 255, 0.10) !important;
-        border-color: rgba(237, 233, 254, 0.22) !important;
+        border-color: rgba(224, 242, 254, 0.22) !important;
     }
     [data-testid="stSidebar"] div[class*="st-key-sidebar_nav_menu"] button[kind="secondary"]:hover p,
     [data-testid="stSidebar"] div[class*="st-key-sidebar_nav_menu"] button[data-testid="baseButton-secondary"]:hover p {
@@ -444,12 +447,12 @@ def get_sidebar_and_topnav_css() -> str:
     [data-testid="stSidebar"] div[class*="st-key-sidebar_nav_menu"] button[kind="primary"],
     [data-testid="stSidebar"] div[class*="st-key-sidebar_nav_menu"] button[data-testid="baseButton-primary"] {
         background: rgba(255, 255, 255, 0.16) !important;
-        border: 1px solid rgba(237, 233, 254, 0.34) !important;
-        box-shadow: 0 4px 12px rgba(31, 31, 46, 0.20) !important;
+        border: 1px solid rgba(224, 242, 254, 0.34) !important;
+        box-shadow: 0 4px 12px rgba(9, 44, 76, 0.20) !important;
     }
     [data-testid="stSidebar"] div[class*="st-key-sidebar_nav_menu"] button[kind="primary"]::before,
     [data-testid="stSidebar"] div[class*="st-key-sidebar_nav_menu"] button[data-testid="baseButton-primary"]::before {
-        background-color: #6200EE !important;
+        background-color: #0EA5E9 !important;
         border-color: rgba(255, 255, 255, 0.32) !important;
     }
     [data-testid="stSidebar"] div[class*="st-key-sidebar_nav_menu"] button[kind="primary"]::after,
@@ -458,7 +461,7 @@ def get_sidebar_and_topnav_css() -> str:
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #D8B4FE;
+        background: #7DD3FC;
         margin-left: auto;
         flex-shrink: 0;
     }
@@ -472,7 +475,7 @@ def get_sidebar_and_topnav_css() -> str:
     /* Sidebar Sign Out Button */
     [data-testid="stSidebar"] div[class*="st-key-btn_sidebar_signout"] button {
         background: rgba(255, 255, 255, 0.10) !important;
-        border: 1px solid rgba(237, 233, 254, 0.25) !important;
+        border: 1px solid rgba(224, 242, 254, 0.25) !important;
         border-radius: 10px !important;
         min-height: 38px !important;
         box-shadow: none !important;
