@@ -237,7 +237,7 @@ def _render_operational_forecast():
     m1, m2, m3, m4 = st.columns(4)
     with m1:
         st.markdown(f"""
-        <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 12px; min-height: 92px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; min-height: 92px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
             <div style="font-size: 0.78rem; font-weight: 600; color: #64748B;">{t("out_of_sample_mae")}</div>
             <div style="font-size: 1.85rem; font-weight: 800; color: #0F172A; margin: 0.15rem 0;">
                 {mae_str}
@@ -248,7 +248,7 @@ def _render_operational_forecast():
 
     with m2:
         st.markdown(f"""
-        <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 12px; min-height: 92px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; min-height: 92px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
             <div style="font-size: 0.78rem; font-weight: 600; color: #64748B;">{t("model_rmse")}</div>
             <div style="font-size: 1.85rem; font-weight: 800; color: #0F172A; margin: 0.15rem 0;">
                 {rmse_str}
@@ -260,7 +260,7 @@ def _render_operational_forecast():
     with m3:
         exceeds = peak_val >= capacity_val
         st.markdown(f"""
-        <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 12px; min-height: 92px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; min-height: 92px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
             <div style="font-size: 0.78rem; font-weight: 600; color: #64748B;">{t("peak_predicted_demand")}</div>
             <div style="font-size: 1.85rem; font-weight: 800; color: {'#DC2626' if exceeds else '#0F172A'}; margin: 0.15rem 0;">
                 {peak_text}
@@ -273,7 +273,7 @@ def _render_operational_forecast():
 
     with m4:
         st.markdown(f"""
-        <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 12px; min-height: 92px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; min-height: 92px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
             <div style="font-size: 0.78rem; font-weight: 600; color: #64748B;">{t("peak_influx_window")}</div>
             <div style="font-size: 1.85rem; font-weight: 800; color: #0F172A; margin: 0.15rem 0;">
                 {peak_time}
@@ -308,7 +308,7 @@ def _render_operational_forecast():
         mode="lines",
         line=dict(width=0),
         fill="tonexty",
-        fillcolor="rgba(98, 0, 238, 0.16)",
+        fillcolor="rgba(14, 165, 233, 0.16)",
         name=t("empirical_pi_90"),
         hoverinfo="x+y"
     ))
@@ -329,7 +329,7 @@ def _render_operational_forecast():
         y=future_vals,
         mode="lines",
         name=t("forecasted_demand"),
-        line=dict(color="#4A00C2", width=2.5),
+        line=dict(color="#0C4A6E", width=2.5),
         hoverinfo="x+y"
     ))
 
@@ -370,20 +370,20 @@ def _render_operational_forecast():
             y=1.02,
             xanchor="left",
             x=0.0,
-            font=dict(size=10, color="#4A00C2")
+            font=dict(size=10, color="#334155")
         ),
         xaxis=dict(
-            title=dict(text=t("timeline_axis"), font=dict(size=11, color="#4A00C2")),
+            title=dict(text=t("timeline_axis"), font=dict(size=11, color="#334155")),
             showgrid=True,
-            gridcolor="#F6F2FF",
+            gridcolor="#F1F5F9",
             tickfont=dict(size=9.5, color="#475569"),
             automargin=True,
             zeroline=False
         ),
         yaxis=dict(
-            title=dict(text=y_axis_title, font=dict(size=11, color="#4A00C2")),
+            title=dict(text=y_axis_title, font=dict(size=11, color="#334155")),
             showgrid=True,
-            gridcolor="#F6F2FF",
+            gridcolor="#F1F5F9",
             range=y_range,
             tickfont=dict(size=10, color="#475569"),
             automargin=True,
@@ -397,7 +397,7 @@ def _render_operational_forecast():
 
     # Benchmark Comparison Section
     st.markdown(f"""
-    <div style="background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 12px; padding: 1.05rem; margin-top: 1rem; margin-bottom: 1rem; overflow-wrap: anywhere;">
+    <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.05rem; margin-top: 1rem; margin-bottom: 1rem; overflow-wrap: anywhere;">
         <h4 style="color: #0F172A; font-weight: 800; font-size: 1.1rem; margin-bottom: 0.25rem;">
             🧪 {t("multi_model_benchmarks")}
         </h4>
@@ -449,7 +449,7 @@ def _render_split_conformal_section(
     peak_ts = future_str[peak_idx] if future_str else "-"
 
     st.markdown("""
-    <div style="background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 12px; padding: 1.05rem; margin-top: 1rem; margin-bottom: 0.75rem; overflow-wrap: anywhere;">
+    <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.05rem; margin-top: 1rem; margin-bottom: 0.75rem; overflow-wrap: anywhere;">
         <h4 style="color: #0F172A; font-weight: 800; font-size: 1.1rem; margin-bottom: 0.25rem;">
             📐 Split Conformal Prediction Intervals (90% Nominal Target)
         </h4>
@@ -462,9 +462,9 @@ def _render_split_conformal_section(
     c1, c2, c3 = st.columns(3)
     with c1:
         st.markdown(f"""
-        <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 12px; min-height: 92px; padding: 0.75rem 1rem;">
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; min-height: 92px; padding: 0.75rem 1rem;">
             <div style="font-size: 0.78rem; font-weight: 600; color: #64748B;">{selected_dept} — Peak 90% Interval</div>
-            <div style="font-size: 1.45rem; font-weight: 800; color: #4A00C2; margin: 0.15rem 0;">
+            <div style="font-size: 1.45rem; font-weight: 800; color: #0C4A6E; margin: 0.15rem 0;">
                 [{peak_lo}, {peak_hi}] {capacity_unit}
             </div>
             <div style="font-size: 0.72rem; color: #64748B;">Point Forecast: {peak_pt} at {peak_ts}</div>
@@ -472,7 +472,7 @@ def _render_split_conformal_section(
         """, unsafe_allow_html=True)
     with c2:
         st.markdown(f"""
-        <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 12px; min-height: 92px; padding: 0.75rem 1rem;">
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; min-height: 92px; padding: 0.75rem 1rem;">
             <div style="font-size: 0.78rem; font-weight: 600; color: #64748B;">Calibrated Split Conformal Half-Width (±q)</div>
             <div style="font-size: 1.45rem; font-weight: 800; color: #0F172A; margin: 0.15rem 0;">
                 RF: ±{rf_hw} | Ridge: ±{ridge_hw}
@@ -482,7 +482,7 @@ def _render_split_conformal_section(
         """, unsafe_allow_html=True)
     with c3:
         st.markdown(f"""
-        <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 12px; min-height: 92px; padding: 0.75rem 1rem;">
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; min-height: 92px; padding: 0.75rem 1rem;">
             <div style="font-size: 0.78rem; font-weight: 600; color: #64748B;">Untouched Test Coverage (55 Days)</div>
             <div style="font-size: 1.45rem; font-weight: 800; color: #10B981; margin: 0.15rem 0;">
                 RF: {rf_cov}% | Ridge: {ridge_cov}%

@@ -94,10 +94,10 @@ with st.sidebar:
     </div>
     """)
 
-    # User Profile & Role Card (Grey-Blue Frosted Glass Sidebar Card)
+    # User Profile & Role Card (Crystal Blue Frosted Glass Sidebar Card)
     role_badge_color = "#FFFFFF" if current_user["role"] == "ADMIN" else "#D1FAE5"
-    role_badge_bg = "rgba(98, 0, 238, 0.34)" if current_user["role"] == "ADMIN" else "rgba(22, 163, 74, 0.28)"
-    role_badge_border = "rgba(237, 233, 254, 0.52)" if current_user["role"] == "ADMIN" else "rgba(134, 239, 172, 0.48)"
+    role_badge_bg = "rgba(14, 165, 233, 0.34)" if current_user["role"] == "ADMIN" else "rgba(22, 163, 74, 0.28)"
+    role_badge_border = "rgba(224, 242, 254, 0.52)" if current_user["role"] == "ADMIN" else "rgba(134, 239, 172, 0.48)"
     st.html(f"""
     <div class="sidebar-user-card">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.3rem;">
@@ -108,7 +108,7 @@ with st.sidebar:
             <span style="font-size: 0.65rem; font-weight: 700; background: {role_badge_bg}; color: {role_badge_color}; padding: 0.12rem 0.5rem; border-radius: 999px; border: 1px solid {role_badge_border}; flex-shrink: 0;">
                 {escape_html(current_user.get('role'))}
             </span>
-            <span style="font-size: 0.68rem; color: #E5E0F0; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{escape_html(current_user.get('department', 'Hospital'))}</span>
+            <span style="font-size: 0.68rem; color: #CFE7F8; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{escape_html(current_user.get('department', 'Hospital'))}</span>
         </div>
     </div>
     """)
@@ -301,7 +301,7 @@ elif active_view == "Inventory Forecasting":
 
         st.markdown(f"""
         <div style="margin-bottom: 1.5rem;">
-            <h2 style="font-weight: 800; color: #1F1F2E; margin-bottom: 0.25rem;">{t("inventory_title")}</h2>
+            <h2 style="font-weight: 800; color: #0F223A; margin-bottom: 0.25rem;">{t("inventory_title")}</h2>
             <p style="color: #64748B;">{t("inventory_subtitle")}</p>
         </div>
         """, unsafe_allow_html=True)
@@ -395,10 +395,10 @@ elif active_view == "Inventory Forecasting":
                 '<div style="background: #ECFDF5; color: #047857; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 6px; border: 1px solid #A7F3D0;">✅ Blood Buffers Adequate</div>'
             )
             st.markdown(f"""
-            <div style="margin-top: 2.25rem; margin-bottom: 1.15rem; border-top: 1px solid #E5E0F0; padding-top: 1.5rem;">
+            <div style="margin-top: 2.25rem; margin-bottom: 1.15rem; border-top: 1px solid #CFE0F2; padding-top: 1.5rem;">
                 <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
                     <div>
-                        <h3 style="font-weight: 800; color: #1F1F2E; margin-bottom: 0.25rem; font-size: 1.35rem; display: flex; align-items: center; gap: 0.45rem;">
+                        <h3 style="font-weight: 800; color: #0F223A; margin-bottom: 0.25rem; font-size: 1.35rem; display: flex; align-items: center; gap: 0.45rem;">
                             <span>🩸</span> Hospital Blood Bank & Transfusion Backup Reserves
                         </h3>
                         <p style="color: #64748B; font-size: 0.88rem; margin: 0;">

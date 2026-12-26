@@ -1547,6 +1547,24 @@ def get_six_hour_discharge_predictions() -> Dict[str, Any]:
             score -= min(30.0, 15.0 * len(neg_hits))
             reasons.append(f"Clinical acuity/isolation hold ({', '.join(neg_hits[:2])})")
 
+        # Confidence calibration from empirical sample size
+        if len(cohort_samples) >= 10:
+            confidence_label = "High"
+            confidence_score = 0.88
+        elif len(cohort_samples) >= 3 or len(dept_samples) >= 5:
+            confidence_label = "Medium"
+            confidence_score = 0.68
+        else:
+            confidence_label = "Low"
+            confidence_score = 0.45
+        if pos_hits and not neg_hits:
+            confidence_score = min(0.95, round(confidence_score + 0.05, 2))
+        elif neg_hits:
+            confidence_score = max(0.25, round(confidence_score - 0.12, 2))
+
+        rem_h = max(0.5, min(6.0, expected_los_h - elapsed_h)) if elapsed_h < expected_los_h else 1.5
+        predicted_dt = (now_dt + timedelta(hours=rem_h)).strftime("%Y-%m-%d %H:%M:%S")
+
         scored_candidates.append({
             "bed_number": str(row["bed_number"]).upper(),
             "department": dept,
@@ -1557,6 +1575,10 @@ def get_six_hour_discharge_predictions() -> Dict[str, Any]:
             "expected_los_hours": expected_los_h,
             "los_progress_pct": round(min(200.0, los_ratio * 100.0), 1),
             "readiness_score": round(score, 2),
+            "confidence": confidence_label,
+            "confidence_score": confidence_score,
+            "predicted_discharge_time": predicted_dt,
+            "is_confirmed_discharge": False,
             "evidence_source": los_source,
             "evidence_summary": "; ".join(reasons),
             "estimated_window": "≤ 6h",
@@ -1599,17 +1621,66 @@ def get_designated_isolation_beds(isolation_type: str = "contact") -> Set[str]:
     }
 
 
+def _select_bed_with_ortools(
+    candidates: List[tuple[int, str, str]],
+    *,
+    is_icu_request: bool,
+    isolation_required: bool,
+) -> tuple[Optional[tuple[int, str, str]], str, str]:
+    """
+    Use OR-Tools (SCIP/CBC via pywraplp) to choose the lowest-penalty eligible bed.
+    Returns ((priority_idx, dept, bed_number) | None, solver_used, solver_status).
+    """
+    if not candidates:
+        return None, "OR-Tools", "INFEASIBLE"
+    try:
+        from ortools.linear_solver import pywraplp
+
+        solver = pywraplp.Solver.CreateSolver("SCIP") or pywraplp.Solver.CreateSolver("CBC")
+        if solver is None:
+            return candidates[0], "Deterministic", "FALLBACK"
+        x_vars = [solver.BoolVar(f"bed_{i}") for i in range(len(candidates))]
+        # Exactly one bed must be selected
+        solver.Add(sum(x_vars) == 1)
+        # Cost minimizes overflow tier, preserves ICU capacity for ICU requests, and prefers earlier unit order
+        objective = solver.Objective()
+        for i, (tier_idx, dept, _bed) in enumerate(candidates):
+            cost = float(tier_idx * 100)
+            if not is_icu_request and ("icu" in dept.lower() or "cicu" in dept.lower()):
+                cost += 500.0
+            if isolation_required:
+                cost -= 5.0
+            objective.SetCoefficient(x_vars[i], cost + (i * 0.01))
+        objective.SetMinimization()
+        status = solver.Solve()
+        if status in (pywraplp.Solver.OPTIMAL, pywraplp.Solver.FEASIBLE):
+            for i, var in enumerate(x_vars):
+                if var.solution_value() > 0.5:
+                    return (
+                        candidates[i],
+                        "OR-Tools",
+                        "OPTIMAL" if status == pywraplp.Solver.OPTIMAL else "FEASIBLE",
+                    )
+        return None, "OR-Tools", "INFEASIBLE"
+    except Exception:
+        return candidates[0], "Deterministic", "FALLBACK"
+
+
 def recommend_bed_assignment(
     department: str,
     admission_type: str = "Emergency",
     isolation_required: bool = False,
     isolation_type: str = "contact",
+    use_ortools: bool = True,
+    actor_user: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
-    Recommend an optimal bed assignment respecting department compatibility,
-    active surge restrictions, and clinical isolation rules.
+    Recommend an optimal bed assignment using OR-Tools optimization while respecting
+    department compatibility, ICU vs general ward eligibility, active surge
+    restrictions, and explicit clinical isolation rules.
     """
     cleaned_dept = (department or "Medicine").strip()
+    is_icu_request = "icu" in cleaned_dept.lower() or "cicu" in cleaned_dept.lower() or cleaned_dept == "ED Resuscitation"
     overflow_map = {
         "Medicine": ["Medicine", "Surgery", "Orthopedics"],
         "Surgery": ["Surgery", "Medicine", "Orthopedics"],
@@ -1623,7 +1694,10 @@ def recommend_bed_assignment(
         "ED Resuscitation": ["ED Resuscitation", "Medical ICU", "Surgical ICU"],
     }
     isolation_restricted_depts = {"ED Adult", "Day Surgery", "Main Theatre"}
-    candidates = overflow_map.get(cleaned_dept, [cleaned_dept])
+    candidates = list(overflow_map.get(cleaned_dept, [cleaned_dept]))
+    # Prevent general-ward patients from spilling into ICU units
+    if not is_icu_request:
+        candidates = [d for d in candidates if "icu" not in d.lower() and "cicu" not in d.lower()]
     if isolation_required:
         candidates = [d for d in candidates if d not in isolation_restricted_depts]
 
@@ -1631,26 +1705,53 @@ def recommend_bed_assignment(
     # A bed identifier or its position in a ward cannot establish suitability.
     isolation_beds = get_designated_isolation_beds(isolation_type) if isolation_required else set()
 
+    eligible_pool: List[tuple[int, str, str]] = []
     for idx, cand_dept in enumerate(candidates):
-        avail_beds = get_available_beds_for_department(cand_dept)
-        if avail_beds:
+        avail_beds = get_available_beds_for_department(cand_dept, actor_user=actor_user)
+        if not avail_beds:
+            continue
+        if isolation_required:
+            avail_beds = [bed for bed in avail_beds if bed.upper() in isolation_beds]
+            if not avail_beds:
+                continue
+        for bed in avail_beds[:5]:
+            eligible_pool.append((idx, cand_dept, bed))
+
+    if eligible_pool:
+        if use_ortools:
+            picked, solver_used, solver_status = _select_bed_with_ortools(
+                eligible_pool,
+                is_icu_request=is_icu_request,
+                isolation_required=isolation_required,
+            )
+        else:
+            picked, solver_used, solver_status = eligible_pool[0], "Deterministic", "OPTIMAL"
+
+        if picked is not None:
+            tier_idx, cand_dept, chosen_bed = picked
+            is_overflow = tier_idx > 0 or cand_dept.lower() != cleaned_dept.lower()
+            reason_parts = [f"Selected {chosen_bed} in {cand_dept} ({solver_used}: {solver_status})"]
+            if is_overflow:
+                reason_parts.append(f"overflow from full {cleaned_dept}")
+            else:
+                reason_parts.append("primary requested unit match")
+            if is_icu_request:
+                reason_parts.append("ICU/critical-care eligible")
+            else:
+                reason_parts.append("general-ward eligible (ICU protected)")
             if isolation_required:
-                avail_beds = [bed for bed in avail_beds if bed.upper() in isolation_beds]
-                if not avail_beds:
-                    continue
-            chosen_bed = avail_beds[0]
+                reason_parts.append(f"{isolation_type} isolation-designated")
             return {
                 "recommended": True,
                 "department": cand_dept,
                 "bed_number": chosen_bed,
-                "is_overflow": idx > 0 or cand_dept.lower() != cleaned_dept.lower(),
+                "is_overflow": is_overflow,
                 "isolation_compliant": True,
+                "icu_eligible": is_icu_request,
+                "solver_used": solver_used,
+                "solver_status": solver_status,
                 "admission_type": admission_type,
-                "reason": (
-                    f"Isolation-compliant bed {chosen_bed} in {cand_dept}"
-                    if isolation_required
-                    else f"Optimal available bed {chosen_bed} in {cand_dept}"
-                ),
+                "reason": " · ".join(reason_parts),
             }
 
     return {
@@ -1659,12 +1760,51 @@ def recommend_bed_assignment(
         "bed_number": None,
         "is_overflow": False,
         "isolation_compliant": not isolation_required,
+        "icu_eligible": is_icu_request,
+        "solver_used": "OR-Tools" if use_ortools else "Deterministic",
+        "solver_status": "INFEASIBLE",
         "admission_type": admission_type,
         "reason": (
-            "No designated isolation bed is available in compatible units."
+            f"Infeasible: no designated {isolation_type} isolation bed is available in compatible units."
             if isolation_required
-            else f"No available beds in {cleaned_dept} or compatible overflow units."
+            else f"Infeasible: no available beds in {cleaned_dept} or compatible overflow units."
         ),
+    }
+
+
+def record_bed_recommendation_decision(
+    decision: str,
+    bed_rec: Dict[str, Any],
+    actor_user: Optional[Dict[str, Any]] = None,
+    notes: str = "",
+) -> Dict[str, Any]:
+    """Record an authorized staff Approve/Reject decision for a bed recommendation."""
+    require_permission("admissions.update", actor_user)
+    clean_decision = str(decision or "").strip().upper()
+    if clean_decision not in {"APPROVED", "REJECTED"}:
+        raise ValueError("Decision must be 'APPROVED' or 'REJECTED'.")
+    actor_username = str((actor_user or {}).get("username") or "system").strip()
+    actor_role = str((actor_user or {}).get("role") or "UNKNOWN").strip()
+    bed_id = str((bed_rec or {}).get("bed_number") or "NONE")
+    dept = str((bed_rec or {}).get("department") or "Unknown")
+    reason = str((bed_rec or {}).get("reason") or "")
+    detail = f"Bed recommendation {clean_decision}: {bed_id} ({dept}) — {reason}"
+    if notes and str(notes).strip():
+        detail += f" | Note: {str(notes).strip()[:200]}"
+    log_audit_event(
+        actor_username=actor_username,
+        actor_role=actor_role,
+        action=f"bed_recommendation.{clean_decision.lower()}",
+        target_id=bed_id,
+        target_type="bed_recommendation",
+        status="SUCCESS",
+        details=detail,
+    )
+    return {
+        "decision": clean_decision,
+        "bed_number": bed_id,
+        "department": dept,
+        "decided_by": actor_username,
     }
 
 

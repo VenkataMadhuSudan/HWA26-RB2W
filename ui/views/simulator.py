@@ -67,7 +67,7 @@ def show_simulator():
     # =========================================================================
     with tab_nlp:
         st.markdown(f"""
-        <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 12px; padding: 1.15rem 1.4rem; margin-top: 0.4rem; margin-bottom: 1.15rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.15rem 1.4rem; margin-top: 0.4rem; margin-bottom: 1.15rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
             <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
                 <span style="font-size: 1.25rem;">🤖</span>
                 <h4 style="color: #0F172A; font-weight: 800; margin: 0;">{t('sim_nlq_hdr')}</h4>
@@ -210,15 +210,15 @@ def show_simulator():
                 safe_q_text = escape_html(q_text)
                 # User Prompt Banner
                 st.markdown(f"""
-                <div style="background: #F3E8FF; border-left: 4px solid #4A00C2; padding: 0.85rem 1.15rem; border-radius: 8px; margin-top: 1.25rem; margin-bottom: 0.75rem;">
+                <div style="background: #E8F4FD; border-left: 4px solid #0C4A6E; padding: 0.85rem 1.15rem; border-radius: 8px; margin-top: 1.25rem; margin-bottom: 0.75rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <div style="display: flex; align-items: center; gap: 0.6rem;">
-                            <span style="font-weight: 700; color: #4A00C2; font-size: 0.95rem;">👤 Emergency Coordinator Inquiry:</span>
-                            <span style="background: #FFFFFF; color: #4A00C2; border: 1px solid #C4B5FD; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;">{engine_badge}</span>
+                            <span style="font-weight: 700; color: #0C4A6E; font-size: 0.95rem;">👤 Emergency Coordinator Inquiry:</span>
+                            <span style="background: #FFFFFF; color: #0C4A6E; border: 1px solid #9EC5EA; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;">{engine_badge}</span>
                         </div>
                         <span style="font-size: 0.75rem; color: #64748B;">{q_time} ({exec_ms} ms)</span>
                     </div>
-                    <div style="font-size: 1.05rem; font-weight: 600; color: #1F1F2E; margin-top: 0.25rem;">
+                    <div style="font-size: 1.05rem; font-weight: 600; color: #0F223A; margin-top: 0.25rem;">
                         "{safe_q_text}"
                     </div>
                 </div>
@@ -234,17 +234,17 @@ def show_simulator():
                     ans_summary = escape_html(r.get("answer_summary", ""))
 
                     st.markdown(f"""
-                    <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 10px; padding: 1.1rem 1.25rem; margin-bottom: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+                    <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 1.1rem 1.25rem; margin-bottom: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
                             <div style="display: flex; align-items: center; gap: 0.5rem;">
                                 <span style="font-size: 1.1rem;">🎛️</span>
                                 <span style="font-weight: 700; color: #0F172A; font-size: 0.98rem;">{scen_name}</span>
                             </div>
-                            <span style="background: #F6F2FF; color: #4A00C2; font-size: 0.78rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;">
+                            <span style="background: #F1F5F9; color: #334155; font-size: 0.78rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;">
                                 Surge: +{p_surge}% | ICU Outage: {p_icu}% | Staff Loss: {p_staff}%
                             </span>
                         </div>
-                        <div style="color: #4A00C2; font-size: 0.92rem; line-height: 1.55;">
+                        <div style="color: #334155; font-size: 0.92rem; line-height: 1.55;">
                             {ans_summary}
                         </div>
                     </div>
@@ -257,7 +257,7 @@ def show_simulator():
 
                     with k1:
                         st.markdown(f"""
-                        <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+                        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
                             <div style="font-size: 0.75rem; font-weight: 600; color: #64748B;">Resilience Health Index</div>
                             <div style="font-size: 1.65rem; font-weight: 800; color: {'#10B981' if h_val > 70 else '#DC2626' if h_val < 30 else '#D97706'}; margin: 0.1rem 0;">
                                 {h_val}/100
@@ -271,12 +271,12 @@ def show_simulator():
                     if intent == "staffing":
                         with k2:
                             st.markdown(f"""
-                            <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+                            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
                                 <div style="font-size: 0.75rem; font-weight: 600; color: #64748B;">Required Clinical Staff</div>
                                 <div style="font-size: 1.65rem; font-weight: 800; color: #0F172A; margin: 0.1rem 0;">
                                     {r.get('req_nurses', 75)} Nurses
                                 </div>
-                                <div style="font-size: 0.72rem; font-weight: 700; color: #4A00C2;">
+                                <div style="font-size: 0.72rem; font-weight: 700; color: #0C4A6E;">
                                     To Maintain Acuity
                                 </div>
                             </div>
@@ -285,7 +285,7 @@ def show_simulator():
                         with k3:
                             n_def = r.get("nursing_deficit", 0.0)
                             st.markdown(f"""
-                            <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+                            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
                                 <div style="font-size: 0.75rem; font-weight: 600; color: #64748B;">Nursing Deficit</div>
                                 <div style="font-size: 1.65rem; font-weight: 800; color: #DC2626; margin: 0.1rem 0;">
                                     +{n_def} Nurses
@@ -299,7 +299,7 @@ def show_simulator():
                         with k4:
                             ot_hours = int(r.get("nursing_deficit", 0.0) * 8)
                             st.markdown(f"""
-                            <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+                            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
                                 <div style="font-size: 0.75rem; font-weight: 600; color: #64748B;">Overtime Mandate</div>
                                 <div style="font-size: 1.65rem; font-weight: 800; color: #D97706; margin: 0.1rem 0;">
                                     {ot_hours} Hrs / Shift
@@ -313,7 +313,7 @@ def show_simulator():
                     elif intent == "vulnerability":
                         with k2:
                             st.markdown("""
-                            <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+                            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
                                 <div style="font-size: 0.75rem; font-weight: 600; color: #64748B;">First Failure Point</div>
                                 <div style="font-size: 1.45rem; font-weight: 800; color: #DC2626; margin: 0.1rem 0;">
                                     Emergency & ICU
@@ -326,7 +326,7 @@ def show_simulator():
 
                         with k3:
                             st.markdown("""
-                            <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+                            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
                                 <div style="font-size: 0.75rem; font-weight: 600; color: #64748B;">Ward Breached At</div>
                                 <div style="font-size: 1.65rem; font-weight: 800; color: #D97706; margin: 0.1rem 0;">
                                     +6.5% Surge
@@ -340,7 +340,7 @@ def show_simulator():
                         with k4:
                             c_depts = r.get("crit_depts", 0)
                             st.markdown(f"""
-                            <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+                            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
                                 <div style="font-size: 0.75rem; font-weight: 600; color: #64748B;">Saturated Units</div>
                                 <div style="font-size: 1.65rem; font-weight: 800; color: #0F172A; margin: 0.1rem 0;">
                                     {c_depts}/4 Units
@@ -355,7 +355,7 @@ def show_simulator():
                         with k2:
                             b_def = r.get("total_bed_deficit", 0)
                             st.markdown(f"""
-                            <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+                            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
                                 <div style="font-size: 0.75rem; font-weight: 600; color: #64748B;">Total Bed Deficit</div>
                                 <div style="font-size: 1.65rem; font-weight: 800; color: #0F172A; margin: 0.1rem 0;">
                                     {b_def} Beds
@@ -369,7 +369,7 @@ def show_simulator():
                         with k3:
                             n_def = r.get("nursing_deficit", 0.0)
                             st.markdown(f"""
-                            <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+                            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
                                 <div style="font-size: 0.75rem; font-weight: 600; color: #64748B;">Nursing Deficit</div>
                                 <div style="font-size: 1.65rem; font-weight: 800; color: #0F172A; margin: 0.1rem 0;">
                                     {n_def} Nurses
@@ -383,7 +383,7 @@ def show_simulator():
                         with k4:
                             c_depts = r.get("crit_depts", 0)
                             st.markdown(f"""
-                            <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+                            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; min-height: 88px; padding: 0.65rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
                                 <div style="font-size: 0.75rem; font-weight: 600; color: #64748B;">Departments Critical</div>
                                 <div style="font-size: 1.65rem; font-weight: 800; color: #0F172A; margin: 0.1rem 0;">
                                     {c_depts}/4
@@ -404,7 +404,7 @@ def show_simulator():
                         st.markdown(f"""
                         <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; margin-bottom: 0.25rem;">
                             <span style="font-size: 0.92rem; font-weight: 800; color: #0F172A;">{tbl_title}</span>
-                            <span style="background: #F3E8FF; color: #4A00C2; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;">
+                            <span style="background: #E8F4FD; color: #0C4A6E; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;">
                                 Intent: {intent_label}
                             </span>
                         </div>
@@ -428,9 +428,9 @@ def show_simulator():
 
                     # Action Mitigations
                     if r.get("mitigations"):
-                        st.markdown("<p style='font-size: 0.85rem; font-weight: 700; color: #4A00C2; margin-top: 0.75rem; margin-bottom: 0.35rem;'>🛡️ Recommended Emergency Protocols & Mitigation Plan:</p>", unsafe_allow_html=True)
+                        st.markdown("<p style='font-size: 0.85rem; font-weight: 700; color: #334155; margin-top: 0.75rem; margin-bottom: 0.35rem;'>🛡️ Recommended Emergency Protocols & Mitigation Plan:</p>", unsafe_allow_html=True)
                         for m_text in r["mitigations"]:
-                            st.markdown(f"<div style='background: #F8FAFC; border-left: 3px solid #10B981; padding: 0.5rem 0.85rem; border-radius: 4px; margin-bottom: 0.35rem; font-size: 0.86rem; color: #1F1F2E;'>{m_text}</div>", unsafe_allow_html=True)
+                            st.markdown(f"<div style='background: #F8FAFC; border-left: 3px solid #10B981; padding: 0.5rem 0.85rem; border-radius: 4px; margin-bottom: 0.35rem; font-size: 0.86rem; color: #1E293B;'>{m_text}</div>", unsafe_allow_html=True)
 
                     # Dual Action Buttons: Apply to Workbench & Save to PostgreSQL
                     act_col1, act_col2, _ = st.columns([2, 2, 2.5])
@@ -477,7 +477,7 @@ def show_simulator():
                 else:
                     st.error(f"⚠️ {r.get('error', 'Could not parse simulation query.')}")
 
-                st.markdown("<hr style='margin: 1.5rem 0; border: none; border-top: 1px dashed #E5E0F0;' />", unsafe_allow_html=True)
+                st.markdown("<hr style='margin: 1.5rem 0; border: none; border-top: 1px dashed #CBD5E1;' />", unsafe_allow_html=True)
 
     # =========================================================================
     # TAB 2: INTERACTIVE STRESS WORKBENCH & SLIDERS
@@ -594,7 +594,7 @@ def show_simulator():
         m1, m2, m3, m4 = st.columns(4)
         with m1:
             st.markdown(f"""
-            <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 12px; min-height: 98px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; min-height: 98px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
                 <div style="font-size: 0.78rem; font-weight: 600; color: #64748B;">Resilience Health Index</div>
                 <div style="font-size: 1.85rem; font-weight: 800; color: {'#10B981' if health_idx > 70 else '#DC2626' if health_idx < 30 else '#D97706'}; margin: 0.15rem 0;">
                     {health_idx}/100
@@ -607,7 +607,7 @@ def show_simulator():
 
         with m2:
             st.markdown(f"""
-            <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 12px; min-height: 98px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; min-height: 98px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
                 <div style="font-size: 0.78rem; font-weight: 600; color: #64748B;">Total Bed Deficit</div>
                 <div style="font-size: 1.85rem; font-weight: 800; color: #0F172A; margin: 0.15rem 0;">
                     {total_bed_deficit} Beds
@@ -620,7 +620,7 @@ def show_simulator():
 
         with m3:
             st.markdown(f"""
-            <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 12px; min-height: 98px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; min-height: 98px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
                 <div style="font-size: 0.78rem; font-weight: 600; color: #64748B;">Nursing Deficit</div>
                 <div style="font-size: 1.85rem; font-weight: 800; color: #0F172A; margin: 0.15rem 0;">
                     {nursing_deficit} Nurses
@@ -633,7 +633,7 @@ def show_simulator():
 
         with m4:
             st.markdown(f"""
-            <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 12px; min-height: 98px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; min-height: 98px; padding: 0.75rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
                 <div style="font-size: 0.78rem; font-weight: 600; color: #64748B;">Departments Critical</div>
                 <div style="font-size: 1.85rem; font-weight: 800; color: #0F172A; margin: 0.15rem 0;">
                     {crit_depts}
@@ -659,7 +659,7 @@ def show_simulator():
             x=categories,
             y=baseline_vals,
             name="Baseline Occupancy",
-            marker_color="#C4B5FD",
+            marker_color="#94A3B8",
             width=0.28
         ))
 
@@ -696,7 +696,7 @@ def show_simulator():
                 y=0.98,
                 xanchor="right",
                 x=0.98,
-                font=dict(size=10, color="#4A00C2")
+                font=dict(size=10, color="#334155")
             ),
             xaxis=dict(
                 showgrid=False,
@@ -704,7 +704,7 @@ def show_simulator():
             ),
             yaxis=dict(
                 showgrid=True,
-                gridcolor="#F6F2FF",
+                gridcolor="#F1F5F9",
                 range=[0, 320],
                 tickvals=[0, 50, 100, 150, 200, 250, 300],
                 tickfont=dict(size=10, color="#475569"),
@@ -718,7 +718,7 @@ def show_simulator():
         # =====================================================================
         # 12-STEP CRISIS PIPELINE: MILP OPTIMIZATION & ADMINISTRATOR SIGN-OFF
         # =====================================================================
-        st.markdown("<hr style='margin: 1.25rem 0; border: none; border-top: 1px solid #EAE0FF;' />", unsafe_allow_html=True)
+        st.markdown("<hr style='margin: 1.25rem 0; border: none; border-top: 1px solid #E2E8F0;' />", unsafe_allow_html=True)
         st.markdown("""
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
             <div>
@@ -750,7 +750,7 @@ def show_simulator():
         o1, o2, o3, o4 = st.columns(4)
         with o1:
             st.markdown(f"""
-            <div style="background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 10px; padding: 0.65rem 0.9rem;">
+            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 0.65rem 0.9rem;">
                 <div style="font-size: 0.74rem; font-weight: 600; color: #64748B;">Solver Status</div>
                 <div style="font-size: 1.25rem; font-weight: 800; color: {'#10B981' if solver_stat in ['OPTIMAL', 'FEASIBLE'] else '#DC2626'}; margin: 0.15rem 0;">
                     {solver_stat}
@@ -763,7 +763,7 @@ def show_simulator():
 
         with o2:
             st.markdown(f"""
-            <div style="background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 10px; padding: 0.65rem 0.9rem;">
+            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 0.65rem 0.9rem;">
                 <div style="font-size: 0.74rem; font-weight: 600; color: #64748B;">Optimal Allocations</div>
                 <div style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin: 0.15rem 0;">
                     {tot_alloc} Patients
@@ -776,7 +776,7 @@ def show_simulator():
 
         with o3:
             st.markdown(f"""
-            <div style="background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 10px; padding: 0.65rem 0.9rem;">
+            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 0.65rem 0.9rem;">
                 <div style="font-size: 0.74rem; font-weight: 600; color: #64748B;">Remaining Unmet Demand</div>
                 <div style="font-size: 1.25rem; font-weight: 800; color: {'#10B981' if tot_unmet == 0 else '#DC2626'}; margin: 0.15rem 0;">
                     {tot_unmet} Patients
@@ -790,7 +790,7 @@ def show_simulator():
         with o4:
             post_resilience = after_data.get("resilience_index", health_idx)
             st.markdown(f"""
-            <div style="background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 10px; padding: 0.65rem 0.9rem;">
+            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 0.65rem 0.9rem;">
                 <div style="font-size: 0.74rem; font-weight: 600; color: #64748B;">Post-Optimization Health</div>
                 <div style="font-size: 1.25rem; font-weight: 800; color: #10B981; margin: 0.15rem 0;">
                     {post_resilience}/100
@@ -811,9 +811,9 @@ def show_simulator():
                 rec_impact = rec_item.get("impact") or rec_item.get("rationale") or ""
                 with r_cols[r_idx]:
                     st.markdown(f"""
-                    <div style="background: #FFFFFF; border: 1px solid #E5E0F0; border-top: 3px solid #7C3AED; border-radius: 8px; padding: 0.75rem 0.85rem; height: 100%;">
-                        <div style="font-size: 0.72rem; font-weight: 700; color: #4A00C2; text-transform: uppercase;">{rec_item.get('category', 'Resource Allocation')}</div>
-                        <div style="font-size: 0.86rem; font-weight: 700; color: #1F1F2E; margin: 0.2rem 0;">{rec_title}</div>
+                    <div style="background: #FFFFFF; border: 1px solid #CFE0F2; border-top: 3px solid #1D6FD8; border-radius: 8px; padding: 0.75rem 0.85rem; height: 100%;">
+                        <div style="font-size: 0.72rem; font-weight: 700; color: #0C4A6E; text-transform: uppercase;">{rec_item.get('category', 'Resource Allocation')}</div>
+                        <div style="font-size: 0.86rem; font-weight: 700; color: #0F223A; margin: 0.2rem 0;">{rec_title}</div>
                         <div style="font-size: 0.78rem; color: #64748B;">{rec_impact}</div>
                     </div>
                     """, unsafe_allow_html=True)
@@ -822,7 +822,7 @@ def show_simulator():
         expl = opt_crisis.get("explanation", "")
         if expl:
             st.markdown(f"""
-            <div style="background: #F3E8FF; border-left: 4px solid #7C3AED; padding: 0.65rem 0.9rem; border-radius: 4px; margin-top: 0.75rem; font-size: 0.84rem; color: #1F1F2E; line-height: 1.45;">
+            <div style="background: #E8F4FD; border-left: 4px solid #1D6FD8; padding: 0.65rem 0.9rem; border-radius: 4px; margin-top: 0.75rem; font-size: 0.84rem; color: #0F223A; line-height: 1.45;">
                 <b>Mathematical Explanation:</b> {expl}
             </div>
             """, unsafe_allow_html=True)
@@ -832,7 +832,7 @@ def show_simulator():
             st.success(decision_flash)
         st.markdown("<div style='height: 0.85rem;'></div>", unsafe_allow_html=True)
         st.markdown("""
-        <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 10px; padding: 1rem 1.25rem;">
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 1rem 1.25rem;">
             <h4 style="font-size: 0.95rem; font-weight: 800; color: #0F172A; margin: 0 0 0.5rem 0;">
                 ✍️ Administrator Review & Decision Protocol
             </h4>
@@ -910,7 +910,7 @@ def show_simulator():
     # =========================================================================
     with tab_stochastic:
         st.markdown("""
-        <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 12px; padding: 1.15rem 1.4rem; margin-top: 0.4rem; margin-bottom: 1.15rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.15rem 1.4rem; margin-top: 0.4rem; margin-bottom: 1.15rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
             <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
                 <span style="font-size: 1.25rem;">📊</span>
                 <h4 style="color: #0F172A; font-weight: 800; margin: 0;">Uncertainty-Aware Two-Stage Stochastic Resource Allocation</h4>
@@ -1000,25 +1000,25 @@ def show_simulator():
                     # Top Metrics
                     st.markdown(f"""
                     <div style="display: flex; gap: 1rem; margin-bottom: 1.25rem;">
-                        <div style="flex: 1; background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 10px; padding: 1rem; text-align: center;">
+                        <div style="flex: 1; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 1rem; text-align: center;">
                             <div style="font-size: 0.8rem; color: #64748B; font-weight: 700; text-transform: uppercase;">{t('sim_solver_status_lbl')}</div>
                             <div style="font-size: 1.25rem; font-weight: 800; color: #059669;">{stoch_res.get('status')}</div>
-                            <div style="font-size: 0.75rem; color: #C4B5FD;">{stoch_res.get('execution_time_ms', 0)} ms | {stoch_res.get('solver_backend', '')}</div>
+                            <div style="font-size: 0.75rem; color: #94A3B8;">{stoch_res.get('execution_time_ms', 0)} ms | {stoch_res.get('solver_backend', '')}</div>
                         </div>
-                        <div style="flex: 1; background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 10px; padding: 1rem; text-align: center;">
+                        <div style="flex: 1; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 1rem; text-align: center;">
                             <div style="font-size: 0.8rem; color: #64748B; font-weight: 700; text-transform: uppercase;">{t('sim_exp_op_cost')}</div>
                             <div style="font-size: 1.25rem; font-weight: 800; color: #0F172A;">${stoch_res.get('objective_value', 0):,.2f}</div>
-                            <div style="font-size: 0.75rem; color: #C4B5FD;">Base Wages + Expected Penalties</div>
+                            <div style="font-size: 0.75rem; color: #94A3B8;">Base Wages + Expected Penalties</div>
                         </div>
-                        <div style="flex: 1; background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 10px; padding: 1rem; text-align: center;">
+                        <div style="flex: 1; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 1rem; text-align: center;">
                             <div style="font-size: 0.8rem; color: #64748B; font-weight: 700; text-transform: uppercase;">{t('sim_exp_unmet_dem')}</div>
                             <div style="font-size: 1.25rem; font-weight: 800; color: #0284C7;">{stoch_res.get('expected_metrics', {}).get('expected_unmet_demand', 0):.2f}</div>
-                            <div style="font-size: 0.75rem; color: #C4B5FD;">Across Surge Scenarios</div>
+                            <div style="font-size: 0.75rem; color: #94A3B8;">Across Surge Scenarios</div>
                         </div>
-                        <div style="flex: 1; background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 10px; padding: 1rem; text-align: center;">
+                        <div style="flex: 1; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 1rem; text-align: center;">
                             <div style="font-size: 0.8rem; color: #64748B; font-weight: 700; text-transform: uppercase;">{t('sim_inv_verif')}</div>
                             <div style="font-size: 1.25rem; font-weight: 800; color: {'#059669' if is_valid else '#DC2626'};">{'100%' if is_valid else 'FAIL'}</div>
-                            <div style="font-size: 0.75rem; color: #C4B5FD;">Non-Anticipativity & Capacity Checks</div>
+                            <div style="font-size: 0.75rem; color: #94A3B8;">Non-Anticipativity & Capacity Checks</div>
                         </div>
                     </div>
                     """, unsafe_allow_html=True)

@@ -41,6 +41,7 @@ DEPARTMENT_PREFIXES = {
 VALID_BED_STATUSES = {
     "Available",
     "Occupied",
+    "Reserved",
     "EVS Cleaning",
     "Maintenance",
     "Unavailable",
@@ -410,3 +411,76 @@ def get_bed_board_last_updated():
     This is a display refresh timestamp, not a database update time.
     """
     return datetime.now().astimezone().strftime("%H:%M:%S")
+
+
+def set_bed_status(bed_number, department, status, actor_user=None):
+    """
+    Persist an operational bed status override (Available, Reserved, EVS Cleaning,
+    Maintenance, Blocked, Unavailable). Refuses overriding an actively occupied bed.
+    """
+    from config import utc_now_str
+    from services.auth_service import log_audit_event
+
+    require_permission("admissions.update", actor_user)
+    clean_bed = _normalize_bed_number(bed_number)
+    clean_dept = str(department or "").strip()
+    clean_status = str(status or "").strip()
+    if not clean_bed:
+        raise ValueError("Bed number is required.")
+    if not clean_dept:
+        raise ValueError("Department is required.")
+    if clean_status not in VALID_BED_STATUSES:
+        raise ValueError(f"Unsupported bed status '{clean_status}'. Valid: {sorted(VALID_BED_STATUSES)}")
+    if clean_status == "Occupied":
+        raise ValueError("Cannot mark a bed Occupied directly; use patient admission workflow.")
+
+    actor_name = str((actor_user or {}).get("username") or "system").strip()
+    actor_role = str((actor_user or {}).get("role") or "UNKNOWN").strip()
+    now_ts = utc_now_str()
+
+    conn = sqlite3.connect(str(DB_PATH), timeout=30)
+    conn.row_factory = sqlite3.Row
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT admission_id FROM patient_admissions WHERE UPPER(bed_number) = ? AND status = 'Admitted'",
+            (clean_bed,),
+        )
+        if cur.fetchone() is not None:
+            conn.rollback()
+            raise ValueError(f"Bed {clean_bed} has an active inpatient admission; discharge or transfer first.")
+        cur.execute(
+            """
+            INSERT INTO bed_status (bed_number, department, status, updated_at, updated_by)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(bed_number) DO UPDATE SET
+                department = excluded.department,
+                status = excluded.status,
+                updated_at = excluded.updated_at,
+                updated_by = excluded.updated_by
+            """,
+            (clean_bed, clean_dept, clean_status, now_ts, actor_name),
+        )
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+    log_audit_event(
+        actor_username=actor_name,
+        actor_role=actor_role,
+        action="bed.status_updated",
+        target_id=clean_bed,
+        target_type="bed",
+        status="SUCCESS",
+        details=f"Bed {clean_bed} ({clean_dept}) status set to '{clean_status}'",
+    )
+    try:
+        from services.admission_service import bump_sync_version
+        bump_sync_version("resources", actor=actor_name)
+    except Exception:
+        pass
+    return {"bed_number": clean_bed, "department": clean_dept, "status": clean_status, "updated_at": now_ts}

@@ -63,12 +63,12 @@ def show_historical_data_view():
     # System Status Pill
     if is_connected:
         st.markdown(f"""
-        <div style="background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 10px; padding: 0.75rem 1.25rem; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 0.75rem 1.25rem; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
             <div style="display: flex; align-items: center; gap: 0.6rem;">
                 <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #10B981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);"></span>
                 <span style="font-weight: 700; color: #0F172A; font-size: 0.88rem;">Cloud Hospital Archive Connected</span>
-                <span style="background: #EAE0FF; color: #475569; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; font-weight: 600;">{total_tables} Operational Tables</span>
-                <span style="background: #F3E8FF; color: #4A00C2; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; font-weight: 600;">{total_records:,} Indexed Records</span>
+                <span style="background: #E2E8F0; color: #475569; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; font-weight: 600;">{total_tables} Operational Tables</span>
+                <span style="background: #E8F4FD; color: #0C4A6E; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; font-weight: 600;">{total_records:,} Indexed Records</span>
             </div>
             <div style="font-size: 0.8rem; color: #64748B;">
                 Database Engine: <b>PostgreSQL 18.6 (Cloud AWS)</b> &nbsp;|&nbsp; Latency: <b>{conn_info.get('latency_ms', 0)} ms</b>
@@ -87,7 +87,7 @@ def show_historical_data_view():
     # =========================================================================
     with tab_nlp:
         st.markdown(f"""
-        <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 12px; padding: 1.25rem 1.5rem; margin-top: 0.5rem; margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.25rem 1.5rem; margin-top: 0.5rem; margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
             <h4 style="color: #0F172A; font-weight: 800; margin-bottom: 0.25rem;">
                 {t('pe_ask_hdr')}
             </h4>
@@ -236,15 +236,15 @@ def show_historical_data_view():
                 safe_q_time = html.escape(str(q_time), quote=True)
                 # Question Bubble
                 st.markdown(f"""
-                <div style="background: #F3E8FF; border-left: 4px solid #4A00C2; padding: 0.85rem 1.15rem; border-radius: 8px; margin-top: 1rem; margin-bottom: 0.75rem;">
+                <div style="background: #E8F4FD; border-left: 4px solid #0C4A6E; padding: 0.85rem 1.15rem; border-radius: 8px; margin-top: 1rem; margin-bottom: 0.75rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <div style="display: flex; align-items: center; gap: 0.6rem;">
-                            <span style="font-weight: 700; color: #4A00C2; font-size: 0.95rem;">👤 Administrator Question:</span>
-                            <span style="background: #FFFFFF; color: #4A00C2; border: 1px solid #C4B5FD; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;">{safe_engine_badge}</span>
+                            <span style="font-weight: 700; color: #0C4A6E; font-size: 0.95rem;">👤 Administrator Question:</span>
+                            <span style="background: #FFFFFF; color: #0C4A6E; border: 1px solid #9EC5EA; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;">{safe_engine_badge}</span>
                         </div>
                         <span style="font-size: 0.75rem; color: #64748B;">{safe_q_time} ({exec_ms} ms)</span>
                     </div>
-                    <div style="font-size: 1.05rem; font-weight: 600; color: #1F1F2E; margin-top: 0.25rem;">
+                    <div style="font-size: 1.05rem; font-weight: 600; color: #0F223A; margin-top: 0.25rem;">
                         "{safe_q}"
                     </div>
                 </div>
@@ -254,12 +254,12 @@ def show_historical_data_view():
                     safe_answer_summary = html.escape(str(res.get("answer_summary", "")), quote=True)
                     # Answer Card
                     st.markdown(f"""
-                    <div style="background: #FFFFFF; border: 1px solid #EAE0FF; border-radius: 10px; padding: 1.1rem 1.25rem; margin-bottom: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+                    <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 1.1rem 1.25rem; margin-bottom: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
                         <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
                             <span style="font-size: 1.1rem;">🤖</span>
                             <span style="font-weight: 700; color: #0F172A; font-size: 0.98rem;">VitalOptima Assistant Answer:</span>
                         </div>
-                        <div style="color: #4A00C2; font-size: 0.92rem; line-height: 1.5;">
+                        <div style="color: #334155; font-size: 0.92rem; line-height: 1.5;">
                             {safe_answer_summary}
                         </div>
                     </div>
@@ -293,7 +293,7 @@ def show_historical_data_view():
                 else:
                     st.error(f"⚠️ {res.get('error', 'Could not process query.')}")
 
-                st.markdown("<hr style='margin: 1.5rem 0; border: none; border-top: 1px dashed #E5E0F0;' />", unsafe_allow_html=True)
+                st.markdown("<hr style='margin: 1.5rem 0; border: none; border-top: 1px dashed #CBD5E1;' />", unsafe_allow_html=True)
 
     # =========================================================================
     # TAB 2: HISTORICAL DATA CATALOG (TABLE BROWSER & CSV SYNC)
@@ -347,7 +347,7 @@ def show_historical_data_view():
         if not df.empty:
             total_in_tbl = table_summary.get(selected_table, {}).get("row_count", len(df))
             st.markdown(f"""
-            <div style="background: #F8FAFC; border: 1px solid #EAE0FF; border-radius: 8px; padding: 0.6rem 1rem; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #475569;">
+            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.6rem 1rem; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #475569;">
                 <div>
                     <b>Table:</b> <code>{selected_table}</code> &nbsp;|&nbsp;
                     <b>Columns:</b> {len(df.columns)} &nbsp;|&nbsp;
